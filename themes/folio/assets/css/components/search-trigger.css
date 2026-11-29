@@ -1,0 +1,21 @@
+@layer theme, base, components, utilities;
+@layer components {
+.ghcn-search-trigger { box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px; min-height: 38px; min-width: 220px; padding: 0 10px 0 12px; border: 1px solid var(--input, var(--border)); border-radius: var(--ghcn-control-radius, var(--radius, 8px)); background: var(--card, var(--background)); color: var(--muted-foreground); font-family: inherit; font-size: 13.5px; font-weight: 500; line-height: 1; cursor: pointer; box-shadow: 0 1px 2px rgba(0, 0, 0, .03); transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease; }
+.ghcn-search-trigger *, .ghcn-search-trigger *::before, .ghcn-search-trigger *::after { box-sizing: border-box; }
+.ghcn-search-trigger:hover { border-color: color-mix(in srgb, var(--foreground) 24%, var(--border)); color: var(--foreground); background: var(--secondary); }
+.ghcn-search-trigger__icon { flex: 0 0 auto; color: currentColor; }
+.ghcn-search-trigger__label { flex: 1 1 auto; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ghcn-search-trigger__kbd { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 22px; padding: 0 6px; border: 1px solid var(--border); border-radius: 5px; background: var(--secondary); color: var(--muted-foreground); font-family: inherit; font-size: 11px; font-weight: 600; letter-spacing: .02em; line-height: 1; }
+.ghcn-search-trigger:where([data-variant="button"]) { min-width: auto; gap: 10px; padding: 0 8px 0 12px; background: var(--secondary); border-color: var(--border); color: var(--secondary-foreground); box-shadow: none; }
+.ghcn-search-trigger:where([data-variant="button"]):hover { background: color-mix(in srgb, var(--foreground) 8%, var(--secondary)); }
+.ghcn-search-trigger:where([data-variant="icon"]) { min-width: 38px; width: 38px; padding: 0; justify-content: center; gap: 0; background: transparent; box-shadow: none; }
+.ghcn-search-trigger:where([data-variant="icon"]) .ghcn-search-trigger__label,
+.ghcn-search-trigger:where([data-variant="icon"]) .ghcn-search-trigger__kbd { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.ghcn-search-trigger:where([data-size="sm"]) { min-height: 32px; font-size: 12.5px; }
+.ghcn-search-trigger:where([data-size="sm"][data-variant="default"]) { min-width: 184px; padding: 0 8px 0 10px; }
+.ghcn-search-trigger:where([data-size="sm"][data-variant="icon"]) { min-width: 32px; width: 32px; }
+.ghcn-search-trigger:where([data-size="lg"]) { min-height: 44px; font-size: 14.5px; }
+.ghcn-search-trigger:where([data-size="lg"][data-variant="default"]) { min-width: 268px; padding: 0 12px 0 14px; }
+.ghcn-search-trigger:where([data-size="lg"][data-variant="icon"]) { min-width: 44px; width: 44px; }
+.ghcn-search-trigger:focus-visible, :where(.ghcn-search-trigger) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }
+}

@@ -1,0 +1,68 @@
+{{!< default}}
+
+{{#post}}
+{{#if @custom.show_reading_progress}}
+    {{> "components/reading-progress" variant="default" size="sm"}}
+{{/if}}
+
+<article class="folio-post {{post_class}}">
+    <div class="folio-post__top">
+        {{> "components/breadcrumbs" variant="subtle"}}
+        <div class="folio-post__top-right">
+            {{> "components/visibility-badge" variant="soft" size="sm"}}
+            {{#if @custom.show_reader_controls}}
+                {{> "components/reader-controls" variant="compact"}}
+            {{/if}}
+        </div>
+    </div>
+
+    {{> "components/post-header"}}
+
+    {{#match @custom.post_layout "Sidebar TOC"}}
+        <div class="folio-post__shell folio-post__shell--toc">
+            <div class="ghcn-article-content folio-prose">
+                {{content}}
+            </div>
+            <aside class="folio-post__rail" aria-label="On this page">
+                {{> "components/table-of-contents" sticky=true}}
+            </aside>
+        </div>
+    {{else}}
+        <div class="folio-post__shell">
+            <div class="ghcn-article-content folio-prose">
+                {{content}}
+            </div>
+        </div>
+    {{/match}}
+
+    {{> "components/code-copy" variant="default"}}
+    {{> "components/image-lightbox"}}
+
+    <footer class="folio-post__footer">
+        <div class="folio-post__footer-bar">
+            {{> "components/tag-list"}}
+            {{> "components/share-buttons" variant="outline" size="sm" heading="Share"}}
+        </div>
+
+        {{> "components/member-cta"}}
+
+        {{#primary_author}}
+            {{> "components/author-card"}}
+        {{/primary_author}}
+
+        {{> "components/post-navigation"}}
+    </footer>
+</article>
+
+<div class="folio-post__comments">
+    {{> "components/comments-section" variant="minimal" heading="Discussion"}}
+</div>
+
+<div class="folio-container">
+    {{> "components/related-posts" heading="Continue reading"}}
+</div>
+
+{{#if @custom.show_sticky_subscribe}}
+    {{> "components/sticky-subscribe" variant="default" heading="Enjoying this story?" description="Get new stories delivered straight to your inbox." threshold="45"}}
+{{/if}}
+{{/post}}

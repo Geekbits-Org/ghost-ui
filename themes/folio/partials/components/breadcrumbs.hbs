@@ -1,0 +1,21 @@
+{{!-- Styling parameters: class, listClass, linkClass, currentClass --}}
+{{#with this as |ghostcnStyles|}}
+<nav class="ghcn-breadcrumbs{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-variant="{{#match variant "chevron"}}chevron{{else}}{{#match variant "pill"}}pill{{else}}default{{/match}}{{/match}}" aria-label="Breadcrumb">
+  <ol class="ghcn-breadcrumbs__list{{#if ghostcnStyles.listClass}} {{ghostcnStyles.listClass}}{{/if}}" itemscope itemtype="https://schema.org/BreadcrumbList">
+    <li class="ghcn-breadcrumbs__item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <a class="ghcn-breadcrumbs__link{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}}" href="{{@site.url}}" itemprop="item"><span itemprop="name">{{#if homeLabel}}{{homeLabel}}{{else}}Home{{/if}}</span></a>
+      <meta itemprop="position" content="1" />
+    </li>
+    {{#if primary_tag}}
+    <li class="ghcn-breadcrumbs__item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <a class="ghcn-breadcrumbs__link{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}}" href="{{primary_tag.url}}" itemprop="item"><span itemprop="name">{{primary_tag.name}}</span></a>
+      <meta itemprop="position" content="2" />
+    </li>
+    {{/if}}
+    <li class="ghcn-breadcrumbs__item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <span class="ghcn-breadcrumbs__current{{#if ghostcnStyles.currentClass}} {{ghostcnStyles.currentClass}}{{/if}}" aria-current="page" itemprop="name">{{#if current}}{{current}}{{else}}{{#if title}}{{title}}{{else}}{{#if name}}{{name}}{{else}}{{@site.title}}{{/if}}{{/if}}{{/if}}</span>
+      <meta itemprop="position" content="{{#if primary_tag}}3{{else}}2{{/if}}" />
+    </li>
+  </ol>
+</nav>
+{{/with}}

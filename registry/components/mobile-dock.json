@@ -1,0 +1,69 @@
+{
+  "name": "mobile-dock",
+  "type": "components:layout",
+  "description": "Thumb-friendly mobile bottom navigation bar with Home, Ghost Search, Member Portal, and Top actions.",
+  "dependencies": [],
+  "ghost_version": ">=5.0.0",
+  "parameters": {
+    "variant": {
+      "description": "Dock style: default (edge-to-edge), floating (pill), or minimal.",
+      "options": [
+        "default",
+        "floating",
+        "minimal"
+      ],
+      "default": "default"
+    },
+    "ariaLabel": {
+      "description": "Accessible nav label.",
+      "default": "Mobile navigation"
+    },
+    "homeLabel": {
+      "description": "Home item label.",
+      "default": "Home"
+    },
+    "searchLabel": {
+      "description": "Search item label.",
+      "default": "Search"
+    },
+    "subscribeLabel": {
+      "description": "Subscribe item label for visitors.",
+      "default": "Subscribe"
+    },
+    "topLabel": {
+      "description": "Top anchor label.",
+      "default": "Top"
+    },
+    "alwaysVisible": {
+      "description": "Render inline at all viewport widths (useful for previews)."
+    }
+  },
+  "files": [
+    {
+      "name": "mobile-dock.hbs",
+      "type": "partial",
+      "target": "partials/components/mobile-dock.hbs",
+      "content": "{{!-- Styling parameters: class, linkClass --}}\n{{#with this as |ghostcnStyles|}}\n<nav class=\"ghcn-mobile-dock{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-variant=\"{{#match variant \"floating\"}}floating{{else}}{{#match variant \"minimal\"}}minimal{{else}}default{{/match}}{{/match}}\" data-always-visible=\"{{#if alwaysVisible}}true{{else}}false{{/if}}\" aria-label=\"{{#if ariaLabel}}{{ariaLabel}}{{else}}Mobile navigation{{/if}}\">\n  <a class=\"ghcn-mobile-dock__item{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}}\" href=\"{{@site.url}}\">\n    <svg aria-hidden=\"true\" viewBox=\"0 0 20 20\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 9.5 10 3.5l7 6V16.5a1 1 0 0 1-1 1h-4v-5H8v5H4a1 1 0 0 1-1-1V9.5Z\"/></svg>\n    <span>{{#if homeLabel}}{{homeLabel}}{{else}}Home{{/if}}</span>\n  </a>\n  <button type=\"button\" class=\"ghcn-mobile-dock__item{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}}\" data-ghost-search>\n    <svg aria-hidden=\"true\" viewBox=\"0 0 20 20\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"><circle cx=\"9\" cy=\"9\" r=\"5.5\"/><path d=\"m13.5 13.5 3.5 3.5\"/></svg>\n    <span>{{#if searchLabel}}{{searchLabel}}{{else}}Search{{/if}}</span>\n  </button>\n  {{#if @site.members_enabled}}\n    {{#if @member}}\n    <a class=\"ghcn-mobile-dock__item{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}}\" href=\"#/portal/account\" data-portal=\"account\">\n      <svg aria-hidden=\"true\" viewBox=\"0 0 20 20\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"10\" cy=\"7\" r=\"3.25\"/><path d=\"M4 16.5a6 6 0 0 1 12 0\"/></svg>\n      <span>Account</span>\n    </a>\n    {{else}}\n    <a class=\"ghcn-mobile-dock__item{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}} ghcn-mobile-dock__item--accent\" href=\"#/portal/signup\" data-portal=\"signup\">\n      <svg aria-hidden=\"true\" viewBox=\"0 0 20 20\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2.5\" y=\"4.5\" width=\"15\" height=\"11\" rx=\"2\"/><path d=\"m3.5 6 6.5 4.75L16.5 6\"/></svg>\n      <span>{{#if subscribeLabel}}{{subscribeLabel}}{{else}}Subscribe{{/if}}</span>\n    </a>\n    {{/if}}\n  {{/if}}\n  <a class=\"ghcn-mobile-dock__item{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}}\" href=\"#top\">\n    <svg aria-hidden=\"true\" viewBox=\"0 0 20 20\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 15.5V4.5M5.5 9 10 4.5 14.5 9\"/></svg>\n    <span>{{#if topLabel}}{{topLabel}}{{else}}Top{{/if}}</span>\n  </a>\n</nav>\n{{/with}}"
+    },
+    {
+      "name": "mobile-dock.css",
+      "type": "style",
+      "target": "assets/css/components/mobile-dock.css",
+      "content": ".ghcn-mobile-dock { box-sizing: border-box; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: center; gap: 4px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--border); background: color-mix(in srgb, var(--background) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-family: inherit; }\n.ghcn-mobile-dock *, .ghcn-mobile-dock *::before, .ghcn-mobile-dock *::after { box-sizing: border-box; }\n@media (min-width: 768px) { .ghcn-mobile-dock:not([data-always-visible=\"true\"]) { display: none; } }\n.ghcn-mobile-dock[data-always-visible=\"true\"] { position: relative; left: auto; right: auto; bottom: auto; z-index: auto; width: min(100%, 420px); margin-inline: auto; }\n.ghcn-mobile-dock:where([data-variant=\"floating\"]) { left: 12px; right: 12px; bottom: 12px; max-width: 420px; margin-inline: auto; border: 1px solid var(--border); border-radius: 9999px; padding: 6px 10px; box-shadow: 0 12px 30px rgba(0, 0, 0, .14); }\n.ghcn-mobile-dock:where([data-variant=\"floating\"][data-always-visible=\"true\"]) { left: auto; right: auto; bottom: auto; }\n.ghcn-mobile-dock:where([data-variant=\"minimal\"]) { background: var(--background); backdrop-filter: none; -webkit-backdrop-filter: none; }\n.ghcn-mobile-dock__item { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 46px; padding: 4px 6px; border: 0; border-radius: var(--ghcn-control-radius, var(--radius, 8px)); background: transparent; color: var(--muted-foreground); font: inherit; font-size: 11px; font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer; transition: color 150ms ease, background-color 150ms ease; }\n.ghcn-mobile-dock:where([data-variant=\"floating\"]) .ghcn-mobile-dock__item { border-radius: 9999px; }\n.ghcn-mobile-dock__item:hover { color: var(--foreground); background: var(--secondary); }\n.ghcn-mobile-dock__item--accent { color: var(--primary); }\n.ghcn-mobile-dock:focus-visible, :where(.ghcn-mobile-dock) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }"
+    }
+  ],
+  "gscan": {
+    "rules_satisfied": [
+      "GS010-PJ-VALID"
+    ],
+    "notes": "Uses Ghost native @site.url, data-ghost-search, and data-portal actions."
+  },
+  "styleSlots": {
+    "class": [
+      ".ghcn-mobile-dock"
+    ],
+    "linkClass": [
+      ".ghcn-mobile-dock__item"
+    ]
+  }
+}

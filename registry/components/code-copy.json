@@ -1,0 +1,52 @@
+{
+  "name": "code-copy",
+  "type": "components:content",
+  "description": "Progressive-enhancement copy button and language header automatically added to Ghost post code blocks.",
+  "dependencies": [],
+  "ghost_version": ">=5.0.0",
+  "parameters": {
+    "variant": {
+      "description": "Header bar with language pill (default) or floating copy button (minimal).",
+      "options": [
+        "default",
+        "minimal"
+      ],
+      "default": "default"
+    },
+    "contentSelector": {
+      "description": "CSS selector for the article container whose <pre><code> blocks are enhanced.",
+      "default": ".ghcn-article-content"
+    }
+  },
+  "files": [
+    {
+      "name": "code-copy.hbs",
+      "type": "partial",
+      "target": "partials/components/code-copy.hbs",
+      "content": "{{!-- Styling parameters: class --}}\n{{#with this as |ghostcnStyles|}}\n<div class=\"ghcn-code-copy-hook{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-ghcn-code-copy data-variant=\"{{#match variant \"minimal\"}}minimal{{else}}default{{/match}}\" data-content-selector=\"{{#if contentSelector}}{{contentSelector}}{{else}}.ghcn-article-content{{/if}}\" hidden></div>\n{{/with}}"
+    },
+    {
+      "name": "code-copy.css",
+      "type": "style",
+      "target": "assets/css/components/code-copy.css",
+      "content": ".ghcn-code-block { box-sizing: border-box; position: relative; margin-block: 24px; border: 1px solid var(--border); border-radius: var(--ghcn-panel-radius, min(var(--radius, 8px), 24px)); overflow: hidden; background: var(--card); color: var(--card-foreground); font-family: inherit; }\n.ghcn-code-block *, .ghcn-code-block *::before, .ghcn-code-block *::after { box-sizing: border-box; }\n.ghcn-code-block__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px; border-bottom: 1px solid var(--border); background: var(--secondary); font-size: 12px; }\n.ghcn-code-block__lang { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 600; letter-spacing: 0.05em; color: var(--muted-foreground); }\n.ghcn-code-block__copy { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--border); border-radius: var(--ghcn-control-radius, var(--radius, 8px)); background: var(--background); color: var(--foreground); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; }\n.ghcn-code-block__copy:hover { background: var(--muted); }\n.ghcn-code-block__copy[data-copied=\"true\"] { border-color: var(--primary); color: var(--primary); }\n.ghcn-code-block pre { margin: 0; padding: 16px; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; line-height: 1.6; background: transparent; color: inherit; }\n.ghcn-code-block:where([data-variant=\"minimal\"]) .ghcn-code-block__bar { position: absolute; top: 8px; right: 8px; padding: 0; border: 0; background: transparent; }\n.ghcn-code-block:where([data-variant=\"minimal\"]) .ghcn-code-block__lang { display: none; }\n.ghcn-code-block:focus-visible, :where(.ghcn-code-block) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) { .ghcn-code-block__copy { transition: none; } }\n"
+    },
+    {
+      "name": "code-copy.js",
+      "type": "js",
+      "target": "assets/js/components/code-copy.js",
+      "content": "/* ghostcn code-copy: injects language label and accessible copy button onto <pre><code> blocks. */\n(() => {\n  function init() {\n    document.querySelectorAll('[data-ghcn-code-copy]').forEach(marker => {\n      if (marker.dataset.ghcnCodeCopyReady) return;\n      marker.dataset.ghcnCodeCopyReady = 'true';\n      const variant = marker.dataset.variant || 'default';\n      let scope = document;\n      try {\n        const sel = marker.dataset.contentSelector || '.ghcn-article-content';\n        const target = marker.parentElement?.querySelector(sel) || document.querySelector(sel);\n        if (target) scope = target;\n      } catch {}\n      scope.querySelectorAll('pre').forEach(pre => {\n        if (pre.closest('.ghcn-code-block')) return;\n        const code = pre.querySelector('code');\n        if (!code) return;\n        const wrapper = document.createElement('div');\n        wrapper.className = 'ghcn-code-block';\n        wrapper.dataset.variant = variant;\n        const bar = document.createElement('div');\n        bar.className = 'ghcn-code-block__bar';\n        const langMatch = (code.className || '').match(/language-([a-z0-9+#-]+)/i);\n        const lang = document.createElement('span');\n        lang.className = 'ghcn-code-block__lang';\n        lang.textContent = langMatch ? langMatch[1].toUpperCase() : 'CODE';\n        const btn = document.createElement('button');\n        btn.type = 'button';\n        btn.className = 'ghcn-code-block__copy';\n        btn.textContent = 'Copy';\n        btn.setAttribute('aria-label', 'Copy code');\n        btn.addEventListener('click', async () => {\n          try {\n            await navigator.clipboard.writeText(code.textContent || '');\n            btn.textContent = 'Copied';\n            btn.dataset.copied = 'true';\n            setTimeout(() => { btn.textContent = 'Copy'; delete btn.dataset.copied; }, 1800);\n          } catch {\n            btn.textContent = 'Failed';\n            setTimeout(() => { btn.textContent = 'Copy'; }, 1800);\n          }\n        });\n        bar.append(lang, btn);\n        pre.parentNode.insertBefore(wrapper, pre);\n        wrapper.append(bar, pre);\n      });\n    });\n  }\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });\n  else init();\n})();"
+    }
+  ],
+  "gscan": {
+    "rules_satisfied": [
+      "GS010-PJ-VALID"
+    ],
+    "notes": "Progressively enhances Ghost code cards with copy feedback; zero dependencies."
+  },
+  "styleSlots": {
+    "class": [
+      ".ghcn-code-copy-hook"
+    ]
+  }
+}

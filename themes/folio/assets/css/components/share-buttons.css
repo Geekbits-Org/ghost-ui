@@ -1,0 +1,23 @@
+@layer theme, base, components, utilities;
+@layer components {
+.ghcn-share { box-sizing: border-box; min-width: 0; margin-block: var(--ghcn-section-space, clamp(24px, 4vw, 48px)); font-family: inherit; font-size: var(--ghcn-text-body, 16px); line-height: 1.5; color: var(--foreground); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.ghcn-share *, .ghcn-share *::before, .ghcn-share *::after { box-sizing: border-box; }
+.ghcn-share__title { font-size: var(--ghcn-text-small, 14px); font-weight: 600; color: var(--muted-foreground); }
+.ghcn-share__list { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ghcn-share__btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--ghcn-control-radius, var(--radius, 8px)); background: var(--card); color: var(--foreground); font: inherit; font-size: var(--ghcn-text-meta, 13px); font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; }
+.ghcn-share__btn[hidden] { display: none; }
+.ghcn-share__btn:hover { background: var(--muted); border-color: color-mix(in srgb, var(--foreground) 22%, var(--border)); }
+.ghcn-share:where([data-size="sm"]) .ghcn-share__btn { min-height: 30px; padding: 4px 9px; font-size: 12px; }
+.ghcn-share:where([data-size="lg"]) .ghcn-share__btn { min-height: 42px; padding: 8px 15px; font-size: 14px; }
+.ghcn-share:where([data-variant="icon"]) .ghcn-share__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ghcn-share:where([data-variant="icon"]) .ghcn-share__btn { width: 36px; padding: 0; }
+.ghcn-share:where([data-variant="icon"][data-size="sm"]) .ghcn-share__btn { width: 30px; }
+.ghcn-share:where([data-variant="icon"][data-size="lg"]) .ghcn-share__btn { width: 42px; }
+.ghcn-share:where([data-variant="ghost"]) .ghcn-share__btn { border-color: transparent; background: transparent; color: var(--muted-foreground); }
+.ghcn-share:where([data-variant="ghost"]) .ghcn-share__btn:hover { background: var(--muted); color: var(--foreground); }
+.ghcn-share__status { font-size: var(--ghcn-text-meta, 13px); color: var(--muted-foreground); }
+.ghcn-share__status:empty { display: none; }
+.ghcn-share:focus-visible, :where(.ghcn-share) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ghcn-share__btn { transition: none; } }
+
+}

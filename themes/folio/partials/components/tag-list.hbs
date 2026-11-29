@@ -1,0 +1,5 @@
+{{!-- Styling parameters: class, listClass, linkClass --}}
+{{#with this as |ghostcnStyles|}}
+{{!-- Use inside {{#post}}; Ghost foreach filters internal tags. --}}
+{{#foreach tags visibility="public"}}{{#if @first}}<nav class="ghcn-tag-list{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" aria-label="Post tags"><ul class="ghcn-tag-list__items{{#if ghostcnStyles.listClass}} {{ghostcnStyles.listClass}}{{/if}}">{{/if}}<li><a class="ghcn-tag-list__link{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}}" href="{{url}}">{{name}}</a></li>{{#if @last}}</ul></nav>{{/if}}{{/foreach}}
+{{/with}}

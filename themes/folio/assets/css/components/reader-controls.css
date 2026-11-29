@@ -1,0 +1,21 @@
+@layer theme, base, components, utilities;
+@layer components {
+.ghcn-reader-controls { box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; padding: 4px; border: 1px solid var(--border); border-radius: 9999px; background: var(--secondary); color: var(--foreground); font-family: inherit; font-size: 13px; line-height: 1; }
+.ghcn-reader-controls *, .ghcn-reader-controls *::before, .ghcn-reader-controls *::after { box-sizing: border-box; }
+.ghcn-reader-controls:where([data-variant="outline"]) { background: var(--card, var(--background)); border-radius: var(--ghcn-control-radius, var(--radius, 8px)); }
+.ghcn-reader-controls:where([data-variant="compact"]) { padding: 2px; gap: 4px; font-size: 12px; }
+.ghcn-reader-controls__group { display: inline-flex; align-items: center; gap: 2px; }
+.ghcn-reader-controls__divider { width: 1px; height: 18px; background: var(--border); }
+.ghcn-reader-controls__btn { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 28px; padding: 0 9px; border: 1px solid transparent; border-radius: 9999px; background: transparent; color: var(--muted-foreground); font: inherit; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; }
+.ghcn-reader-controls:where([data-variant="outline"]) .ghcn-reader-controls__btn { border-radius: calc(var(--ghcn-control-radius, var(--radius, 8px)) - 2px); }
+.ghcn-reader-controls:where([data-variant="compact"]) .ghcn-reader-controls__btn { min-width: 26px; height: 24px; padding: 0 7px; }
+.ghcn-reader-controls__btn--serif { font-family: Georgia, Cambria, "Times New Roman", Times, serif; }
+.ghcn-reader-controls__btn:hover { color: var(--foreground); }
+.ghcn-reader-controls__btn[aria-pressed="true"] { background: var(--background); color: var(--foreground); border-color: var(--border); box-shadow: 0 1px 2px rgba(0, 0, 0, .06); }
+[data-ghcn-font-size="sm"] { font-size: 15px; line-height: 1.65; }
+[data-ghcn-font-size="md"] { font-size: 17px; line-height: 1.72; }
+[data-ghcn-font-size="lg"] { font-size: 20px; line-height: 1.78; }
+[data-ghcn-font-family="serif"] { font-family: Georgia, Cambria, "Times New Roman", Times, serif; }
+[data-ghcn-font-family="sans"] { font-family: inherit; }
+.ghcn-reader-controls:focus-visible, :where(.ghcn-reader-controls) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }
+}

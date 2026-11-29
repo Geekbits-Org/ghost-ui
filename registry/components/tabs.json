@@ -1,0 +1,81 @@
+{
+  "name": "tabs",
+  "type": "components:ui",
+  "description": "Accessible tabbed panel switcher with underline, pills, and boxed variants plus arrow-key navigation.",
+  "dependencies": [],
+  "ghost_version": ">=5.0.0",
+  "parameters": {
+    "variant": {
+      "description": "Tab bar treatment (underline default, pills, or boxed).",
+      "options": [
+        "default",
+        "pills",
+        "boxed"
+      ],
+      "default": "default"
+    },
+    "ariaLabel": {
+      "description": "Accessible label for the tablist.",
+      "default": "Content tabs"
+    },
+    "tab1Label": {
+      "description": "First tab label.",
+      "default": "Overview"
+    },
+    "tab1Body": {
+      "description": "First tab escaped text body."
+    },
+    "tab2Label": {
+      "description": "Optional second tab label."
+    },
+    "tab2Body": {
+      "description": "Second tab escaped text body."
+    },
+    "tab3Label": {
+      "description": "Optional third tab label."
+    },
+    "tab3Body": {
+      "description": "Third tab escaped text body."
+    }
+  },
+  "files": [
+    {
+      "name": "tabs.hbs",
+      "type": "partial",
+      "target": "partials/components/tabs.hbs",
+      "content": "{{!-- Styling parameters: class, listClass, triggerClass, panelClass --}}\n{{#with this as |ghostcnStyles|}}\n<div class=\"ghcn-tabs{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-ghcn-tabs data-variant=\"{{#match variant \"pills\"}}pills{{else}}{{#match variant \"boxed\"}}boxed{{else}}default{{/match}}{{/match}}\">\n  <div class=\"ghcn-tabs__list{{#if ghostcnStyles.listClass}} {{ghostcnStyles.listClass}}{{/if}}\" role=\"tablist\" aria-label=\"{{#if ariaLabel}}{{ariaLabel}}{{else}}Content tabs{{/if}}\">\n    <button type=\"button\" class=\"ghcn-tabs__trigger{{#if ghostcnStyles.triggerClass}} {{ghostcnStyles.triggerClass}}{{/if}}\" role=\"tab\" data-tab-trigger aria-selected=\"true\" tabindex=\"0\">{{#if tab1Label}}{{tab1Label}}{{else}}Overview{{/if}}</button>\n    {{#if tab2Label}}<button type=\"button\" class=\"ghcn-tabs__trigger{{#if ghostcnStyles.triggerClass}} {{ghostcnStyles.triggerClass}}{{/if}}\" role=\"tab\" data-tab-trigger aria-selected=\"false\" tabindex=\"-1\">{{tab2Label}}</button>{{/if}}\n    {{#if tab3Label}}<button type=\"button\" class=\"ghcn-tabs__trigger{{#if ghostcnStyles.triggerClass}} {{ghostcnStyles.triggerClass}}{{/if}}\" role=\"tab\" data-tab-trigger aria-selected=\"false\" tabindex=\"-1\">{{tab3Label}}</button>{{/if}}\n  </div>\n  <div class=\"ghcn-tabs__panel{{#if ghostcnStyles.panelClass}} {{ghostcnStyles.panelClass}}{{/if}}\" role=\"tabpanel\" data-tab-panel>\n    {{#> @partial-block}}{{#if tab1Body}}<p>{{tab1Body}}</p>{{else}}<p>Use tabs to organize related content without cluttering the page.</p>{{/if}}{{/@partial-block}}\n  </div>\n  {{#if tab2Label}}\n  <div class=\"ghcn-tabs__panel{{#if ghostcnStyles.panelClass}} {{ghostcnStyles.panelClass}}{{/if}}\" role=\"tabpanel\" data-tab-panel hidden>\n    {{#if tab2Body}}<p>{{tab2Body}}</p>{{/if}}\n  </div>\n  {{/if}}\n  {{#if tab3Label}}\n  <div class=\"ghcn-tabs__panel{{#if ghostcnStyles.panelClass}} {{ghostcnStyles.panelClass}}{{/if}}\" role=\"tabpanel\" data-tab-panel hidden>\n    {{#if tab3Body}}<p>{{tab3Body}}</p>{{/if}}\n  </div>\n  {{/if}}\n</div>\n{{/with}}"
+    },
+    {
+      "name": "tabs.css",
+      "type": "style",
+      "target": "assets/css/components/tabs.css",
+      "content": ".ghcn-tabs { box-sizing: border-box; font-family: inherit; font-size: var(--ghcn-text-body, 16px); line-height: 1.5; color: var(--foreground); }\n.ghcn-tabs *, .ghcn-tabs *::before, .ghcn-tabs *::after { box-sizing: border-box; }\n.ghcn-tabs:focus-visible, :where(.ghcn-tabs) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }\n.ghcn-tabs { width: 100%; }\n.ghcn-tabs__list { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; border-bottom: 1px solid var(--border); }\n.ghcn-tabs:where([data-variant=\"pills\"]) .ghcn-tabs__list { border-bottom: 0; gap: 6px; }\n.ghcn-tabs:where([data-variant=\"boxed\"]) .ghcn-tabs__list { display: inline-flex; border-bottom: 0; padding: 4px; border: 1px solid var(--border); border-radius: var(--ghcn-control-radius, var(--radius, 8px)); background: var(--secondary); }\n.ghcn-tabs__trigger { position: relative; padding: 9px 14px; border: 1px solid transparent; border-bottom: 2px solid transparent; margin-bottom: -1px; background: transparent; color: var(--muted-foreground); font: inherit; font-size: var(--ghcn-text-small, 14px); font-weight: 600; cursor: pointer; transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease; }\n.ghcn-tabs__trigger:hover { color: var(--foreground); }\n.ghcn-tabs__trigger[aria-selected=\"true\"] { color: var(--foreground); border-bottom-color: var(--primary); }\n.ghcn-tabs:where([data-variant=\"pills\"]) .ghcn-tabs__trigger { margin-bottom: 0; padding: 6px 13px; border-radius: 9999px; border: 1px solid transparent; }\n.ghcn-tabs:where([data-variant=\"pills\"]) .ghcn-tabs__trigger[aria-selected=\"true\"] { background: var(--primary); color: var(--primary-foreground); border-color: transparent; }\n.ghcn-tabs:where([data-variant=\"boxed\"]) .ghcn-tabs__trigger { margin-bottom: 0; padding: 6px 13px; border-radius: calc(var(--ghcn-control-radius, var(--radius, 8px)) - 2px); border: 1px solid transparent; }\n.ghcn-tabs:where([data-variant=\"boxed\"]) .ghcn-tabs__trigger[aria-selected=\"true\"] { background: var(--background); color: var(--foreground); border-color: var(--border); box-shadow: 0 1px 2px #0001; }\n.ghcn-tabs__panel { padding-top: 16px; color: var(--muted-foreground); font-size: var(--ghcn-text-small, 14px); }\n.ghcn-tabs__panel[hidden] { display: none; }\n.ghcn-tabs__panel > :first-child { margin-top: 0; }\n.ghcn-tabs__panel > :last-child { margin-bottom: 0; }\n@media (prefers-reduced-motion: reduce) { .ghcn-tabs__trigger { transition: none; } }\n"
+    },
+    {
+      "name": "tabs.js",
+      "type": "js",
+      "target": "assets/js/components/tabs.js",
+      "content": "/* ghostcn tabs: accessible WAI-ARIA tablist with arrow-key navigation and zero-JS fallback. */\n(() => {\n  function init() {\n    document.querySelectorAll('[data-ghcn-tabs]').forEach(root => {\n      if (root.dataset.ghcnTabsReady) return;\n      const buttons = [...root.querySelectorAll('[data-tab-trigger]')];\n      const panels = [...root.querySelectorAll('[data-tab-panel]')];\n      if (!buttons.length || !panels.length) return;\n      root.dataset.ghcnTabsReady = 'true';\n      const activate = (index, focus) => {\n        const idx = ((index % buttons.length) + buttons.length) % buttons.length;\n        buttons.forEach((btn, i) => {\n          const active = i === idx;\n          btn.setAttribute('aria-selected', String(active));\n          btn.tabIndex = active ? 0 : -1;\n          if (active && focus) btn.focus();\n        });\n        panels.forEach((panel, i) => { panel.hidden = i !== idx; });\n      };\n      buttons.forEach((btn, index) => {\n        btn.addEventListener('click', () => activate(index, false));\n        btn.addEventListener('keydown', event => {\n          if (event.key === 'ArrowRight') { event.preventDefault(); activate(index + 1, true); }\n          else if (event.key === 'ArrowLeft') { event.preventDefault(); activate(index - 1, true); }\n          else if (event.key === 'Home') { event.preventDefault(); activate(0, true); }\n          else if (event.key === 'End') { event.preventDefault(); activate(buttons.length - 1, true); }\n        });\n      });\n      activate(0, false);\n    });\n  }\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });\n  else init();\n})();"
+    }
+  ],
+  "gscan": {
+    "rules_satisfied": [
+      "GS010-PJ-VALID"
+    ],
+    "notes": "Self-contained Ghostcn UI primitive."
+  },
+  "styleSlots": {
+    "class": [
+      ".ghcn-tabs"
+    ],
+    "listClass": [
+      ".ghcn-tabs__list"
+    ],
+    "triggerClass": [
+      ".ghcn-tabs__trigger"
+    ],
+    "panelClass": [
+      ".ghcn-tabs__panel"
+    ]
+  }
+}

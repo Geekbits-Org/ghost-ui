@@ -1,0 +1,61 @@
+{
+  "name": "subscribe-bar",
+  "type": "components:members",
+  "description": "Compact single-row native Ghost members subscribe bar for headers, footers, and hero sections.",
+  "dependencies": [],
+  "ghost_version": ">=5.0.0",
+  "parameters": {
+    "variant": {
+      "description": "Surface style: default, outline, or filled.",
+      "default": "default"
+    },
+    "size": {
+      "description": "Control height: sm, default, or lg.",
+      "default": "default"
+    },
+    "placeholder": {
+      "description": "Email input placeholder text.",
+      "default": "you@example.com"
+    },
+    "buttonText": {
+      "description": "Submit button text.",
+      "default": "Subscribe"
+    },
+    "ariaLabel": {
+      "description": "Accessible label for the email input.",
+      "default": "Email address"
+    }
+  },
+  "files": [
+    {
+      "name": "subscribe-bar.hbs",
+      "type": "partial",
+      "target": "partials/components/subscribe-bar.hbs",
+      "content": "{{!-- Styling parameters: class, inputClass, buttonClass --}}\n{{#with this as |ghostcnStyles|}}\n{{#if @site.members_enabled}}\n{{#unless @site.members_invite_only}}\n{{#if @site.allow_self_signup}}\n{{#unless @member}}\n<div class=\"ghcn-subscribe-bar{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-variant=\"{{#match variant \"outline\"}}outline{{else}}{{#match variant \"filled\"}}filled{{else}}default{{/match}}{{/match}}\" data-size=\"{{#match size \"sm\"}}sm{{else}}{{#match size \"lg\"}}lg{{else}}default{{/match}}{{/match}}\">\n  {{#if @site.portal_signup_checkbox_required}}\n  <a class=\"ghcn-subscribe-bar__button{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}\" href=\"#/portal/signup\" data-portal=\"signup\">{{#if buttonText}}{{buttonText}}{{else}}Subscribe{{/if}}</a>\n  {{else}}\n  <form class=\"ghcn-subscribe-bar__form\" data-members-form=\"subscribe\">\n    <div class=\"ghcn-subscribe-bar__row\">\n      <input\n        class=\"ghcn-subscribe-bar__input{{#if ghostcnStyles.inputClass}} {{ghostcnStyles.inputClass}}{{/if}}\"\n        data-members-email\n        type=\"email\"\n        autocomplete=\"email\"\n        required\n        aria-label=\"{{#if ariaLabel}}{{ariaLabel}}{{else}}Email address{{/if}}\"\n        placeholder=\"{{#if placeholder}}{{placeholder}}{{else}}you@example.com{{/if}}\"\n      />\n      <button class=\"ghcn-subscribe-bar__button{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}\" type=\"submit\">{{#if buttonText}}{{buttonText}}{{else}}Subscribe{{/if}}</button>\n    </div>\n    <p class=\"ghcn-subscribe-bar__status ghcn-subscribe-bar__status--success\" role=\"status\" data-members-success>\n      <svg aria-hidden=\"true\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 8.5 6.5 12 13 4\"/></svg>\n      <span>Check your inbox to confirm your subscription.</span>\n    </p>\n    <p class=\"ghcn-subscribe-bar__status ghcn-subscribe-bar__status--error\" role=\"alert\" data-members-error>\n      <svg aria-hidden=\"true\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4l8 8M12 4l-8 8\"/></svg>\n      <span>Please enter a valid email address.</span>\n    </p>\n  </form>\n  {{/if}}\n</div>\n{{/unless}}\n{{/if}}\n{{/unless}}\n{{/if}}\n{{/with}}"
+    },
+    {
+      "name": "subscribe-bar.css",
+      "type": "style",
+      "target": "assets/css/components/subscribe-bar.css",
+      "content": ".ghcn-subscribe-bar { box-sizing: border-box; width: 100%; max-width: 460px; font-family: inherit; font-size: var(--ghcn-text-small, 14px); color: var(--foreground); }\n.ghcn-subscribe-bar *, .ghcn-subscribe-bar *::before, .ghcn-subscribe-bar *::after { box-sizing: border-box; }\n.ghcn-subscribe-bar__form { display: grid; gap: 6px; margin: 0; }\n.ghcn-subscribe-bar__row { display: flex; align-items: stretch; gap: 6px; padding: 4px; border: 1px solid var(--input, var(--border)); border-radius: calc(var(--ghcn-control-radius, var(--radius, 8px)) + 3px); background: var(--card, var(--background)); box-shadow: 0 1px 2px rgba(0, 0, 0, .04); transition: border-color 150ms ease, box-shadow 150ms ease; }\n.ghcn-subscribe-bar__row:focus-within { border-color: var(--ring, var(--primary)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring, var(--primary)) 16%, transparent); }\n.ghcn-subscribe-bar:where([data-variant=\"outline\"]) .ghcn-subscribe-bar__row { background: transparent; box-shadow: none; }\n.ghcn-subscribe-bar:where([data-variant=\"filled\"]) .ghcn-subscribe-bar__row { background: var(--secondary); border-color: transparent; box-shadow: none; }\n.ghcn-subscribe-bar:where([data-variant=\"filled\"]) .ghcn-subscribe-bar__row:focus-within { background: var(--background); border-color: var(--ring, var(--primary)); }\n.ghcn-subscribe-bar__input { flex: 1 1 auto; min-width: 0; min-height: 36px; padding: 0 12px; border: 0; border-radius: var(--ghcn-control-radius, var(--radius, 8px)); background: transparent; color: var(--foreground); font: inherit; font-size: 14px; line-height: 1.25; outline: none; }\n.ghcn-subscribe-bar__input::placeholder { color: var(--muted-foreground); }\n.ghcn-subscribe-bar__button { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 16px; border: 1px solid transparent; border-radius: var(--ghcn-control-radius, var(--radius, 8px)); background: var(--primary); color: var(--primary-foreground); font: inherit; font-size: 13px; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; transition: opacity 150ms ease; }\n.ghcn-subscribe-bar__button:hover { opacity: .9; }\n.ghcn-subscribe-bar:where([data-size=\"sm\"]) .ghcn-subscribe-bar__row { padding: 3px; }\n.ghcn-subscribe-bar:where([data-size=\"sm\"]) .ghcn-subscribe-bar__input { min-height: 30px; padding: 0 10px; font-size: 13px; }\n.ghcn-subscribe-bar:where([data-size=\"sm\"]) .ghcn-subscribe-bar__button { min-height: 30px; padding: 0 12px; font-size: 12px; }\n.ghcn-subscribe-bar:where([data-size=\"lg\"]) .ghcn-subscribe-bar__row { padding: 5px; }\n.ghcn-subscribe-bar:where([data-size=\"lg\"]) .ghcn-subscribe-bar__input { min-height: 44px; padding: 0 14px; font-size: 15px; }\n.ghcn-subscribe-bar:where([data-size=\"lg\"]) .ghcn-subscribe-bar__button { min-height: 44px; padding: 0 20px; font-size: 14px; }\n.ghcn-subscribe-bar__form.loading .ghcn-subscribe-bar__button { opacity: .65; pointer-events: none; }\n.ghcn-subscribe-bar__status { display: none; align-items: center; gap: 6px; margin: 2px 0 0 4px; font-size: 12px; font-weight: 500; line-height: 1.4; }\n.ghcn-subscribe-bar__form.success .ghcn-subscribe-bar__status--success,\n.ghcn-subscribe-bar__form.error .ghcn-subscribe-bar__status--error { display: inline-flex; }\n.ghcn-subscribe-bar__status--success { color: var(--success, #15803d); }\n.ghcn-subscribe-bar__status--error { color: var(--destructive, #dc2626); }\n@media (max-width: 420px) { .ghcn-subscribe-bar__row { flex-direction: column; padding: 6px; } .ghcn-subscribe-bar__button { width: 100%; } }\n.ghcn-subscribe-bar__button:focus-visible, :where(.ghcn-subscribe-bar__button) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }"
+    }
+  ],
+  "gscan": {
+    "rules_satisfied": [
+      "GS010-PJ-VALID",
+      "GS050-MEMBERS-FORM"
+    ],
+    "notes": "Uses Ghost native data-members-form and respects portal_signup_checkbox_required."
+  },
+  "styleSlots": {
+    "class": [
+      ".ghcn-subscribe-bar"
+    ],
+    "inputClass": [
+      ".ghcn-subscribe-bar__input"
+    ],
+    "buttonClass": [
+      ".ghcn-subscribe-bar__button"
+    ]
+  }
+}

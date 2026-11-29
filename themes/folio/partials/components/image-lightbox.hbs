@@ -1,0 +1,21 @@
+{{!-- Styling parameters: class --}}
+{{#with this as |ghostcnStyles|}}
+<div class="ghcn-lightbox{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-ghcn-lightbox data-content-selector="{{#if contentSelector}}{{contentSelector}}{{else}}.ghcn-article-content{{/if}}">
+  <dialog class="ghcn-lightbox__dialog" aria-label="Image viewer">
+    <div class="ghcn-lightbox__frame">
+      <div class="ghcn-lightbox__toolbar">
+        <span class="ghcn-lightbox__counter" data-lightbox-counter></span>
+        <button type="button" class="ghcn-lightbox__btn" data-lightbox-close aria-label="Close image viewer">
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+        </button>
+      </div>
+      <div class="ghcn-lightbox__stage">
+        <button type="button" class="ghcn-lightbox__btn ghcn-lightbox__nav" data-lightbox-prev aria-label="Previous image" hidden>&larr;</button>
+        <img class="ghcn-lightbox__img" data-lightbox-img alt="" />
+        <button type="button" class="ghcn-lightbox__btn ghcn-lightbox__nav" data-lightbox-next aria-label="Next image" hidden>&rarr;</button>
+      </div>
+      <p class="ghcn-lightbox__caption" data-lightbox-caption></p>
+    </div>
+  </dialog>
+</div>
+{{/with}}

@@ -1,0 +1,11 @@
+@layer theme, base, components, utilities;
+@layer components {
+.ghcn-tag-grid { box-sizing: border-box; min-width: 0; margin-block: var(--ghcn-section-space, clamp(24px, 4vw, 48px)); font-family: inherit; font-size: var(--ghcn-text-body, 16px); line-height: 1.5; color: var(--foreground); width: min(100% - 32px, 1152px); margin-inline: auto; }
+.ghcn-tag-grid__title { font-size: var(--ghcn-title-section, clamp(24px, 3vw, 32px)); font-weight: 700; line-height: 1.18; letter-spacing: -.035em; text-wrap: balance; margin: 0 0 var(--ghcn-section-gap, 20px); }
+.ghcn-tag-grid__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--ghcn-grid-gap, 16px); }
+.ghcn-tag-grid__grid > * { min-width: 0; }
+.ghcn-tag-grid__empty { color: var(--muted-foreground); }
+:where(.ghcn-tag-grid__grid) > .ghcn-ui-card { display: flex; flex-direction: column; }
+:where(.ghcn-tag-grid__grid) .ghcn-ui-card__content { margin-top: auto; }
+
+}

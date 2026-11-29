@@ -1,0 +1,17 @@
+{{!-- Styling parameters: class, titleClass, countClass --}}
+{{#with this as |ghostcnStyles|}}
+{{#if comments}}
+<section class="ghcn-comments{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" id="comments" data-variant="{{#match variant "minimal"}}minimal{{else}}{{#match variant "muted"}}muted{{else}}default{{/match}}{{/match}}" aria-label="{{#if heading}}{{heading}}{{else}}Discussion{{/if}}">
+  <header class="ghcn-comments__header">
+    <div class="ghcn-comments__heading-row">
+      <h2 class="ghcn-comments__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">{{#if heading}}{{heading}}{{else}}Discussion{{/if}}</h2>
+      <span class="ghcn-comments__count{{#if ghostcnStyles.countClass}} {{ghostcnStyles.countClass}}{{/if}}">{{comment_count empty="0 comments" singular="1 comment" plural="% comments"}}</span>
+    </div>
+    {{#if description}}<p class="ghcn-comments__desc">{{description}}</p>{{/if}}
+  </header>
+  <div class="ghcn-comments__frame">
+    {{comments title="" count=false}}
+  </div>
+</section>
+{{/if}}
+{{/with}}

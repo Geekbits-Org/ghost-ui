@@ -1,0 +1,39 @@
+{{!-- Styling parameters: class, titleClass, buttonClass --}}
+{{#with this as |ghostcnStyles|}}
+{{#if @site.members_enabled}}
+{{#unless @site.members_invite_only}}
+{{#if @site.allow_self_signup}}
+{{#unless @member}}
+<aside
+  class="ghcn-sticky-sub{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}"
+  data-ghcn-sticky-sub
+  data-variant="{{#match variant "bar"}}bar{{else}}{{#match variant "minimal"}}minimal{{else}}default{{/match}}{{/match}}"
+  data-threshold="{{#if threshold}}{{threshold}}{{else}}35{{/if}}"
+  data-always-visible="{{#if alwaysVisible}}true{{else}}false{{/if}}"
+  data-dismiss-key="{{#if dismissKey}}{{dismissKey}}{{else}}default{{/if}}"
+  data-visible="{{#if alwaysVisible}}true{{else}}false{{/if}}"
+  aria-label="{{#if heading}}{{heading}}{{else}}Subscribe to newsletter{{/if}}"
+>
+  <div class="ghcn-sticky-sub__copy">
+    <p class="ghcn-sticky-sub__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">{{#if heading}}{{heading}}{{else}}Enjoying this story?{{/if}}</p>
+    {{#if description}}<p class="ghcn-sticky-sub__desc">{{description}}</p>{{/if}}
+  </div>
+  {{#if @site.portal_signup_checkbox_required}}
+  <a class="ghcn-sticky-sub__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}" href="#/portal/signup" data-portal="signup">{{#if buttonText}}{{buttonText}}{{else}}Subscribe{{/if}}</a>
+  {{else}}
+  <form class="ghcn-sticky-sub__form" data-members-form="subscribe">
+    <input class="ghcn-sticky-sub__input" data-members-email type="email" autocomplete="email" required aria-label="Email address" placeholder="{{#if placeholder}}{{placeholder}}{{else}}you@example.com{{/if}}" />
+    <button class="ghcn-sticky-sub__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}" type="submit">{{#if buttonText}}{{buttonText}}{{else}}Subscribe{{/if}}</button>
+    <span class="ghcn-sticky-sub__msg ghcn-sticky-sub__msg--ok" role="status" data-members-success>Check your inbox to confirm.</span>
+    <span class="ghcn-sticky-sub__msg ghcn-sticky-sub__msg--err" role="alert" data-members-error>Enter a valid email.</span>
+  </form>
+  {{/if}}
+  <button type="button" class="ghcn-sticky-sub__close" data-sticky-sub-close aria-label="Dismiss subscribe prompt">
+    <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+  </button>
+</aside>
+{{/unless}}
+{{/if}}
+{{/unless}}
+{{/if}}
+{{/with}}

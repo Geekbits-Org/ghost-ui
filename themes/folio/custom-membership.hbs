@@ -1,0 +1,58 @@
+{{!< default}}
+
+{{#page}}
+{{> "components/hero"
+    variant="default"
+    eyebrow="Membership"
+    heading=title
+    description=custom_excerpt
+    primaryText="Choose a plan"
+    primaryHref="#plans"
+    secondaryText="Sign in"
+    secondaryHref="#/portal/signin"
+}}
+
+{{> "components/stat-strip"
+    variant="default"
+    stat1Value="100%"
+    stat1Label="Reader-supported"
+    stat2Value="Weekly"
+    stat2Label="Original dispatches"
+    stat3Value="Full archive"
+    stat3Label="Instant access"
+}}
+
+{{#if html}}
+<div class="folio-post__shell folio-membership-intro">
+    <div class="ghcn-article-content folio-prose">
+        {{content}}
+    </div>
+</div>
+{{/if}}
+{{/page}}
+
+<div id="plans">
+    {{> "components/pricing-table" title="Choose your membership"}}
+</div>
+
+{{> "components/tier-comparison"
+    variant="striped"
+    heading="Compare what's included"
+    description="Every tier supports independent writing and can be changed or cancelled anytime."
+}}
+
+<div class="folio-container folio-narrow">
+    {{> "components/pull-quote"
+        variant="card"
+        quote="Easily the most thoughtful publication in my inbox every week. Worth every penny of the annual membership."
+        attribution="Member review"
+        role="Annual supporter"
+    }}
+</div>
+
+{{> "components/faq-section"
+    variant="split"
+    eyebrow="Questions"
+    heading="Membership FAQ"
+    description="Everything you need to know about billing, newsletter delivery, and managing your account."
+}}

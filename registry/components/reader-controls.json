@@ -1,0 +1,60 @@
+{
+  "name": "reader-controls",
+  "type": "components:content",
+  "description": "Compact reading comfort toolbar letting readers adjust article font size and serif/sans typeface with localStorage persistence.",
+  "dependencies": [],
+  "ghost_version": ">=5.0.0",
+  "parameters": {
+    "variant": {
+      "description": "Toolbar style: default, outline, or compact.",
+      "options": [
+        "default",
+        "outline",
+        "compact"
+      ],
+      "default": "default"
+    },
+    "contentSelector": {
+      "description": "CSS selector of the article body container to style.",
+      "default": ".ghcn-article-content"
+    },
+    "ariaLabel": {
+      "description": "Accessible toolbar label.",
+      "default": "Reading display preferences"
+    }
+  },
+  "files": [
+    {
+      "name": "reader-controls.hbs",
+      "type": "partial",
+      "target": "partials/components/reader-controls.hbs",
+      "content": "{{!-- Styling parameters: class, buttonClass --}}\n{{#with this as |ghostcnStyles|}}\n<div class=\"ghcn-reader-controls{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-ghcn-reader-controls data-variant=\"{{#match variant \"outline\"}}outline{{else}}{{#match variant \"compact\"}}compact{{else}}default{{/match}}{{/match}}\" data-content-selector=\"{{#if contentSelector}}{{contentSelector}}{{else}}.ghcn-article-content{{/if}}\" role=\"toolbar\" aria-label=\"{{#if ariaLabel}}{{ariaLabel}}{{else}}Reading display preferences{{/if}}\">\n  <div class=\"ghcn-reader-controls__group\" role=\"group\" aria-label=\"Text size\">\n    <button type=\"button\" class=\"ghcn-reader-controls__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}\" data-reader-size=\"sm\" aria-label=\"Smaller text\" aria-pressed=\"false\">A-</button>\n    <button type=\"button\" class=\"ghcn-reader-controls__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}\" data-reader-size=\"md\" aria-label=\"Default text size\" aria-pressed=\"true\">A</button>\n    <button type=\"button\" class=\"ghcn-reader-controls__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}\" data-reader-size=\"lg\" aria-label=\"Larger text\" aria-pressed=\"false\">A+</button>\n  </div>\n  <span class=\"ghcn-reader-controls__divider\" aria-hidden=\"true\"></span>\n  <div class=\"ghcn-reader-controls__group\" role=\"group\" aria-label=\"Typeface\">\n    <button type=\"button\" class=\"ghcn-reader-controls__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}\" data-reader-font=\"sans\" aria-pressed=\"true\">Sans</button>\n    <button type=\"button\" class=\"ghcn-reader-controls__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-reader-controls__btn--serif\" data-reader-font=\"serif\" aria-pressed=\"false\">Serif</button>\n  </div>\n</div>\n{{/with}}"
+    },
+    {
+      "name": "reader-controls.css",
+      "type": "style",
+      "target": "assets/css/components/reader-controls.css",
+      "content": ".ghcn-reader-controls { box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; padding: 4px; border: 1px solid var(--border); border-radius: 9999px; background: var(--secondary); color: var(--foreground); font-family: inherit; font-size: 13px; line-height: 1; }\n.ghcn-reader-controls *, .ghcn-reader-controls *::before, .ghcn-reader-controls *::after { box-sizing: border-box; }\n.ghcn-reader-controls:where([data-variant=\"outline\"]) { background: var(--card, var(--background)); border-radius: var(--ghcn-control-radius, var(--radius, 8px)); }\n.ghcn-reader-controls:where([data-variant=\"compact\"]) { padding: 2px; gap: 4px; font-size: 12px; }\n.ghcn-reader-controls__group { display: inline-flex; align-items: center; gap: 2px; }\n.ghcn-reader-controls__divider { width: 1px; height: 18px; background: var(--border); }\n.ghcn-reader-controls__btn { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 28px; padding: 0 9px; border: 1px solid transparent; border-radius: 9999px; background: transparent; color: var(--muted-foreground); font: inherit; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; }\n.ghcn-reader-controls:where([data-variant=\"outline\"]) .ghcn-reader-controls__btn { border-radius: calc(var(--ghcn-control-radius, var(--radius, 8px)) - 2px); }\n.ghcn-reader-controls:where([data-variant=\"compact\"]) .ghcn-reader-controls__btn { min-width: 26px; height: 24px; padding: 0 7px; }\n.ghcn-reader-controls__btn--serif { font-family: Georgia, Cambria, \"Times New Roman\", Times, serif; }\n.ghcn-reader-controls__btn:hover { color: var(--foreground); }\n.ghcn-reader-controls__btn[aria-pressed=\"true\"] { background: var(--background); color: var(--foreground); border-color: var(--border); box-shadow: 0 1px 2px rgba(0, 0, 0, .06); }\n[data-ghcn-font-size=\"sm\"] { font-size: 15px; line-height: 1.65; }\n[data-ghcn-font-size=\"md\"] { font-size: 17px; line-height: 1.72; }\n[data-ghcn-font-size=\"lg\"] { font-size: 20px; line-height: 1.78; }\n[data-ghcn-font-family=\"serif\"] { font-family: Georgia, Cambria, \"Times New Roman\", Times, serif; }\n[data-ghcn-font-family=\"sans\"] { font-family: inherit; }\n.ghcn-reader-controls:focus-visible, :where(.ghcn-reader-controls) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }"
+    },
+    {
+      "name": "reader-controls.js",
+      "type": "js",
+      "target": "assets/js/components/reader-controls.js",
+      "content": "/* ghostcn reader-controls: persists article font size and serif/sans toggle via data attributes (CSP-safe). */\n(() => {\n  const SIZE_KEY = 'ghcn-reader-size';\n  const FONT_KEY = 'ghcn-reader-font';\n  const SIZES = ['sm', 'md', 'lg'];\n\n  function readStore(key, allowed, fallback) {\n    try {\n      const value = localStorage.getItem(key);\n      if (allowed.includes(value)) return value;\n    } catch {}\n    return fallback;\n  }\n\n  function apply(root, size, font, persist) {\n    const selector = root.dataset.contentSelector || '.ghcn-article-content';\n    const target = root.parentElement?.querySelector(selector) || document.querySelector(selector);\n    if (target) {\n      target.dataset.ghcnFontSize = size;\n      target.dataset.ghcnFontFamily = font;\n    }\n    if (persist) {\n      try { localStorage.setItem(SIZE_KEY, size); localStorage.setItem(FONT_KEY, font); } catch {}\n    }\n    root.dataset.sizeValue = size;\n    root.dataset.fontValue = font;\n    root.querySelectorAll('[data-reader-size]').forEach(btn => {\n      btn.setAttribute('aria-pressed', String(btn.dataset.readerSize === size));\n    });\n    root.querySelectorAll('[data-reader-font]').forEach(btn => {\n      btn.setAttribute('aria-pressed', String(btn.dataset.readerFont === font));\n    });\n  }\n\n  function init() {\n    const initialSize = readStore(SIZE_KEY, SIZES, 'md');\n    const initialFont = readStore(FONT_KEY, ['sans', 'serif'], 'sans');\n    document.querySelectorAll('[data-ghcn-reader-controls]').forEach(root => {\n      if (root.dataset.ghcnReaderReady) return;\n      root.dataset.ghcnReaderReady = 'true';\n      apply(root, initialSize, initialFont, false);\n      root.querySelectorAll('[data-reader-size]').forEach(btn => {\n        btn.addEventListener('click', () => {\n          const next = btn.dataset.readerSize;\n          if (SIZES.includes(next)) apply(root, next, root.dataset.fontValue || 'sans', true);\n        });\n      });\n      root.querySelectorAll('[data-reader-font]').forEach(btn => {\n        btn.addEventListener('click', () => {\n          const next = btn.dataset.readerFont;\n          if (next === 'sans' || next === 'serif') apply(root, root.dataset.sizeValue || 'md', next, true);\n        });\n      });\n    });\n  }\n\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });\n  else init();\n})();"
+    }
+  ],
+  "gscan": {
+    "rules_satisfied": [
+      "GS010-PJ-VALID"
+    ],
+    "notes": "CSP-safe data-attribute toggles persisted in localStorage; zero external dependencies."
+  },
+  "styleSlots": {
+    "class": [
+      ".ghcn-reader-controls"
+    ],
+    "buttonClass": [
+      ".ghcn-reader-controls__btn"
+    ]
+  }
+}

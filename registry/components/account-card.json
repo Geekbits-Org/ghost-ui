@@ -1,0 +1,57 @@
+{
+  "name": "account-card",
+  "type": "components:members",
+  "description": "Signed-in Ghost member profile panel with tier badge, Portal management links, sign-out action, and visitor sign-in fallback.",
+  "dependencies": [],
+  "ghost_version": ">=5.0.0",
+  "parameters": {
+    "variant": {
+      "description": "Card framing: default, compact, or minimal.",
+      "options": [
+        "default",
+        "compact",
+        "minimal"
+      ],
+      "default": "default"
+    },
+    "heading": {
+      "description": "Visitor fallback heading when no member is signed in.",
+      "default": "Sign in to your account"
+    },
+    "description": {
+      "description": "Visitor fallback description when no member is signed in."
+    }
+  },
+  "files": [
+    {
+      "name": "account-card.hbs",
+      "type": "partial",
+      "target": "partials/components/account-card.hbs",
+      "content": "{{!-- Styling parameters: class, titleClass, buttonClass --}}\n{{#with this as |ghostcnStyles|}}\n{{#if @site.members_enabled}}\n<section class=\"ghcn-account-card{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-variant=\"{{#match variant \"compact\"}}compact{{else}}{{#match variant \"minimal\"}}minimal{{else}}default{{/match}}{{/match}}\" aria-label=\"{{#if heading}}{{heading}}{{else}}Member account{{/if}}\">\n  {{#if @member}}\n  <div class=\"ghcn-account-card__top\">\n    <div class=\"ghcn-account-card__avatar\" aria-hidden=\"true\">\n      {{#if @member.avatar_image}}\n      <img src=\"{{@member.avatar_image}}\" alt=\"\" />\n      {{else}}\n      <span>{{#if @member.name}}{{@member.name.[0]}}{{else}}M{{/if}}</span>\n      {{/if}}\n    </div>\n    <div class=\"ghcn-account-card__identity\">\n      <div class=\"ghcn-account-card__name-row\">\n        <h3 class=\"ghcn-account-card__name{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}\">{{#if @member.name}}{{@member.name}}{{else}}Member{{/if}}</h3>\n        <span class=\"ghcn-account-card__badge{{#if @member.paid}} is-paid{{/if}}\">{{#if @member.paid}}Paid member{{else}}Free member{{/if}}</span>\n      </div>\n      {{#if @member.email}}<p class=\"ghcn-account-card__email\">{{@member.email}}</p>{{/if}}\n    </div>\n  </div>\n  <div class=\"ghcn-account-card__actions\">\n    {{#if @member.paid}}\n    <a class=\"ghcn-account-card__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-account-card__btn--primary\" href=\"#/portal/account/plans\" data-portal=\"account/plans\">Manage plan</a>\n    {{else}}\n    {{#if @site.paid_members_enabled}}\n    <a class=\"ghcn-account-card__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-account-card__btn--primary\" href=\"#/portal/account/plans\" data-portal=\"account/plans\">Upgrade membership</a>\n    {{/if}}\n    {{/if}}\n    <a class=\"ghcn-account-card__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-account-card__btn--outline\" href=\"#/portal/account\" data-portal=\"account\">Account settings</a>\n    <button type=\"button\" class=\"ghcn-account-card__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-account-card__btn--ghost\" data-members-signout>Sign out</button>\n  </div>\n  {{else}}\n  <div class=\"ghcn-account-card__visitor\">\n    <h3 class=\"ghcn-account-card__name{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}\">{{#if heading}}{{heading}}{{else}}Sign in to your account{{/if}}</h3>\n    <p class=\"ghcn-account-card__email\">{{#if description}}{{description}}{{else}}Manage your newsletter preferences, billing plan, and member-only access.{{/if}}</p>\n    <div class=\"ghcn-account-card__actions\">\n      <a class=\"ghcn-account-card__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-account-card__btn--primary\" href=\"#/portal/signin\" data-portal=\"signin\">Sign in</a>\n      {{#unless @site.members_invite_only}}{{#if @site.allow_self_signup}}\n      <a class=\"ghcn-account-card__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-account-card__btn--outline\" href=\"#/portal/signup\" data-portal=\"signup\">Create free account</a>\n      {{/if}}{{/unless}}\n    </div>\n  </div>\n  {{/if}}\n</section>\n{{/if}}\n{{/with}}"
+    },
+    {
+      "name": "account-card.css",
+      "type": "style",
+      "target": "assets/css/components/account-card.css",
+      "content": ".ghcn-account-card { box-sizing: border-box; min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--border, #e4e4e7); border-radius: var(--ghcn-panel-radius, min(var(--radius, 8px), 24px)); background: var(--card, #fff); color: var(--card-foreground, #09090b); margin-block: var(--ghcn-section-space, clamp(24px, 4vw, 48px)); width: min(100%, 560px); padding: var(--ghcn-panel-padding, clamp(16px, 3vw, 24px)); display: grid; gap: 18px; font-family: inherit; box-shadow: 0 1px 2px rgba(0, 0, 0, .04); }\n.ghcn-account-card *, .ghcn-account-card *::before, .ghcn-account-card *::after { box-sizing: border-box; }\n.ghcn-account-card:where([data-variant=\"compact\"]) { padding: 16px 18px; gap: 14px; }\n.ghcn-account-card:where([data-variant=\"minimal\"]) { background: transparent; border: 0; border-block: 1px solid var(--border); border-radius: 0; padding: 18px 0; box-shadow: none; }\n.ghcn-account-card__top { display: flex; align-items: center; gap: 14px; min-width: 0; }\n.ghcn-account-card__avatar { flex: 0 0 48px; width: 48px; height: 48px; border-radius: 9999px; overflow: hidden; display: grid; place-items: center; background: var(--secondary); color: var(--foreground); border: 1px solid var(--border); font-size: 18px; font-weight: 700; text-transform: uppercase; }\n.ghcn-account-card__avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }\n.ghcn-account-card__identity { flex: 1 1 auto; min-width: 0; display: grid; gap: 3px; }\n.ghcn-account-card__name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }\n.ghcn-account-card__name { font-size: var(--ghcn-title-card, 20px); font-weight: 650; line-height: 1.3; letter-spacing: -.025em; color: inherit; margin: 0; font-size: 17px; }\n.ghcn-account-card__badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 9999px; background: var(--secondary); color: var(--muted-foreground); font-size: 11.5px; font-weight: 600; }\n.ghcn-account-card__badge.is-paid { background: color-mix(in srgb, var(--primary) 13%, var(--background)); color: var(--primary); }\n.ghcn-account-card__email { margin: 0; color: var(--muted-foreground); font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere; }\n.ghcn-account-card__visitor { display: grid; gap: 8px; }\n.ghcn-account-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 4px; }\n.ghcn-account-card__btn { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 14px; border: 1px solid transparent; border-radius: var(--ghcn-control-radius, var(--radius, 8px)); font: inherit; font-size: 13px; font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer; transition: opacity 150ms ease, background-color 150ms ease, border-color 150ms ease; }\n.ghcn-account-card__btn--primary { background: var(--primary); color: var(--primary-foreground); }\n.ghcn-account-card__btn--primary:hover { opacity: .9; }\n.ghcn-account-card__btn--outline { background: var(--background); color: var(--foreground); border-color: var(--border); }\n.ghcn-account-card__btn--outline:hover { background: var(--secondary); }\n.ghcn-account-card__btn--ghost { background: transparent; color: var(--muted-foreground); }\n.ghcn-account-card__btn--ghost:hover { background: var(--secondary); color: var(--foreground); }\n.ghcn-account-card:focus-visible, :where(.ghcn-account-card) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }"
+    }
+  ],
+  "gscan": {
+    "rules_satisfied": [
+      "GS010-PJ-VALID",
+      "GS050-MEMBERS-SIGNOUT"
+    ],
+    "notes": "Uses Ghost native @member properties, data-portal routes, and data-members-signout."
+  },
+  "styleSlots": {
+    "class": [
+      ".ghcn-account-card"
+    ],
+    "titleClass": [
+      ".ghcn-account-card__name"
+    ],
+    "buttonClass": [
+      ".ghcn-account-card__btn"
+    ]
+  }
+}

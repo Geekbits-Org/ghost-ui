@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="{{@site.locale}}"{{#match @custom.color_scheme "Dark"}} class="dark-mode"{{else match @custom.color_scheme "Auto"}} class="auto-color"{{/match}}>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{meta_title}}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+    {{!-- ghostcn:styles:start --}}
+    <link rel="stylesheet" href="{{asset "css/ghostcn.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/account-card.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/announcement-bar.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/archive-header.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/author-card.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/author-list.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/author-stack.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/back-to-top.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/badge.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/breadcrumbs.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/button.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/card.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/code-copy.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/comments-section.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/empty-state.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/error-card.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/faq-section.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/featured-posts.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/hero.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/image-lightbox.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/magazine-grid.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/member-cta.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/mobile-dock.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/newsletter-form.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/pagination.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/post-card.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/post-grid.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/post-header.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/post-list.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/post-navigation.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/pricing-table.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/pull-quote.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/reader-controls.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/reading-meta.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/reading-progress.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/related-posts.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/search-trigger.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/separator.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/series-nav.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/share-buttons.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/site-footer.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/site-header.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/skip-link.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/social-links.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/stat-strip.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/sticky-subscribe.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/subscribe-bar.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/table-of-contents.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/tag-bar.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/tag-grid.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/tag-list.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/theme-toggle.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/tier-comparison.css"}}" />
+    <link rel="stylesheet" href="{{asset "css/components/visibility-badge.css"}}" />
+    {{!-- ghostcn:styles:end --}}
+    {{!-- ghostcn:theme-styles --}}
+    <link rel="stylesheet" href="{{asset "built/screen.css"}}" />
+    {{ghost_head}}
+</head>
+<body id="top" class="{{body_class}}{{#if @custom.show_mobile_dock}} has-mobile-dock{{/if}}">
+    {{> "components/skip-link" href="#main-content" label="Skip to main content"}}
+
+    {{#if @custom.announcement_text}}
+        {{#if @custom.announcement_link}}
+            {{> "components/announcement-bar" variant="accent" text=@custom.announcement_text linkText="Learn more" href=@custom.announcement_link}}
+        {{else}}
+            {{> "components/announcement-bar" variant="accent" text=@custom.announcement_text}}
+        {{/if}}
+    {{/if}}
+
+    {{> "folio-header"}}
+
+    <main id="main-content" class="ghcn-main folio-main">
+        {{{body}}}
+    </main>
+
+    {{> "folio-footer"}}
+
+    {{> "components/back-to-top" variant="outline" size="sm"}}
+
+    {{#if @custom.show_mobile_dock}}
+        {{> "components/mobile-dock" variant="floating"}}
+    {{/if}}
+
+    {{ghost_foot}}
+{{!-- ghostcn:scripts:start --}}
+<script defer src="{{asset "js/components/announcement-bar.js"}}"></script>
+<script defer src="{{asset "js/components/back-to-top.js"}}"></script>
+<script defer src="{{asset "js/components/code-copy.js"}}"></script>
+<script defer src="{{asset "js/components/image-lightbox.js"}}"></script>
+<script defer src="{{asset "js/components/pricing-table.js"}}"></script>
+<script defer src="{{asset "js/components/reader-controls.js"}}"></script>
+<script defer src="{{asset "js/components/reading-progress.js"}}"></script>
+<script defer src="{{asset "js/components/search-trigger.js"}}"></script>
+<script defer src="{{asset "js/components/share-buttons.js"}}"></script>
+<script defer src="{{asset "js/components/sticky-subscribe.js"}}"></script>
+<script defer src="{{asset "js/components/table-of-contents.js"}}"></script>
+<script defer src="{{asset "js/components/theme-toggle.js"}}"></script>
+{{!-- ghostcn:scripts:end --}}
+</body>
+</html>

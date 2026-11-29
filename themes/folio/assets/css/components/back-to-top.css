@@ -1,0 +1,16 @@
+@layer theme, base, components, utilities;
+@layer components {
+.ghcn-back-to-top { box-sizing: border-box; position: fixed; right: 20px; bottom: 20px; z-index: 35; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 42px; height: 42px; padding: 0 12px; border: 1px solid transparent; border-radius: var(--ghcn-control-radius, var(--radius, 8px)); background: var(--primary); color: var(--primary-foreground); font-family: inherit; font-size: var(--ghcn-text-small, 14px); font-weight: 600; cursor: pointer; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14); transition: opacity 150ms ease, transform 150ms ease, background-color 150ms ease; }
+.ghcn-back-to-top[hidden] { display: none; }
+.ghcn-back-to-top:hover { opacity: 0.92; transform: translateY(-2px); }
+.ghcn-back-to-top:where([data-always-visible="true"]) { position: static; }
+.ghcn-back-to-top:where([data-size="sm"]) { min-width: 34px; height: 34px; padding: 0 9px; font-size: 12px; }
+.ghcn-back-to-top:where([data-size="lg"]) { min-width: 48px; height: 48px; padding: 0 16px; font-size: 15px; }
+.ghcn-back-to-top:where([data-variant="outline"]) { background: var(--card); color: var(--foreground); border-color: var(--border); }
+.ghcn-back-to-top:where([data-variant="outline"]):hover { background: var(--muted); opacity: 1; }
+.ghcn-back-to-top:where([data-variant="pill"]) { border-radius: 9999px; background: var(--card); color: var(--foreground); border-color: var(--border); }
+.ghcn-back-to-top:where([data-variant="pill"]):hover { background: var(--muted); opacity: 1; }
+.ghcn-back-to-top:focus-visible, :where(.ghcn-back-to-top) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ghcn-back-to-top { transition: none; } .ghcn-back-to-top:hover { transform: none; } }
+
+}

@@ -1,0 +1,22 @@
+{{!< default}}
+
+{{> "components/archive-header"
+    eyebrow="Archive"
+    heading=@site.title
+    description=@site.description
+}}
+
+{{#if @custom.show_tag_bar}}
+    {{> "components/tag-bar" variant="outline" allLabel="All stories" showCounts=true}}
+{{/if}}
+
+{{#if posts}}
+    {{> "components/post-grid"}}
+    {{pagination}}
+{{else}}
+    <div class="folio-container">
+        {{> "components/empty-state" variant="dashed" heading="No posts found" description="Try browsing another page or return to the homepage." actionText="Back to homepage" actionHref=@site.url}}
+    </div>
+{{/if}}
+
+{{> "components/newsletter-form" title="Never miss a story"}}

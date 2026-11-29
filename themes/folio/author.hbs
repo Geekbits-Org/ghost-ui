@@ -1,0 +1,22 @@
+{{!< default}}
+
+{{#author}}
+<div class="folio-container folio-archive-top">
+    {{> "components/breadcrumbs" variant="subtle"}}
+</div>
+
+<div class="folio-container">
+    {{> "components/author-card"}}
+</div>
+{{/author}}
+
+{{#if posts}}
+    {{> "components/post-grid" heading="Published stories"}}
+    {{pagination}}
+{{else}}
+    <div class="folio-container">
+        {{> "components/empty-state" variant="dashed" heading="No published stories yet" description="Check back soon for new essays from this author." actionText="Back to homepage" actionHref=@site.url}}
+    </div>
+{{/if}}
+
+{{> "components/newsletter-form" title="Never miss a story"}}

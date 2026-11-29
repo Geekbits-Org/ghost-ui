@@ -1,0 +1,12 @@
+{{!-- Styling parameters: class --}}
+{{#with this as |ghostcnStyles|}}
+{{#if label}}
+<div class="ghcn-separator{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-variant="labeled" role="separator" aria-label="{{label}}">
+  <span class="ghcn-separator__line" aria-hidden="true"></span>
+  <span class="ghcn-separator__label">{{label}}</span>
+  <span class="ghcn-separator__line" aria-hidden="true"></span>
+</div>
+{{else}}
+<hr class="ghcn-separator{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-variant="{{#match variant "dashed"}}dashed{{else}}{{#match variant "ornament"}}ornament{{else}}default{{/match}}{{/match}}" />
+{{/if}}
+{{/with}}

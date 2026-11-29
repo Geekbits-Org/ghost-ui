@@ -1,0 +1,32 @@
+{{!-- Styling parameters: class, linkClass --}}
+{{#with this as |ghostcnStyles|}}
+<nav class="ghcn-social-links{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-variant="{{#match variant "outline"}}outline{{else}}{{#match variant "ghost"}}ghost{{else}}{{#match variant "pill"}}pill{{else}}default{{/match}}{{/match}}{{/match}}" data-size="{{#match size "sm"}}sm{{else}}{{#match size "lg"}}lg{{else}}default{{/match}}{{/match}}" aria-label="{{#if ariaLabel}}{{ariaLabel}}{{else}}Social links{{/if}}">
+  {{#if @site.twitter}}
+  <a class="ghcn-social-links__link{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}}" href="{{social_url type="twitter"}}" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter"><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M15.4 3h2.45l-5.36 6.12L18.8 17h-4.94l-3.87-5.05L5.56 17H3.1l5.73-6.55L2.76 3h5.06l3.5 4.62L15.4 3Zm-.86 12.56h1.36L6.98 4.37H5.52l9.02 11.19Z"/></svg><span class="ghcn-social-links__label">X</span></a>
+  {{/if}}
+  {{#if @site.facebook}}
+  <a class="ghcn-social-links__link{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}}" href="{{social_url type="facebook"}}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M11.4 17.5v-6.7h2.25l.34-2.62H11.4V6.5c0-.76.21-1.28 1.3-1.28h1.38V2.87c-.24-.03-1.06-.1-2.02-.1-2 0-3.36 1.22-3.36 3.46v1.95H6.45v2.62H8.7v6.7h2.7Z"/></svg><span class="ghcn-social-links__label">Facebook</span></a>
+  {{/if}}
+  {{#if bluesky}}
+  <a class="ghcn-social-links__link{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}}" href="{{bluesky}}" target="_blank" rel="noopener noreferrer" aria-label="Bluesky"><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M4.8 3.6C6.9 5.18 9.16 8.38 10 10.12c.84-1.74 3.1-4.94 5.2-6.52 1.52-1.14 3.98-2.02 3.98.78 0 .56-.32 4.7-.5 5.38-.66 2.34-3.04 2.94-5.16 2.58 3.7.62 4.64 2.72 2.6 4.8-3.86 3.96-5.54-.98-5.98-2.26-.08-.24-.12-.36-.14-.36-.02 0-.06.12-.14.36-.44 1.28-2.12 6.22-5.98 2.26-2.04-2.08-1.1-4.18 2.6-4.8-2.12.36-4.5-.24-5.16-2.58-.18-.68-.5-4.82-.5-5.38 0-2.8 2.46-1.92 3.98-.78Z"/></svg><span class="ghcn-social-links__label">Bluesky</span></a>
+  {{/if}}
+  {{#if github}}
+  <a class="ghcn-social-links__link{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}}" href="{{github}}" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 2.2a7.8 7.8 0 0 0-2.46 15.2c.39.07.53-.17.53-.38v-1.33c-2.17.47-2.63-1.04-2.63-1.04-.35-.9-.87-1.14-.87-1.14-.71-.48.05-.47.05-.47.78.06 1.2.8 1.2.8.7 1.2 1.83.85 2.28.65.07-.5.27-.85.5-1.05-1.73-.2-3.55-.86-3.55-3.85 0-.85.3-1.55.8-2.1-.08-.2-.35-.99.08-2.06 0 0 .66-.21 2.15.8a7.5 7.5 0 0 1 3.92 0c1.49-1.01 2.15-.8 2.15-.8.43 1.07.16 1.86.08 2.06.5.55.8 1.25.8 2.1 0 3-1.82 3.65-3.56 3.84.28.24.53.72.53 1.45v2.15c0 .21.14.46.54.38A7.8 7.8 0 0 0 10 2.2Z"/></svg><span class="ghcn-social-links__label">GitHub</span></a>
+  {{/if}}
+  {{#if linkedin}}
+  <a class="ghcn-social-links__link{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}}" href="{{linkedin}}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M4.6 7.4h2.5v8.2H4.6V7.4Zm1.25-4a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9ZM8.6 7.4H11v1.12h.03c.33-.63 1.15-1.3 2.37-1.3 2.53 0 3 1.67 3 3.84v4.54h-2.5v-4.02c0-.96-.02-2.2-1.34-2.2-1.34 0-1.54 1.05-1.54 2.13v4.09H8.6V7.4Z"/></svg><span class="ghcn-social-links__label">LinkedIn</span></a>
+  {{/if}}
+  {{#if youtube}}
+  <a class="ghcn-social-links__link{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}}" href="{{youtube}}" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M17.7 6.2a2.2 2.2 0 0 0-1.55-1.56C14.78 4.26 10 4.26 10 4.26s-4.78 0-6.15.38A2.2 2.2 0 0 0 2.3 6.2C1.92 7.58 1.92 10 1.92 10s0 2.42.38 3.8a2.2 2.2 0 0 0 1.55 1.56c1.37.38 6.15.38 6.15.38s4.78 0 6.15-.38a2.2 2.2 0 0 0 1.55-1.56c.38-1.38.38-3.8.38-3.8s0-2.42-.38-3.8ZM8.4 12.46V7.54L12.64 10 8.4 12.46Z"/></svg><span class="ghcn-social-links__label">YouTube</span></a>
+  {{/if}}
+  {{#if instagram}}
+  <a class="ghcn-social-links__link{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}}" href="{{instagram}}" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="14" height="14" rx="4"/><circle cx="10" cy="10" r="3.25"/><circle cx="14.2" cy="5.8" r=".75" fill="currentColor" stroke="none"/></svg><span class="ghcn-social-links__label">Instagram</span></a>
+  {{/if}}
+  {{#if email}}
+  <a class="ghcn-social-links__link{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}}" href="mailto:{{email}}" aria-label="Email"><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="m3.5 6 6.5 4.75L16.5 6"/></svg><span class="ghcn-social-links__label">Email</span></a>
+  {{/if}}
+  {{#unless hideRss}}
+  <a class="ghcn-social-links__link{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}}" href="{{#if rssUrl}}{{rssUrl}}{{else}}/rss/{{/if}}" aria-label="RSS feed"><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5a4 4 0 0 1 4 4M4.5 6.5a9 9 0 0 1 9 9"/><circle cx="5.25" cy="14.75" r="1.25" fill="currentColor" stroke="none"/></svg><span class="ghcn-social-links__label">RSS</span></a>
+  {{/unless}}
+</nav>
+{{/with}}

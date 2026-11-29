@@ -1,0 +1,17 @@
+@layer theme, base, components, utilities;
+@layer components {
+.ghcn-announcement { box-sizing: border-box; width: 100%; background: var(--primary); color: var(--primary-foreground); border-bottom: 1px solid transparent; font-family: inherit; font-size: var(--ghcn-text-small, 14px); line-height: 1.4; }
+.ghcn-announcement[hidden] { display: none; }
+.ghcn-announcement *, .ghcn-announcement *::before, .ghcn-announcement *::after { box-sizing: border-box; }
+.ghcn-announcement:where([data-variant="secondary"]) { background: var(--secondary); color: var(--secondary-foreground); border-bottom-color: var(--border); }
+.ghcn-announcement:where([data-variant="outline"]) { background: var(--card); color: var(--card-foreground); border-bottom-color: var(--border); }
+.ghcn-announcement__inner { display: flex; align-items: center; justify-content: center; gap: 12px; padding-block: 10px; position: relative; }
+.ghcn-announcement__content { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; text-align: center; }
+.ghcn-announcement__link { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.ghcn-announcement__link:hover { opacity: 0.85; }
+.ghcn-announcement__dismiss { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex: 0 0 auto; border: 0; border-radius: var(--ghcn-control-radius, var(--radius, 8px)); background: transparent; color: inherit; cursor: pointer; opacity: 0.8; transition: opacity 150ms ease, background-color 150ms ease; }
+.ghcn-announcement__dismiss:hover { opacity: 1; background: color-mix(in srgb, currentColor 12%, transparent); }
+.ghcn-announcement:focus-visible, :where(.ghcn-announcement) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ghcn-announcement__dismiss { transition: none; } }
+
+}

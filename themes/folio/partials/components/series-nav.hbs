@@ -1,0 +1,44 @@
+{{!-- Styling parameters: class, titleClass, listClass, linkClass --}}
+{{#with this as |ghostcnStyles|}}
+{{#if seriesSlug}}
+{{#get "posts" filter="tag:{{seriesSlug}}" order="published_at asc" limit="20"}}{{#if posts}}
+<nav class="ghcn-series-nav{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-variant="{{#match ghostcnStyles.variant "outline"}}outline{{else}}{{#match ghostcnStyles.variant "compact"}}compact{{else}}default{{/match}}{{/match}}" aria-label="{{#if ghostcnStyles.heading}}{{ghostcnStyles.heading}}{{else}}In this series{{/if}}">
+  <header class="ghcn-series-nav__header">
+    <span class="ghcn-series-nav__eyebrow">{{#if ghostcnStyles.eyebrow}}{{ghostcnStyles.eyebrow}}{{else}}Series{{/if}}</span>
+    <h3 class="ghcn-series-nav__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">{{#if ghostcnStyles.heading}}{{ghostcnStyles.heading}}{{else}}{{#if ../primary_tag}}{{../primary_tag.name}}{{else}}Multi-part guide{{/if}}{{/if}}</h3>
+  </header>
+  <ol class="ghcn-series-nav__list{{#if ghostcnStyles.listClass}} {{ghostcnStyles.listClass}}{{/if}}">
+    {{#foreach posts}}
+    <li class="ghcn-series-nav__item{{#match url ../../url}} is-current{{/match}}">
+      <a class="ghcn-series-nav__link{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}}" href="{{url}}"{{#match url ../../url}} aria-current="page"{{/match}}>
+        <span class="ghcn-series-nav__step" aria-hidden="true"></span>
+        <span class="ghcn-series-nav__name">{{title}}</span>
+        {{#match url ../../url}}<span class="ghcn-series-nav__current">Reading</span>{{/match}}
+      </a>
+    </li>
+    {{/foreach}}
+  </ol>
+</nav>
+{{/if}}{{/get}}
+{{else}}{{#if primary_tag}}
+{{#get "posts" filter="tag:{{primary_tag.slug}}" order="published_at asc" limit="20"}}{{#if posts}}
+<nav class="ghcn-series-nav{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-variant="{{#match ghostcnStyles.variant "outline"}}outline{{else}}{{#match ghostcnStyles.variant "compact"}}compact{{else}}default{{/match}}{{/match}}" aria-label="{{#if ghostcnStyles.heading}}{{ghostcnStyles.heading}}{{else}}In this series{{/if}}">
+  <header class="ghcn-series-nav__header">
+    <span class="ghcn-series-nav__eyebrow">{{#if ghostcnStyles.eyebrow}}{{ghostcnStyles.eyebrow}}{{else}}Series{{/if}}</span>
+    <h3 class="ghcn-series-nav__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">{{#if ghostcnStyles.heading}}{{ghostcnStyles.heading}}{{else}}{{#if ../primary_tag}}{{../primary_tag.name}}{{else}}Multi-part guide{{/if}}{{/if}}</h3>
+  </header>
+  <ol class="ghcn-series-nav__list{{#if ghostcnStyles.listClass}} {{ghostcnStyles.listClass}}{{/if}}">
+    {{#foreach posts}}
+    <li class="ghcn-series-nav__item{{#match url ../../url}} is-current{{/match}}">
+      <a class="ghcn-series-nav__link{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}}" href="{{url}}"{{#match url ../../url}} aria-current="page"{{/match}}>
+        <span class="ghcn-series-nav__step" aria-hidden="true"></span>
+        <span class="ghcn-series-nav__name">{{title}}</span>
+        {{#match url ../../url}}<span class="ghcn-series-nav__current">Reading</span>{{/match}}
+      </a>
+    </li>
+    {{/foreach}}
+  </ol>
+</nav>
+{{/if}}{{/get}}
+{{/if}}{{/if}}
+{{/with}}

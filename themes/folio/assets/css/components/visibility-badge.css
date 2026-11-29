@@ -1,0 +1,15 @@
+@layer theme, base, components, utilities;
+@layer components {
+.ghcn-visibility-badge { box-sizing: border-box; display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border: 1px solid var(--border); border-radius: 9999px; background: var(--secondary); color: var(--secondary-foreground); font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1.25; white-space: nowrap; }
+.ghcn-visibility-badge:where([data-visibility="paid"]),
+.ghcn-visibility-badge:where([data-visibility="tiers"]) { background: var(--primary); color: var(--primary-foreground); border-color: transparent; }
+.ghcn-visibility-badge:where([data-size="sm"]) { font-size: 11px; padding: 2px 7px; gap: 4px; }
+.ghcn-visibility-badge:where([data-size="lg"]) { font-size: 14px; padding: 4px 11px; gap: 6px; }
+.ghcn-visibility-badge:where([data-variant="outline"]) { background: transparent; color: var(--foreground); border-color: var(--border); }
+.ghcn-visibility-badge:where([data-variant="outline"][data-visibility="paid"]),
+.ghcn-visibility-badge:where([data-variant="outline"][data-visibility="tiers"]) { border-color: var(--primary); color: var(--primary); }
+.ghcn-visibility-badge:where([data-variant="subtle"]) { background: transparent; border-color: transparent; padding-inline: 2px; color: var(--muted-foreground); }
+.ghcn-visibility-badge:where([data-variant="subtle"][data-visibility="paid"]),
+.ghcn-visibility-badge:where([data-variant="subtle"][data-visibility="tiers"]) { color: var(--foreground); }
+
+}

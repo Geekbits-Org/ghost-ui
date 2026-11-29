@@ -1,0 +1,17 @@
+{{!-- Styling parameters: class, codeClass, titleClass, buttonClass --}}
+{{#with this as |ghostcnStyles|}}
+<section class="ghcn-error-card{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-variant="{{#match variant "minimal"}}minimal{{else}}{{#match variant "bordered"}}bordered{{else}}default{{/match}}{{/match}}" aria-labelledby="ghcn-error-heading">
+  <p class="ghcn-error-card__code{{#if ghostcnStyles.codeClass}} {{ghostcnStyles.codeClass}}{{/if}}">{{#if statusCode}}{{statusCode}}{{else}}404{{/if}}</p>
+  <h1 class="ghcn-error-card__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}" id="ghcn-error-heading">{{#if heading}}{{heading}}{{else}}Page not found{{/if}}</h1>
+  <p class="ghcn-error-card__desc">{{#if description}}{{description}}{{else}}The page you are looking for may have been moved, renamed, or unpublished.{{/if}}</p>
+  <div class="ghcn-error-card__actions">
+    <a class="ghcn-error-card__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-error-card__btn--primary" href="{{@site.url}}">{{#if homeLabel}}{{homeLabel}}{{else}}Back to homepage{{/if}}</a>
+    {{#unless hideSearch}}
+    <button type="button" class="ghcn-error-card__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-error-card__btn--outline" data-ghost-search>
+      <svg aria-hidden="true" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 3.5 3.5"/></svg>
+      <span>{{#if searchLabel}}{{searchLabel}}{{else}}Search stories{{/if}}</span>
+    </button>
+    {{/unless}}
+  </div>
+</section>
+{{/with}}

@@ -1,0 +1,11 @@
+{{!-- Styling parameters: class, titleClass, gridClass, cardClass, cardTitleClass, imageClass, descriptionClass --}}
+{{#with this as |ghostcnStyles|}}
+{{#if posts}}
+<section class="ghcn-post-grid{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" aria-label="Posts">
+  {{#if heading}}<h2 class="ghcn-post-grid__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">{{heading}}</h2>{{/if}}
+  <div class="ghcn-post-grid__grid{{#if ghostcnStyles.gridClass}} {{ghostcnStyles.gridClass}}{{/if}}">{{#foreach posts}}
+    {{> "components/post-card" class=ghostcnStyles.cardClass titleClass=ghostcnStyles.cardTitleClass imageClass=ghostcnStyles.imageClass descriptionClass=ghostcnStyles.descriptionClass}}
+  {{/foreach}}</div>
+</section>
+{{else}}{{#if emptyText}}<section class="ghcn-post-grid{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}"><p class="ghcn-post-grid__empty">{{emptyText}}</p></section>{{/if}}{{/if}}
+{{/with}}

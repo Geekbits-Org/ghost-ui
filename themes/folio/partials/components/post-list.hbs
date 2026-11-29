@@ -1,0 +1,30 @@
+{{!-- Styling parameters: class, titleClass, itemClass, postTitleClass --}}
+{{#with this as |ghostcnStyles|}}
+{{#if posts}}
+<section class="ghcn-post-list{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-variant="{{#match variant "compact"}}compact{{else}}{{#match variant "bordered"}}bordered{{else}}{{#match variant "minimal"}}minimal{{else}}default{{/match}}{{/match}}{{/match}}" aria-label="{{#if heading}}{{heading}}{{else}}Posts{{/if}}">
+  {{#if heading}}<h2 class="ghcn-post-list__heading{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">{{heading}}</h2>{{/if}}
+  <div class="ghcn-post-list__items">
+    {{#foreach posts}}
+    <article class="ghcn-post-list__item{{#if ghostcnStyles.itemClass}} {{ghostcnStyles.itemClass}}{{/if}}">
+      {{#if ghostcnStyles.showImage}}{{#if feature_image}}
+      <a class="ghcn-post-list__thumb" href="{{url}}" tabindex="-1" aria-hidden="true">
+        <img src="{{img_url feature_image size="s"}}" alt="" loading="lazy" />
+      </a>
+      {{/if}}{{/if}}
+      <div class="ghcn-post-list__body">
+        <div class="ghcn-post-list__meta">
+          <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMM YYYY"}}</time>
+          {{#if primary_tag}}<span aria-hidden="true">&bull;</span><a class="ghcn-post-list__tag" href="{{primary_tag.url}}">{{primary_tag.name}}</a>{{/if}}
+          <span aria-hidden="true">&bull;</span>
+          <span>{{reading_time}}</span>
+        </div>
+        <h3 class="ghcn-post-list__title{{#if ghostcnStyles.postTitleClass}} {{ghostcnStyles.postTitleClass}}{{/if}}"><a href="{{url}}">{{title}}</a></h3>
+        {{#if excerpt}}<p class="ghcn-post-list__excerpt">{{excerpt words="24"}}</p>{{/if}}
+      </div>
+      <a class="ghcn-post-list__arrow" href="{{url}}" tabindex="-1" aria-hidden="true">&rarr;</a>
+    </article>
+    {{/foreach}}
+  </div>
+</section>
+{{else}}{{#if emptyText}}<section class="ghcn-post-list{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}"><p class="ghcn-post-list__empty">{{emptyText}}</p></section>{{/if}}{{/if}}
+{{/with}}

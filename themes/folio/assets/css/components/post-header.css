@@ -1,0 +1,16 @@
+@layer theme, base, components, utilities;
+@layer components {
+/* ghostcn: Post Header */
+.ghcn-post-header { box-sizing: border-box; min-width: 0; margin-block: var(--ghcn-section-space, clamp(24px, 4vw, 48px)); font-family: inherit; font-size: var(--ghcn-text-body, 16px); line-height: 1.5; color: var(--foreground); width: min(100% - 32px, 1040px); margin: 20px auto 36px; text-align: center; }
+.ghcn-post-header *, .ghcn-post-header *::before, .ghcn-post-header *::after { box-sizing: border-box; }
+.ghcn-post-header__title { font-size: var(--ghcn-title-display, clamp(32px, 5vw, 56px)); font-weight: 700; line-height: 1.08; letter-spacing: -.045em; text-wrap: balance; overflow-wrap: anywhere; font-size: clamp(32px, 4.6vw, 52px); max-width: 22ch; margin: 14px auto 14px; }
+.ghcn-post-header__excerpt { max-width: 58ch; margin: 0 auto 20px; color: var(--muted-foreground); font-size: clamp(17px, 2vw, 20px); line-height: 1.55; }
+.ghcn-post-header__meta, .ghcn-post-header__author { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.ghcn-post-header__meta { flex-wrap: wrap; color: var(--muted-foreground); font-size: 13.5px; }
+.ghcn-post-header__author { color: var(--foreground); font-weight: 600; text-decoration: none; }
+.ghcn-post-header__author .ghcn-avatar { width: 32px; height: 32px; border-radius: 9999px; object-fit: cover; }
+.ghcn-post-header__media { margin: 32px auto 0; max-width: 1040px; }
+.ghcn-post-header__image { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 580px; border-radius: calc(var(--ghcn-panel-radius, min(var(--radius, 8px), 24px)) + 6px); border: 1px solid color-mix(in srgb, var(--border) 70%, transparent); object-fit: cover; }
+.ghcn-post-header__media figcaption { margin-top: 12px; color: var(--muted-foreground); font-size: 13px; }
+
+}

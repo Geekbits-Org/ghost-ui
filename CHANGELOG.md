@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.7.0 — 2026-11-29
+
+- Added **38 new Ghost-native components** (bringing the registry from 31 to **69 components**):
+  - **UI Primitives (14):** `callout`, `tabs`, `dialog`, `dropdown`, `separator`, `empty-state`, `textarea`, `select`, `checkbox`, `switch`, `radio-group`, `tooltip`, `timeline`, `skeleton`.
+  - **Editorial & Publishing (13):** `hero`, `magazine-grid`, `tag-bar`, `post-list`, `author-stack`, `reading-meta`, `reader-controls`, `series-nav`, `pull-quote`, `comments-section`, `code-copy`, `image-lightbox`, `back-to-top`.
+  - **Membership & Conversion (6):** `subscribe-bar`, `sticky-subscribe`, `tier-comparison`, `account-card`, `faq-section`, `stat-strip`.
+  - **Layout & Accessibility (5):** `search-trigger`, `social-links`, `mobile-dock`, `error-card`, `skip-link`.
+- Upgraded core editorial components to a cleaner frameless magazine aesthetic: frameless `post-card` with pill tags and `16/10` zoom covers, true responsive 3-column `post-grid` and `related-posts` grids (no single-post full-width stretch), 2-column split `newsletter-form`, centered `author-card`, single-page-hiding `pagination`, and footer-aware `sticky-subscribe`.
+- Verified **0 errors / 0 warnings** under `gscan@6.4.2` for Ghost 6.x (including `{{#> @partial-block}}` compliance across `pull-quote` and `tooltip`).
+- Added the flagship **Folio** showcase theme (`themes/folio`) with 3 switchable Ghost Admin homepage layouts, Sidebar TOC + Classic post layouts, and 6 custom Ghost Editor templates.
+
 ## 1.6.0 — 2026-11-25
 
 - Added 8 new Ghost-native components (bringing the registry to 31): `avatar`, `accordion`, `theme-toggle`, `announcement-bar`, `reading-progress`, `share-buttons`, `breadcrumbs`, and `visibility-badge`.

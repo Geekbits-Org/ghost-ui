@@ -1,0 +1,30 @@
+{{!-- Styling parameters: class, linkClass --}}
+{{#with this as |ghostcnStyles|}}
+<nav class="ghcn-mobile-dock{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-variant="{{#match variant "floating"}}floating{{else}}{{#match variant "minimal"}}minimal{{else}}default{{/match}}{{/match}}" data-always-visible="{{#if alwaysVisible}}true{{else}}false{{/if}}" aria-label="{{#if ariaLabel}}{{ariaLabel}}{{else}}Mobile navigation{{/if}}">
+  <a class="ghcn-mobile-dock__item{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}}" href="{{@site.url}}">
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 10 3.5l7 6V16.5a1 1 0 0 1-1 1h-4v-5H8v5H4a1 1 0 0 1-1-1V9.5Z"/></svg>
+    <span>{{#if homeLabel}}{{homeLabel}}{{else}}Home{{/if}}</span>
+  </a>
+  <button type="button" class="ghcn-mobile-dock__item{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}}" data-ghost-search>
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 3.5 3.5"/></svg>
+    <span>{{#if searchLabel}}{{searchLabel}}{{else}}Search{{/if}}</span>
+  </button>
+  {{#if @site.members_enabled}}
+    {{#if @member}}
+    <a class="ghcn-mobile-dock__item{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}}" href="#/portal/account" data-portal="account">
+      <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="3.25"/><path d="M4 16.5a6 6 0 0 1 12 0"/></svg>
+      <span>Account</span>
+    </a>
+    {{else}}
+    <a class="ghcn-mobile-dock__item{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}} ghcn-mobile-dock__item--accent" href="#/portal/signup" data-portal="signup">
+      <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="m3.5 6 6.5 4.75L16.5 6"/></svg>
+      <span>{{#if subscribeLabel}}{{subscribeLabel}}{{else}}Subscribe{{/if}}</span>
+    </a>
+    {{/if}}
+  {{/if}}
+  <a class="ghcn-mobile-dock__item{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}}" href="#top">
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15.5V4.5M5.5 9 10 4.5 14.5 9"/></svg>
+    <span>{{#if topLabel}}{{topLabel}}{{else}}Top{{/if}}</span>
+  </a>
+</nav>
+{{/with}}

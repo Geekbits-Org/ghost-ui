@@ -1,0 +1,51 @@
+{{!-- Styling parameters: class, titleClass, gridClass, itemClass --}}
+{{#with this as |ghostcnStyles|}}
+{{#if posts}}
+<section class="ghcn-magazine{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-variant="{{#match variant "reversed"}}reversed{{else}}{{#match variant "compact"}}compact{{else}}default{{/match}}{{/match}}" aria-label="{{#if heading}}{{heading}}{{else}}Featured stories{{/if}}">
+  {{#if heading}}
+  <header class="ghcn-magazine__header">
+    <h2 class="ghcn-magazine__heading{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">{{heading}}</h2>
+    {{#if actionHref}}<a class="ghcn-magazine__more" href="{{actionHref}}">{{#if actionText}}{{actionText}}{{else}}View all{{/if}} →</a>{{/if}}
+  </header>
+  {{/if}}
+  <div class="ghcn-magazine__grid{{#if ghostcnStyles.gridClass}} {{ghostcnStyles.gridClass}}{{/if}}">
+    {{#foreach posts limit="5"}}
+    <article class="ghcn-magazine__item{{#if ghostcnStyles.itemClass}} {{ghostcnStyles.itemClass}}{{/if}} {{#if @first}}ghcn-magazine__item--lead{{else}}ghcn-magazine__item--side{{/if}}">
+      {{#if @first}}
+        {{#if feature_image}}
+        <a class="ghcn-magazine__lead-media" href="{{url}}" tabindex="-1" aria-hidden="true">
+          <img class="ghcn-magazine__img" src="{{img_url feature_image size="l"}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" loading="lazy" />
+        </a>
+        {{/if}}
+        <div class="ghcn-magazine__lead-body">
+          <div class="ghcn-magazine__meta">
+            {{#if primary_tag}}<a class="ghcn-magazine__tag" href="{{primary_tag.url}}">{{primary_tag.name}}</a><span aria-hidden="true">·</span>{{/if}}
+            <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMM YYYY"}}</time>
+            <span aria-hidden="true">·</span>
+            <span>{{reading_time}}</span>
+          </div>
+          <h3 class="ghcn-magazine__lead-title"><a href="{{url}}">{{title}}</a></h3>
+          {{#if excerpt}}<p class="ghcn-magazine__excerpt">{{excerpt words="28"}}</p>{{/if}}
+          {{#primary_author}}<p class="ghcn-magazine__author">By <a href="{{url}}">{{name}}</a></p>{{/primary_author}}
+        </div>
+      {{else}}
+        <div class="ghcn-magazine__side-body">
+          <div class="ghcn-magazine__meta">
+            {{#if primary_tag}}<a class="ghcn-magazine__tag" href="{{primary_tag.url}}">{{primary_tag.name}}</a><span aria-hidden="true">·</span>{{/if}}
+            <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMM"}}</time>
+          </div>
+          <h3 class="ghcn-magazine__side-title"><a href="{{url}}">{{title}}</a></h3>
+          {{#if excerpt}}<p class="ghcn-magazine__side-excerpt">{{excerpt words="16"}}</p>{{/if}}
+        </div>
+        {{#if feature_image}}
+        <a class="ghcn-magazine__side-media" href="{{url}}" tabindex="-1" aria-hidden="true">
+          <img class="ghcn-magazine__img" src="{{img_url feature_image size="s"}}" alt="" loading="lazy" />
+        </a>
+        {{/if}}
+      {{/if}}
+    </article>
+    {{/foreach}}
+  </div>
+</section>
+{{/if}}
+{{/with}}

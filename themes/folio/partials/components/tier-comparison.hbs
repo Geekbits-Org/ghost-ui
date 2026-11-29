@@ -1,0 +1,87 @@
+{{!-- Styling parameters: class, titleClass, tableClass, buttonClass --}}
+{{#with this as |ghostcnStyles|}}
+{{#if @site.members_enabled}}
+{{#unless @site.members_invite_only}}
+{{#if @site.allow_self_signup}}
+{{#get "tiers" filter="visibility:public+active:true" include="monthly_price,yearly_price,benefits"}}
+{{#if tiers}}
+<section class="ghcn-tier-compare{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-variant="{{#match ghostcnStyles.variant "striped"}}striped{{else}}{{#match ghostcnStyles.variant "bordered"}}bordered{{else}}default{{/match}}{{/match}}">
+  <header class="ghcn-tier-compare__header">
+    <h2 class="ghcn-tier-compare__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">{{#if ghostcnStyles.heading}}{{ghostcnStyles.heading}}{{else}}Compare membership plans{{/if}}</h2>
+    {{#if ghostcnStyles.description}}<p class="ghcn-tier-compare__desc">{{ghostcnStyles.description}}</p>{{/if}}
+  </header>
+  <div class="ghcn-tier-compare__scroll" role="region" aria-label="{{#if ghostcnStyles.heading}}{{ghostcnStyles.heading}}{{else}}Compare membership plans{{/if}}" tabindex="0">
+    <table class="ghcn-tier-compare__table{{#if ghostcnStyles.tableClass}} {{ghostcnStyles.tableClass}}{{/if}}">
+      <thead>
+        <tr>
+          <th scope="col">Plan</th>
+          <th scope="col">Monthly</th>
+          <th scope="col">Yearly</th>
+          <th scope="col">Included</th>
+          <th scope="col"><span class="ghcn-sr-only">Action</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#foreach tiers}}
+        <tr class="ghcn-tier-compare__row{{#match type "paid"}} is-paid{{/match}}">
+          <th scope="row" class="ghcn-tier-compare__plan">
+            <div class="ghcn-tier-compare__plan-head">
+              <span class="ghcn-tier-compare__name">{{name}}</span>
+              <span class="ghcn-tier-compare__badge">{{#match type "free"}}Free{{else}}Paid{{/match}}</span>
+            </div>
+            {{#if description}}<p class="ghcn-tier-compare__plan-desc">{{description}}</p>{{/if}}
+          </th>
+          <td class="ghcn-tier-compare__price" data-label="Monthly">
+            {{#match type "free"}}
+              <span class="ghcn-tier-compare__amount">$0</span><span class="ghcn-tier-compare__period">/mo</span>
+            {{else}}
+              {{#if monthly_price}}
+                <span class="ghcn-tier-compare__amount">{{price monthly_price currency=currency}}</span><span class="ghcn-tier-compare__period">/mo</span>
+              {{else}}—{{/if}}
+            {{/match}}
+          </td>
+          <td class="ghcn-tier-compare__price" data-label="Yearly">
+            {{#match type "free"}}
+              <span class="ghcn-tier-compare__amount">$0</span><span class="ghcn-tier-compare__period">/yr</span>
+            {{else}}
+              {{#if yearly_price}}
+                <span class="ghcn-tier-compare__amount">{{price yearly_price currency=currency}}</span><span class="ghcn-tier-compare__period">/yr</span>
+              {{else}}—{{/if}}
+            {{/match}}
+          </td>
+          <td class="ghcn-tier-compare__benefits" data-label="Included">
+            {{#if benefits}}
+            <ul class="ghcn-tier-compare__list">
+              {{#foreach benefits}}
+              <li><svg class="ghcn-tier-compare__check" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg><span>{{this}}</span></li>
+              {{/foreach}}
+            </ul>
+            {{else}}—{{/if}}
+          </td>
+          <td class="ghcn-tier-compare__action">
+            {{#match type "free"}}
+              {{#if @member}}
+                <a class="ghcn-tier-compare__cta{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-tier-compare__cta--secondary" href="#/portal/account" data-portal="account">Manage</a>
+              {{else}}
+                <a class="ghcn-tier-compare__cta{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-tier-compare__cta--secondary" href="#/portal/signup" data-portal="signup">Join free</a>
+              {{/if}}
+            {{else}}
+              {{#if @member.paid}}
+                <a class="ghcn-tier-compare__cta{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}" href="#/portal/account/plans" data-portal="account/plans">Manage plan</a>
+              {{else}}
+                <a class="ghcn-tier-compare__cta{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}" href="#/portal/signup/{{id}}/monthly" data-portal="signup/{{id}}/monthly">Choose {{name}}</a>
+              {{/if}}
+            {{/match}}
+          </td>
+        </tr>
+        {{/foreach}}
+      </tbody>
+    </table>
+  </div>
+</section>
+{{/if}}
+{{/get}}
+{{/if}}
+{{/unless}}
+{{/if}}
+{{/with}}

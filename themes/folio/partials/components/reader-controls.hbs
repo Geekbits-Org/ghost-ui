@@ -1,0 +1,15 @@
+{{!-- Styling parameters: class, buttonClass --}}
+{{#with this as |ghostcnStyles|}}
+<div class="ghcn-reader-controls{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-ghcn-reader-controls data-variant="{{#match variant "outline"}}outline{{else}}{{#match variant "compact"}}compact{{else}}default{{/match}}{{/match}}" data-content-selector="{{#if contentSelector}}{{contentSelector}}{{else}}.ghcn-article-content{{/if}}" role="toolbar" aria-label="{{#if ariaLabel}}{{ariaLabel}}{{else}}Reading display preferences{{/if}}">
+  <div class="ghcn-reader-controls__group" role="group" aria-label="Text size">
+    <button type="button" class="ghcn-reader-controls__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}" data-reader-size="sm" aria-label="Smaller text" aria-pressed="false">A-</button>
+    <button type="button" class="ghcn-reader-controls__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}" data-reader-size="md" aria-label="Default text size" aria-pressed="true">A</button>
+    <button type="button" class="ghcn-reader-controls__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}" data-reader-size="lg" aria-label="Larger text" aria-pressed="false">A+</button>
+  </div>
+  <span class="ghcn-reader-controls__divider" aria-hidden="true"></span>
+  <div class="ghcn-reader-controls__group" role="group" aria-label="Typeface">
+    <button type="button" class="ghcn-reader-controls__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}" data-reader-font="sans" aria-pressed="true">Sans</button>
+    <button type="button" class="ghcn-reader-controls__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-reader-controls__btn--serif" data-reader-font="serif" aria-pressed="false">Serif</button>
+  </div>
+</div>
+{{/with}}

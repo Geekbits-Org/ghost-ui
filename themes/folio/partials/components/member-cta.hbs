@@ -1,0 +1,53 @@
+{{!-- Styling parameters: class, titleClass, descriptionClass, buttonClass --}}
+{{#with this as |ghostcnStyles|}}
+{{!-- Component: Member CTA | Usage: inside {{#post}} after {{content}} --}}
+{{#if @site.members_enabled}}
+<aside class="ghcn-member-cta{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}">
+    {{#if access}}
+        {{#if @member}}
+            <span class="ghcn-badge">Member access</span>
+            <h2 class="ghcn-member-cta__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">You’re all caught up</h2>
+            <p class="ghcn-member-cta__description{{#if ghostcnStyles.descriptionClass}} {{ghostcnStyles.descriptionClass}}{{/if}}">Manage your subscription, email preferences, and account details in Portal.</p>
+            <a class="ghcn-button{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-button--outline" href="#/portal/account" data-portal="account">Manage account</a>
+        {{else}}
+            {{#if @site.allow_self_signup}}
+            <span class="ghcn-badge">Join the publication</span>
+            <h2 class="ghcn-member-cta__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">Enjoying this story?</h2>
+            <p class="ghcn-member-cta__description{{#if ghostcnStyles.descriptionClass}} {{ghostcnStyles.descriptionClass}}{{/if}}">Subscribe for new posts and member updates delivered directly to your inbox.</p>
+            <div class="ghcn-member-cta__actions"><a class="ghcn-button{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}" href="#/portal/signup" data-portal="signup">Subscribe</a><a class="ghcn-button{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-button--ghost" href="#/portal/signin" data-portal="signin">Sign in</a></div>
+            {{else}}
+            <h2 class="ghcn-member-cta__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">Already a member?</h2>
+            <a class="ghcn-button{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-button--outline" href="#/portal/signin" data-portal="signin">Sign in</a>
+            {{/if}}
+        {{/if}}
+    {{else}}
+        {{#if @member.paid}}
+            <span class="ghcn-badge">Account required</span>
+            <h2 class="ghcn-member-cta__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">This post isn’t included in your plan</h2>
+            <p class="ghcn-member-cta__description{{#if ghostcnStyles.descriptionClass}} {{ghostcnStyles.descriptionClass}}{{/if}}">Open your account to review your membership and available plans.</p>
+            <a class="ghcn-button{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}" href="#/portal/account" data-portal="account">Manage account</a>
+        {{else if @member}}
+            {{#if @site.paid_members_enabled}}
+            {{#if @site.allow_self_signup}}
+            <span class="ghcn-badge">Paid members</span>
+            <h2 class="ghcn-member-cta__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">Upgrade to continue reading</h2>
+            <p class="ghcn-member-cta__description{{#if ghostcnStyles.descriptionClass}} {{ghostcnStyles.descriptionClass}}{{/if}}">Review the available plans to find one that includes this post.</p>
+            <a class="ghcn-button{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}" href="#/portal/account/plans" data-portal="account/plans">Upgrade membership</a>
+            {{else}}
+            <h2 class="ghcn-member-cta__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">This post requires a different membership</h2>
+            <a class="ghcn-button{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-button--outline" href="#/portal/account" data-portal="account">Manage account</a>
+            {{/if}}
+            {{else}}
+            <h2 class="ghcn-member-cta__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">This post is not available with your membership</h2>
+            <a class="ghcn-button{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-button--outline" href="#/portal/account" data-portal="account">Manage account</a>
+            {{/if}}
+        {{else}}
+            <span class="ghcn-badge">Members only</span>
+            <h2 class="ghcn-member-cta__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">Continue reading with a membership</h2>
+            <p class="ghcn-member-cta__description{{#if ghostcnStyles.descriptionClass}} {{ghostcnStyles.descriptionClass}}{{/if}}">This post requires a membership with access. Already a member? Sign in to continue.</p>
+            <div class="ghcn-member-cta__actions">{{#if @site.allow_self_signup}}<a class="ghcn-button{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}" href="#/portal/signup" data-portal="signup">View memberships</a>{{/if}}<a class="ghcn-button{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-button--outline" href="#/portal/signin" data-portal="signin">Sign in</a></div>
+        {{/if}}
+    {{/if}}
+</aside>
+{{/if}}
+{{/with}}

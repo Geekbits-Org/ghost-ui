@@ -1,0 +1,94 @@
+{
+  "name": "select",
+  "type": "components:ui",
+  "description": "Accessible labeled native select dropdown with custom chevron icon and filled variant.",
+  "dependencies": [],
+  "ghost_version": ">=5.0.0",
+  "parameters": {
+    "variant": {
+      "description": "Surface treatment.",
+      "options": [
+        "default",
+        "filled"
+      ],
+      "default": "default"
+    },
+    "size": {
+      "description": "Control scale.",
+      "options": [
+        "sm",
+        "default",
+        "lg"
+      ],
+      "default": "default"
+    },
+    "label": {
+      "description": "Visible accessible label.",
+      "default": "Topic"
+    },
+    "name": {
+      "description": "Form field name."
+    },
+    "placeholder": {
+      "description": "Optional disabled placeholder option."
+    },
+    "option1": {
+      "description": "First option (or pass <option> elements in a partial block)."
+    },
+    "option2": {
+      "description": "Second option."
+    },
+    "option3": {
+      "description": "Third option."
+    },
+    "hint": {
+      "description": "Optional help text."
+    },
+    "hintId": {
+      "description": "Unique ID for help text."
+    },
+    "invalid": {
+      "description": "Boolean invalid state."
+    },
+    "required": {
+      "description": "Boolean required state."
+    },
+    "disabled": {
+      "description": "Boolean disabled state."
+    }
+  },
+  "files": [
+    {
+      "name": "select.hbs",
+      "type": "partial",
+      "target": "partials/components/select.hbs",
+      "content": "{{!-- Styling parameters: class, labelClass, inputClass, descriptionClass --}}\n{{#with this as |ghostcnStyles|}}\n<div class=\"ghcn-ui-select{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-variant=\"{{#match variant \"filled\"}}filled{{else}}default{{/match}}\" data-size=\"{{#match size \"sm\"}}sm{{else}}{{#match size \"lg\"}}lg{{else}}default{{/match}}{{/match}}\">\n  <label class=\"ghcn-ui-select__label\">\n    <span class=\"ghcn-ui-select__label-text{{#if ghostcnStyles.labelClass}} {{ghostcnStyles.labelClass}}{{/if}}\">{{#if label}}{{label}}{{else}}Topic{{/if}}{{#if required}} (required){{/if}}</span>\n    <span class=\"ghcn-ui-select__wrap\">\n      <select class=\"ghcn-ui-select__control{{#if ghostcnStyles.inputClass}} {{ghostcnStyles.inputClass}}{{/if}}\"{{#if id}} id=\"{{id}}\"{{/if}}{{#if name}} name=\"{{name}}\"{{/if}}{{#if required}} required{{/if}}{{#if disabled}} disabled{{/if}}{{#if invalid}} aria-invalid=\"true\"{{/if}}{{#if hint}}{{#if hintId}} aria-describedby=\"{{hintId}}\"{{/if}}{{/if}}>\n        {{#> @partial-block}}\n          {{#if placeholder}}<option value=\"\" disabled selected>{{placeholder}}</option>{{/if}}\n          {{#if option1}}<option value=\"{{option1}}\">{{option1}}</option>{{/if}}\n          {{#if option2}}<option value=\"{{option2}}\">{{option2}}</option>{{/if}}\n          {{#if option3}}<option value=\"{{option3}}\">{{option3}}</option>{{/if}}\n        {{/@partial-block}}\n      </select>\n      <svg class=\"ghcn-ui-select__chevron\" aria-hidden=\"true\" viewBox=\"0 0 16 16\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m4 6 4 4 4-4\"/></svg>\n    </span>\n  </label>\n  {{#if hint}}<p class=\"ghcn-ui-select__hint{{#if ghostcnStyles.descriptionClass}} {{ghostcnStyles.descriptionClass}}{{/if}}\"{{#if hintId}} id=\"{{hintId}}\"{{/if}}>{{hint}}</p>{{/if}}\n</div>\n{{/with}}"
+    },
+    {
+      "name": "select.css",
+      "type": "style",
+      "target": "assets/css/components/select.css",
+      "content": ".ghcn-ui-select { box-sizing: border-box; font-family: inherit; font-size: var(--ghcn-text-body, 16px); line-height: 1.5; color: var(--foreground); }\n.ghcn-ui-select *, .ghcn-ui-select *::before, .ghcn-ui-select *::after { box-sizing: border-box; }\n.ghcn-ui-select:focus-visible, :where(.ghcn-ui-select) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }\n.ghcn-ui-select { width: 100%; }\n.ghcn-ui-select__label { display: grid; gap: 6px; font-weight: 500; font-size: var(--ghcn-text-small, 14px); }\n.ghcn-ui-select__wrap { position: relative; display: block; }\n.ghcn-ui-select__control { min-height: var(--ghcn-control-height, 40px); padding: var(--ghcn-control-padding, 8px 14px); border-radius: var(--ghcn-control-radius, var(--radius, 8px)); font-size: var(--ghcn-text-small, 14px); line-height: 1.4; appearance: none; width: 100%; min-width: 0; padding-inline-end: 36px; border: 1px solid var(--input); background: var(--background); color: var(--foreground); font-family: inherit; cursor: pointer; }\n.ghcn-ui-select:where([data-size=\"sm\"]) .ghcn-ui-select__control { min-height: 34px; padding: 5px 32px 5px 11px; font-size: 13px; }\n.ghcn-ui-select:where([data-size=\"lg\"]) .ghcn-ui-select__control { min-height: 46px; padding: 10px 40px 10px 17px; font-size: 16px; }\n.ghcn-ui-select:where([data-variant=\"filled\"]) .ghcn-ui-select__control { background: var(--muted); }\n.ghcn-ui-select__control[aria-invalid=\"true\"] { border-color: var(--destructive); }\n.ghcn-ui-select__control:disabled { opacity: .5; cursor: not-allowed; }\n.ghcn-ui-select__chevron { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--muted-foreground); }\n.ghcn-ui-select__hint { color: var(--muted-foreground); font-size: 13px; margin: 6px 0 0; }\n"
+    }
+  ],
+  "gscan": {
+    "rules_satisfied": [
+      "GS010-PJ-VALID"
+    ],
+    "notes": "Self-contained Ghostcn UI primitive."
+  },
+  "styleSlots": {
+    "class": [
+      ".ghcn-ui-select"
+    ],
+    "labelClass": [
+      ".ghcn-ui-select__label-text"
+    ],
+    "inputClass": [
+      ".ghcn-ui-select__control"
+    ],
+    "descriptionClass": [
+      ".ghcn-ui-select__hint"
+    ]
+  }
+}

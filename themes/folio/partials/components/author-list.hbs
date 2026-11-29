@@ -1,0 +1,11 @@
+{{!-- Styling parameters: class, titleClass, gridClass, cardClass, cardTitleClass, avatarClass, descriptionClass --}}
+{{#with this as |ghostcnStyles|}}
+{{#get "authors" limit="100" include="count.posts"}}
+{{#if authors}}<section class="ghcn-author-list{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" aria-label="Authors">
+  {{#if ghostcnStyles.heading}}<h2 class="ghcn-author-list__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">{{ghostcnStyles.heading}}</h2>{{/if}}
+  <div class="ghcn-author-list__grid{{#if ghostcnStyles.gridClass}} {{ghostcnStyles.gridClass}}{{/if}}">{{#foreach authors}}
+    {{> "components/author-card" class=ghostcnStyles.cardClass titleClass=ghostcnStyles.cardTitleClass avatarClass=ghostcnStyles.avatarClass descriptionClass=ghostcnStyles.descriptionClass}}
+  {{/foreach}}</div>
+</section>{{else}}{{#if ghostcnStyles.emptyText}}<section class="ghcn-author-list{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}"><p class="ghcn-author-list__empty">{{ghostcnStyles.emptyText}}</p></section>{{/if}}{{/if}}
+{{/get}}
+{{/with}}

@@ -1,0 +1,16 @@
+@layer theme, base, components, utilities;
+@layer components {
+.ghcn-code-block { box-sizing: border-box; position: relative; margin-block: 24px; border: 1px solid var(--border); border-radius: var(--ghcn-panel-radius, min(var(--radius, 8px), 24px)); overflow: hidden; background: var(--card); color: var(--card-foreground); font-family: inherit; }
+.ghcn-code-block *, .ghcn-code-block *::before, .ghcn-code-block *::after { box-sizing: border-box; }
+.ghcn-code-block__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px; border-bottom: 1px solid var(--border); background: var(--secondary); font-size: 12px; }
+.ghcn-code-block__lang { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 600; letter-spacing: 0.05em; color: var(--muted-foreground); }
+.ghcn-code-block__copy { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--border); border-radius: var(--ghcn-control-radius, var(--radius, 8px)); background: var(--background); color: var(--foreground); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; }
+.ghcn-code-block__copy:hover { background: var(--muted); }
+.ghcn-code-block__copy[data-copied="true"] { border-color: var(--primary); color: var(--primary); }
+.ghcn-code-block pre { margin: 0; padding: 16px; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; line-height: 1.6; background: transparent; color: inherit; }
+.ghcn-code-block:where([data-variant="minimal"]) .ghcn-code-block__bar { position: absolute; top: 8px; right: 8px; padding: 0; border: 0; background: transparent; }
+.ghcn-code-block:where([data-variant="minimal"]) .ghcn-code-block__lang { display: none; }
+.ghcn-code-block:focus-visible, :where(.ghcn-code-block) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ghcn-code-block__copy { transition: none; } }
+
+}

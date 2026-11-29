@@ -1,0 +1,63 @@
+{
+  "name": "tag-bar",
+  "type": "components:content",
+  "description": "Horizontal snap-scrolling topic bar populated from public Ghost tags for quick category browsing.",
+  "dependencies": [],
+  "ghost_version": ">=5.0.0",
+  "parameters": {
+    "variant": {
+      "description": "Bar style: default, outline, or underline.",
+      "options": [
+        "default",
+        "outline",
+        "underline"
+      ],
+      "default": "default"
+    },
+    "allLabel": {
+      "description": "Label for the leading \"All stories\" link.",
+      "default": "All stories"
+    },
+    "hideAll": {
+      "description": "Hide the leading \"All stories\" link when true."
+    },
+    "showCounts": {
+      "description": "Display post counts next to each tag when true."
+    },
+    "ariaLabel": {
+      "description": "Accessible navigation label.",
+      "default": "Browse topics"
+    }
+  },
+  "files": [
+    {
+      "name": "tag-bar.hbs",
+      "type": "partial",
+      "target": "partials/components/tag-bar.hbs",
+      "content": "{{!-- Styling parameters: class, listClass, linkClass --}}\n{{#with this as |ghostcnStyles|}}\n{{#get \"tags\" filter=\"visibility:public\" limit=\"20\" include=\"count.posts\"}}\n{{#if tags}}\n<nav class=\"ghcn-tag-bar{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-variant=\"{{#match ghostcnStyles.variant \"outline\"}}outline{{else}}{{#match ghostcnStyles.variant \"underline\"}}underline{{else}}default{{/match}}{{/match}}\" aria-label=\"{{#if ghostcnStyles.ariaLabel}}{{ghostcnStyles.ariaLabel}}{{else}}Browse topics{{/if}}\">\n  <ul class=\"ghcn-tag-bar__list{{#if ghostcnStyles.listClass}} {{ghostcnStyles.listClass}}{{/if}}\" role=\"list\">\n    {{#unless ghostcnStyles.hideAll}}\n    <li class=\"ghcn-tag-bar__item\">\n      <a class=\"ghcn-tag-bar__link{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}} ghcn-tag-bar__link--all\" href=\"{{@site.url}}\">{{#if ghostcnStyles.allLabel}}{{ghostcnStyles.allLabel}}{{else}}All stories{{/if}}</a>\n    </li>\n    {{/unless}}\n    {{#foreach tags visibility=\"public\"}}\n    <li class=\"ghcn-tag-bar__item\">\n      <a class=\"ghcn-tag-bar__link{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}}\" href=\"{{url}}\">\n        <span>{{name}}</span>\n        {{#if ghostcnStyles.showCounts}}{{#if count.posts}}<span class=\"ghcn-tag-bar__count\">{{count.posts}}</span>{{/if}}{{/if}}\n      </a>\n    </li>\n    {{/foreach}}\n  </ul>\n</nav>\n{{/if}}\n{{/get}}\n{{/with}}"
+    },
+    {
+      "name": "tag-bar.css",
+      "type": "style",
+      "target": "assets/css/components/tag-bar.css",
+      "content": ".ghcn-tag-bar { box-sizing: border-box; min-width: 0; margin-block: var(--ghcn-section-space, clamp(24px, 4vw, 48px)); font-family: inherit; font-size: var(--ghcn-text-body, 16px); line-height: 1.5; color: var(--foreground); width: min(100% - 32px, 1152px); margin-inline: auto; margin-block: 16px; }\n.ghcn-tag-bar *, .ghcn-tag-bar *::before, .ghcn-tag-bar *::after { box-sizing: border-box; }\n.ghcn-tag-bar__list { display: flex; align-items: center; gap: 8px; margin: 0; padding: 4px 2px; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; }\n.ghcn-tag-bar__list::-webkit-scrollbar { display: none; }\n.ghcn-tag-bar__item { flex: 0 0 auto; scroll-snap-align: start; }\n.ghcn-tag-bar__link { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 14px; border: 1px solid transparent; border-radius: 9999px; background: var(--secondary); color: var(--secondary-foreground); font-size: 13.5px; font-weight: 500; line-height: 1; text-decoration: none; white-space: nowrap; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; }\n.ghcn-tag-bar__link:hover { background: var(--primary); color: var(--primary-foreground); }\n.ghcn-tag-bar__link--all { background: var(--primary); color: var(--primary-foreground); font-weight: 600; }\n.ghcn-tag-bar__link--all:hover { opacity: .9; }\n.ghcn-tag-bar__count { font-size: 11.5px; opacity: .72; font-variant-numeric: tabular-nums; }\n.ghcn-tag-bar:where([data-variant=\"outline\"]) .ghcn-tag-bar__link { background: var(--card, var(--background)); border-color: var(--border); color: var(--muted-foreground); }\n.ghcn-tag-bar:where([data-variant=\"outline\"]) .ghcn-tag-bar__link:hover { border-color: var(--foreground); color: var(--foreground); background: var(--secondary); }\n.ghcn-tag-bar:where([data-variant=\"outline\"]) .ghcn-tag-bar__link--all { border-color: var(--foreground); background: var(--foreground); color: var(--background); }\n.ghcn-tag-bar:where([data-variant=\"underline\"]) .ghcn-tag-bar__list { gap: 4px; padding: 0; border-bottom: 1px solid var(--border); }\n.ghcn-tag-bar:where([data-variant=\"underline\"]) .ghcn-tag-bar__link { min-height: 40px; padding: 0 12px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; color: var(--muted-foreground); margin-bottom: -1px; }\n.ghcn-tag-bar:where([data-variant=\"underline\"]) .ghcn-tag-bar__link:hover { color: var(--foreground); border-bottom-color: var(--border); background: transparent; }\n.ghcn-tag-bar:where([data-variant=\"underline\"]) .ghcn-tag-bar__link--all { color: var(--foreground); border-bottom-color: var(--primary); background: transparent; }\n.ghcn-tag-bar:focus-visible, :where(.ghcn-tag-bar) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }"
+    }
+  ],
+  "gscan": {
+    "rules_satisfied": [
+      "GS010-PJ-VALID"
+    ],
+    "notes": "Uses Ghost native #get tags helper with public visibility filtering."
+  },
+  "styleSlots": {
+    "class": [
+      ".ghcn-tag-bar"
+    ],
+    "listClass": [
+      ".ghcn-tag-bar__list"
+    ],
+    "linkClass": [
+      ".ghcn-tag-bar__link"
+    ]
+  }
+}

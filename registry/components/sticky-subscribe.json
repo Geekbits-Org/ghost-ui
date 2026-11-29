@@ -1,0 +1,82 @@
+{
+  "name": "sticky-subscribe",
+  "type": "components:members",
+  "description": "Scroll-triggered, session-dismissible native Ghost subscribe prompt that hides automatically for signed-in members.",
+  "dependencies": [],
+  "ghost_version": ">=5.0.0",
+  "parameters": {
+    "variant": {
+      "description": "Prompt style: default (floating card), bar (bottom banner), or minimal (pill).",
+      "options": [
+        "default",
+        "bar",
+        "minimal"
+      ],
+      "default": "default"
+    },
+    "heading": {
+      "description": "Short prompt headline.",
+      "default": "Enjoying this story?"
+    },
+    "description": {
+      "description": "Optional subtext line."
+    },
+    "placeholder": {
+      "description": "Email placeholder text.",
+      "default": "you@example.com"
+    },
+    "buttonText": {
+      "description": "Submit button label.",
+      "default": "Subscribe"
+    },
+    "threshold": {
+      "description": "Scroll depth percentage (5-95) before showing.",
+      "default": "35"
+    },
+    "dismissKey": {
+      "description": "Session storage key suffix for dismissal.",
+      "default": "default"
+    },
+    "alwaysVisible": {
+      "description": "Keep rendered inline without scroll gating when true."
+    }
+  },
+  "files": [
+    {
+      "name": "sticky-subscribe.hbs",
+      "type": "partial",
+      "target": "partials/components/sticky-subscribe.hbs",
+      "content": "{{!-- Styling parameters: class, titleClass, buttonClass --}}\n{{#with this as |ghostcnStyles|}}\n{{#if @site.members_enabled}}\n{{#unless @site.members_invite_only}}\n{{#if @site.allow_self_signup}}\n{{#unless @member}}\n<aside\n  class=\"ghcn-sticky-sub{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\"\n  data-ghcn-sticky-sub\n  data-variant=\"{{#match variant \"bar\"}}bar{{else}}{{#match variant \"minimal\"}}minimal{{else}}default{{/match}}{{/match}}\"\n  data-threshold=\"{{#if threshold}}{{threshold}}{{else}}35{{/if}}\"\n  data-always-visible=\"{{#if alwaysVisible}}true{{else}}false{{/if}}\"\n  data-dismiss-key=\"{{#if dismissKey}}{{dismissKey}}{{else}}default{{/if}}\"\n  data-visible=\"{{#if alwaysVisible}}true{{else}}false{{/if}}\"\n  aria-label=\"{{#if heading}}{{heading}}{{else}}Subscribe to newsletter{{/if}}\"\n>\n  <div class=\"ghcn-sticky-sub__copy\">\n    <p class=\"ghcn-sticky-sub__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}\">{{#if heading}}{{heading}}{{else}}Enjoying this story?{{/if}}</p>\n    {{#if description}}<p class=\"ghcn-sticky-sub__desc\">{{description}}</p>{{/if}}\n  </div>\n  {{#if @site.portal_signup_checkbox_required}}\n  <a class=\"ghcn-sticky-sub__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}\" href=\"#/portal/signup\" data-portal=\"signup\">{{#if buttonText}}{{buttonText}}{{else}}Subscribe{{/if}}</a>\n  {{else}}\n  <form class=\"ghcn-sticky-sub__form\" data-members-form=\"subscribe\">\n    <input class=\"ghcn-sticky-sub__input\" data-members-email type=\"email\" autocomplete=\"email\" required aria-label=\"Email address\" placeholder=\"{{#if placeholder}}{{placeholder}}{{else}}you@example.com{{/if}}\" />\n    <button class=\"ghcn-sticky-sub__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}\" type=\"submit\">{{#if buttonText}}{{buttonText}}{{else}}Subscribe{{/if}}</button>\n    <span class=\"ghcn-sticky-sub__msg ghcn-sticky-sub__msg--ok\" role=\"status\" data-members-success>Check your inbox to confirm.</span>\n    <span class=\"ghcn-sticky-sub__msg ghcn-sticky-sub__msg--err\" role=\"alert\" data-members-error>Enter a valid email.</span>\n  </form>\n  {{/if}}\n  <button type=\"button\" class=\"ghcn-sticky-sub__close\" data-sticky-sub-close aria-label=\"Dismiss subscribe prompt\">\n    <svg aria-hidden=\"true\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><path d=\"M4 4l8 8M12 4l-8 8\"/></svg>\n  </button>\n</aside>\n{{/unless}}\n{{/if}}\n{{/unless}}\n{{/if}}\n{{/with}}"
+    },
+    {
+      "name": "sticky-subscribe.css",
+      "type": "style",
+      "target": "assets/css/components/sticky-subscribe.css",
+      "content": ".ghcn-sticky-sub { box-sizing: border-box; min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--border, #e4e4e7); border-radius: var(--ghcn-panel-radius, min(var(--radius, 8px), 24px)); background: var(--card, #fff); color: var(--card-foreground, #09090b); position: fixed; right: 20px; bottom: 20px; z-index: 45; width: min(calc(100vw - 32px), 380px); padding: 18px 42px 18px 18px; display: grid; gap: 12px; font-family: inherit; box-shadow: 0 14px 36px rgba(0, 0, 0, .14), 0 2px 6px rgba(0, 0, 0, .06); opacity: 0; pointer-events: none; transform: translateY(14px); transition: opacity 200ms ease, transform 200ms ease; }\n.ghcn-sticky-sub *, .ghcn-sticky-sub *::before, .ghcn-sticky-sub *::after { box-sizing: border-box; }\n.ghcn-sticky-sub[hidden] { display: none; }\n.ghcn-sticky-sub[data-visible=\"true\"] { opacity: 1; pointer-events: auto; transform: translateY(0); }\n.ghcn-sticky-sub[data-always-visible=\"true\"] { position: relative; right: auto; bottom: auto; z-index: auto; width: 100%; max-width: 440px; }\n.ghcn-sticky-sub:where([data-variant=\"bar\"]) { left: 16px; right: 16px; bottom: 16px; width: auto; max-width: 960px; margin-inline: auto; padding: 14px 48px 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }\n.ghcn-sticky-sub:where([data-variant=\"bar\"][data-always-visible=\"true\"]) { left: auto; right: auto; bottom: auto; width: 100%; }\n.ghcn-sticky-sub:where([data-variant=\"minimal\"]) { border-radius: 9999px; padding: 10px 44px 10px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; max-width: 560px; }\n.ghcn-sticky-sub__copy { display: grid; gap: 3px; min-width: 0; }\n.ghcn-sticky-sub__title { margin: 0; font-size: 14.5px; font-weight: 700; letter-spacing: -.015em; color: var(--foreground); }\n.ghcn-sticky-sub__desc { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--muted-foreground); }\n.ghcn-sticky-sub__form { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; flex: 1 1 240px; }\n.ghcn-sticky-sub__input { flex: 1 1 150px; min-width: 0; height: 36px; padding: 0 11px; border: 1px solid var(--input, var(--border)); border-radius: var(--ghcn-control-radius, var(--radius, 8px)); background: var(--background); color: var(--foreground); font: inherit; font-size: 13.5px; }\n.ghcn-sticky-sub:where([data-variant=\"minimal\"]) .ghcn-sticky-sub__input { border-radius: 9999px; }\n.ghcn-sticky-sub__btn { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 14px; border: 1px solid transparent; border-radius: var(--ghcn-control-radius, var(--radius, 8px)); background: var(--primary); color: var(--primary-foreground); font: inherit; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; transition: opacity 150ms ease; }\n.ghcn-sticky-sub:where([data-variant=\"minimal\"]) .ghcn-sticky-sub__btn { border-radius: 9999px; }\n.ghcn-sticky-sub__btn:hover { opacity: .9; }\n.ghcn-sticky-sub__msg { display: none; flex-basis: 100%; font-size: 12px; font-weight: 500; }\n.ghcn-sticky-sub__form.success .ghcn-sticky-sub__msg--ok { display: block; color: var(--success, #15803d); }\n.ghcn-sticky-sub__form.error .ghcn-sticky-sub__msg--err { display: block; color: var(--destructive, #dc2626); }\n.ghcn-sticky-sub__close { position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border: 0; border-radius: 9999px; background: transparent; color: var(--muted-foreground); cursor: pointer; transition: background-color 150ms ease, color 150ms ease; }\n.ghcn-sticky-sub__close:hover { background: var(--secondary); color: var(--foreground); }\n@media (prefers-reduced-motion: reduce) { .ghcn-sticky-sub { transition: none; transform: none; } }\n.ghcn-sticky-sub:focus-visible, :where(.ghcn-sticky-sub) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }"
+    },
+    {
+      "name": "sticky-subscribe.js",
+      "type": "js",
+      "target": "assets/js/components/sticky-subscribe.js",
+      "content": "/* ghostcn sticky-subscribe: scroll-triggered dismissible subscribe prompt, CSP-safe, repeat-safe. */\n(() => {\n  const KEY = 'ghcn-sticky-sub-dismissed';\n\n  function isDismissed(id) {\n    try { return sessionStorage.getItem(KEY + ':' + id) === '1'; } catch { return false; }\n  }\n\n  function dismiss(el, id) {\n    el.hidden = true;\n    el.dataset.visible = 'false';\n    try { sessionStorage.setItem(KEY + ':' + id, '1'); } catch {}\n  }\n\n  function init() {\n    document.querySelectorAll('[data-ghcn-sticky-sub]').forEach(el => {\n      if (el.dataset.ghcnStickySubReady) return;\n      el.dataset.ghcnStickySubReady = 'true';\n      const id = el.dataset.dismissKey || 'default';\n      const always = el.dataset.alwaysVisible === 'true';\n      if (!always && isDismissed(id)) {\n        el.hidden = true;\n        return;\n      }\n      const closeBtn = el.querySelector('[data-sticky-sub-close]');\n      if (closeBtn) closeBtn.addEventListener('click', () => dismiss(el, id));\n      if (always) {\n        el.hidden = false;\n        el.dataset.visible = 'true';\n        return;\n      }\n      const pct = Math.min(95, Math.max(5, Number(el.dataset.threshold) || 35));\n      let footerInView = false;\n      const update = () => {\n        if (el.hidden) return;\n        const doc = document.documentElement;\n        const max = doc.scrollHeight - window.innerHeight;\n        const ratio = max > 40 ? (window.scrollY / max) * 100 : 0;\n        el.dataset.visible = (!footerInView && ratio >= pct) ? 'true' : 'false';\n      };\n      const footers = document.querySelectorAll('body > footer, .folio-footer, .ghcn-footer');\n      const footer = footers[footers.length - 1] || document.querySelector('footer');\n      if (footer && typeof IntersectionObserver !== 'undefined') {\n        const io = new IntersectionObserver(entries => {\n          footerInView = entries.some(entry => entry.isIntersecting);\n          update();\n        }, { threshold: 0.05 });\n        io.observe(footer);\n      }\n      update();\n      window.addEventListener('scroll', update, { passive: true });\n      window.addEventListener('resize', update, { passive: true });\n    });\n  }\n\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });\n  else init();\n})();"
+    }
+  ],
+  "gscan": {
+    "rules_satisfied": [
+      "GS010-PJ-VALID",
+      "GS050-MEMBERS-FORM"
+    ],
+    "notes": "Uses Ghost native data-members-form, Portal checkbox fallback, and CSP-safe sessionStorage dismissal."
+  },
+  "styleSlots": {
+    "class": [
+      ".ghcn-sticky-sub"
+    ],
+    "titleClass": [
+      ".ghcn-sticky-sub__title"
+    ],
+    "buttonClass": [
+      ".ghcn-sticky-sub__btn"
+    ]
+  }
+}

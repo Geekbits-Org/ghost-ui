@@ -1,0 +1,4 @@
+{{!-- Styling parameters: class --}}
+{{#with this as |ghostcnStyles|}}
+<div class="ghcn-code-copy-hook{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-ghcn-code-copy data-variant="{{#match variant "minimal"}}minimal{{else}}default{{/match}}" data-content-selector="{{#if contentSelector}}{{contentSelector}}{{else}}.ghcn-article-content{{/if}}" hidden></div>
+{{/with}}

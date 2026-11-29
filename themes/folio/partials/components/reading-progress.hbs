@@ -1,0 +1,6 @@
+{{!-- Styling parameters: class, barClass --}}
+{{#with this as |ghostcnStyles|}}
+<div class="ghcn-reading-progress{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-ghcn-reading-progress data-variant="{{#match variant "subtle"}}subtle{{else}}{{#match variant "gradient"}}gradient{{else}}default{{/match}}{{/match}}" data-size="{{#match size "sm"}}sm{{else}}{{#match size "lg"}}lg{{else}}default{{/match}}{{/match}}" data-content-selector="{{#if contentSelector}}{{contentSelector}}{{else}}.ghcn-article-content{{/if}}">
+  <progress class="ghcn-reading-progress__bar{{#if ghostcnStyles.barClass}} {{ghostcnStyles.barClass}}{{/if}}" max="100" value="{{#if initialValue}}{{initialValue}}{{else}}0{{/if}}" aria-label="{{#if ariaLabel}}{{ariaLabel}}{{else}}Reading progress{{/if}}"></progress>
+</div>
+{{/with}}

@@ -1,0 +1,8 @@
+{{!-- Styling parameters: class --}}
+{{#with this as |ghostcnStyles|}}
+{{#if href}}
+<a class="ghcn-ui-button{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-variant="{{#match variant "secondary"}}secondary{{else}}{{#match variant "outline"}}outline{{else}}{{#match variant "ghost"}}ghost{{else}}{{#match variant "destructive"}}destructive{{else}}{{#match variant "link"}}link{{else}}default{{/match}}{{/match}}{{/match}}{{/match}}{{/match}}" data-size="{{#match size "sm"}}sm{{else}}{{#match size "lg"}}lg{{else}}default{{/match}}{{/match}}" {{#if ariaLabel}}aria-label="{{ariaLabel}}"{{/if}} {{#if id}}id="{{id}}"{{/if}} {{#if disabled}}role="link" aria-disabled="true" tabindex="-1"{{else}}href="{{href}}" {{#if dataPortal}}data-portal="{{dataPortal}}"{{/if}}{{/if}}>{{#if text}}{{text}}{{else}}Button{{/if}}</a>
+{{else}}
+<button class="ghcn-ui-button{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-variant="{{#match variant "secondary"}}secondary{{else}}{{#match variant "outline"}}outline{{else}}{{#match variant "ghost"}}ghost{{else}}{{#match variant "destructive"}}destructive{{else}}{{#match variant "link"}}link{{else}}default{{/match}}{{/match}}{{/match}}{{/match}}{{/match}}" data-size="{{#match size "sm"}}sm{{else}}{{#match size "lg"}}lg{{else}}default{{/match}}{{/match}}" {{#if ariaLabel}}aria-label="{{ariaLabel}}"{{/if}} {{#if id}}id="{{id}}"{{/if}} type="{{#match type "submit"}}submit{{else}}{{#match type "reset"}}reset{{else}}button{{/match}}{{/match}}" {{#if disabled}}disabled{{/if}}>{{#if text}}{{text}}{{else}}Button{{/if}}</button>
+{{/if}}
+{{/with}}

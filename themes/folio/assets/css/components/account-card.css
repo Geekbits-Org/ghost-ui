@@ -1,0 +1,26 @@
+@layer theme, base, components, utilities;
+@layer components {
+.ghcn-account-card { box-sizing: border-box; min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--border, #e4e4e7); border-radius: var(--ghcn-panel-radius, min(var(--radius, 8px), 24px)); background: var(--card, #fff); color: var(--card-foreground, #09090b); margin-block: var(--ghcn-section-space, clamp(24px, 4vw, 48px)); width: min(100%, 560px); padding: var(--ghcn-panel-padding, clamp(16px, 3vw, 24px)); display: grid; gap: 18px; font-family: inherit; box-shadow: 0 1px 2px rgba(0, 0, 0, .04); }
+.ghcn-account-card *, .ghcn-account-card *::before, .ghcn-account-card *::after { box-sizing: border-box; }
+.ghcn-account-card:where([data-variant="compact"]) { padding: 16px 18px; gap: 14px; }
+.ghcn-account-card:where([data-variant="minimal"]) { background: transparent; border: 0; border-block: 1px solid var(--border); border-radius: 0; padding: 18px 0; box-shadow: none; }
+.ghcn-account-card__top { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.ghcn-account-card__avatar { flex: 0 0 48px; width: 48px; height: 48px; border-radius: 9999px; overflow: hidden; display: grid; place-items: center; background: var(--secondary); color: var(--foreground); border: 1px solid var(--border); font-size: 18px; font-weight: 700; text-transform: uppercase; }
+.ghcn-account-card__avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ghcn-account-card__identity { flex: 1 1 auto; min-width: 0; display: grid; gap: 3px; }
+.ghcn-account-card__name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ghcn-account-card__name { font-size: var(--ghcn-title-card, 20px); font-weight: 650; line-height: 1.3; letter-spacing: -.025em; color: inherit; margin: 0; font-size: 17px; }
+.ghcn-account-card__badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 9999px; background: var(--secondary); color: var(--muted-foreground); font-size: 11.5px; font-weight: 600; }
+.ghcn-account-card__badge.is-paid { background: color-mix(in srgb, var(--primary) 13%, var(--background)); color: var(--primary); }
+.ghcn-account-card__email { margin: 0; color: var(--muted-foreground); font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.ghcn-account-card__visitor { display: grid; gap: 8px; }
+.ghcn-account-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 4px; }
+.ghcn-account-card__btn { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 14px; border: 1px solid transparent; border-radius: var(--ghcn-control-radius, var(--radius, 8px)); font: inherit; font-size: 13px; font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer; transition: opacity 150ms ease, background-color 150ms ease, border-color 150ms ease; }
+.ghcn-account-card__btn--primary { background: var(--primary); color: var(--primary-foreground); }
+.ghcn-account-card__btn--primary:hover { opacity: .9; }
+.ghcn-account-card__btn--outline { background: var(--background); color: var(--foreground); border-color: var(--border); }
+.ghcn-account-card__btn--outline:hover { background: var(--secondary); }
+.ghcn-account-card__btn--ghost { background: transparent; color: var(--muted-foreground); }
+.ghcn-account-card__btn--ghost:hover { background: var(--secondary); color: var(--foreground); }
+.ghcn-account-card:focus-visible, :where(.ghcn-account-card) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }
+}

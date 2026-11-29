@@ -1,0 +1,95 @@
+{
+  "name": "textarea",
+  "type": "components:ui",
+  "description": "Accessible labeled multiline textarea with optional hint, invalid, and disabled states.",
+  "dependencies": [],
+  "ghost_version": ">=5.0.0",
+  "parameters": {
+    "variant": {
+      "description": "Field surface style.",
+      "options": [
+        "default",
+        "filled"
+      ],
+      "default": "default"
+    },
+    "size": {
+      "description": "Field scale.",
+      "options": [
+        "sm",
+        "default",
+        "lg"
+      ],
+      "default": "default"
+    },
+    "label": {
+      "description": "Visible accessible label.",
+      "default": "Message"
+    },
+    "name": {
+      "description": "Form field name."
+    },
+    "id": {
+      "description": "Optional unique ID."
+    },
+    "rows": {
+      "description": "Initial visible text rows.",
+      "default": "4"
+    },
+    "value": {
+      "description": "Initial value."
+    },
+    "placeholder": {
+      "description": "Optional placeholder."
+    },
+    "hint": {
+      "description": "Optional help text."
+    },
+    "hintId": {
+      "description": "Unique ID for help text."
+    },
+    "invalid": {
+      "description": "Boolean invalid state."
+    },
+    "required": {
+      "description": "Boolean required state."
+    },
+    "disabled": {
+      "description": "Boolean disabled state."
+    }
+  },
+  "files": [
+    {
+      "name": "textarea.hbs",
+      "type": "partial",
+      "target": "partials/components/textarea.hbs",
+      "content": "{{!-- Styling parameters: class, labelClass, inputClass, descriptionClass --}}\n{{#with this as |ghostcnStyles|}}\n<div class=\"ghcn-ui-textarea{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-variant=\"{{#match variant \"filled\"}}filled{{else}}default{{/match}}\" data-size=\"{{#match size \"sm\"}}sm{{else}}{{#match size \"lg\"}}lg{{else}}default{{/match}}{{/match}}\">\n  <label class=\"ghcn-ui-textarea__label\">\n    <span class=\"ghcn-ui-textarea__label-text{{#if ghostcnStyles.labelClass}} {{ghostcnStyles.labelClass}}{{/if}}\">{{#if label}}{{label}}{{else}}Message{{/if}}{{#if required}} (required){{/if}}</span>\n    <textarea class=\"ghcn-ui-textarea__control{{#if ghostcnStyles.inputClass}} {{ghostcnStyles.inputClass}}{{/if}}\" rows=\"{{#if rows}}{{rows}}{{else}}4{{/if}}\"{{#if id}} id=\"{{id}}\"{{/if}}{{#if name}} name=\"{{name}}\"{{/if}}{{#if placeholder}} placeholder=\"{{placeholder}}\"{{/if}}{{#if required}} required{{/if}}{{#if disabled}} disabled{{/if}}{{#if invalid}} aria-invalid=\"true\"{{/if}}{{#if hint}}{{#if hintId}} aria-describedby=\"{{hintId}}\"{{/if}}{{/if}}>{{value}}</textarea>\n  </label>\n  {{#if hint}}<p class=\"ghcn-ui-textarea__hint{{#if ghostcnStyles.descriptionClass}} {{ghostcnStyles.descriptionClass}}{{/if}}\"{{#if hintId}} id=\"{{hintId}}\"{{/if}}>{{hint}}</p>{{/if}}\n</div>\n{{/with}}"
+    },
+    {
+      "name": "textarea.css",
+      "type": "style",
+      "target": "assets/css/components/textarea.css",
+      "content": ".ghcn-ui-textarea { box-sizing: border-box; font-family: inherit; font-size: var(--ghcn-text-body, 16px); line-height: 1.5; color: var(--foreground); }\n.ghcn-ui-textarea *, .ghcn-ui-textarea *::before, .ghcn-ui-textarea *::after { box-sizing: border-box; }\n.ghcn-ui-textarea:focus-visible, :where(.ghcn-ui-textarea) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }\n.ghcn-ui-textarea { width: 100%; }\n.ghcn-ui-textarea__label { display: grid; gap: 6px; font-weight: 500; font-size: var(--ghcn-text-small, 14px); }\n.ghcn-ui-textarea__control { min-height: var(--ghcn-control-height, 40px); padding: var(--ghcn-control-padding, 8px 14px); border-radius: var(--ghcn-control-radius, var(--radius, 8px)); font-size: var(--ghcn-text-small, 14px); line-height: 1.4; width: 100%; min-width: 0; border: 1px solid var(--input); background: var(--background); color: var(--foreground); font-family: inherit; resize: vertical; transition: border-color 150ms ease, background-color 150ms ease; }\n.ghcn-ui-textarea:where([data-size=\"sm\"]) .ghcn-ui-textarea__control { padding: 7px 11px; font-size: 13px; }\n.ghcn-ui-textarea:where([data-size=\"lg\"]) .ghcn-ui-textarea__control { padding: 12px 16px; font-size: 16px; }\n.ghcn-ui-textarea:where([data-variant=\"filled\"]) .ghcn-ui-textarea__control { background: var(--muted); }\n.ghcn-ui-textarea__control::placeholder { color: var(--muted-foreground); }\n.ghcn-ui-textarea__control[aria-invalid=\"true\"] { border-color: var(--destructive); }\n.ghcn-ui-textarea__control:disabled { opacity: .5; cursor: not-allowed; }\n.ghcn-ui-textarea__hint { color: var(--muted-foreground); font-size: 13px; margin: 6px 0 0; }\n@media (prefers-reduced-motion: reduce) { .ghcn-ui-textarea__control { transition: none; } }\n"
+    }
+  ],
+  "gscan": {
+    "rules_satisfied": [
+      "GS010-PJ-VALID"
+    ],
+    "notes": "Self-contained Ghostcn UI primitive."
+  },
+  "styleSlots": {
+    "class": [
+      ".ghcn-ui-textarea"
+    ],
+    "labelClass": [
+      ".ghcn-ui-textarea__label-text"
+    ],
+    "inputClass": [
+      ".ghcn-ui-textarea__control"
+    ],
+    "descriptionClass": [
+      ".ghcn-ui-textarea__hint"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{{!-- Styling parameters: class, listClass, linkClass --}}
+{{#with this as |ghostcnStyles|}}
+{{#get "tags" filter="visibility:public" limit="20" include="count.posts"}}
+{{#if tags}}
+<nav class="ghcn-tag-bar{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-variant="{{#match ghostcnStyles.variant "outline"}}outline{{else}}{{#match ghostcnStyles.variant "underline"}}underline{{else}}default{{/match}}{{/match}}" aria-label="{{#if ghostcnStyles.ariaLabel}}{{ghostcnStyles.ariaLabel}}{{else}}Browse topics{{/if}}">
+  <ul class="ghcn-tag-bar__list{{#if ghostcnStyles.listClass}} {{ghostcnStyles.listClass}}{{/if}}" role="list">
+    {{#unless ghostcnStyles.hideAll}}
+    <li class="ghcn-tag-bar__item">
+      <a class="ghcn-tag-bar__link{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}} ghcn-tag-bar__link--all" href="{{@site.url}}">{{#if ghostcnStyles.allLabel}}{{ghostcnStyles.allLabel}}{{else}}All stories{{/if}}</a>
+    </li>
+    {{/unless}}
+    {{#foreach tags visibility="public"}}
+    <li class="ghcn-tag-bar__item">
+      <a class="ghcn-tag-bar__link{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}}" href="{{url}}">
+        <span>{{name}}</span>
+        {{#if ghostcnStyles.showCounts}}{{#if count.posts}}<span class="ghcn-tag-bar__count">{{count.posts}}</span>{{/if}}{{/if}}
+      </a>
+    </li>
+    {{/foreach}}
+  </ul>
+</nav>
+{{/if}}
+{{/get}}
+{{/with}}

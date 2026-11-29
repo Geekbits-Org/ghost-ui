@@ -1,0 +1,13 @@
+{{!-- Styling parameters: class, titleClass, gridClass, cardClass, cardTitleClass, descriptionClass, buttonClass --}}
+{{#with this as |ghostcnStyles|}}
+{{#get "tags" filter="visibility:public" limit="100" include="count.posts"}}
+{{#if tags}}<section class="ghcn-tag-grid{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" aria-label="Topics">
+  {{#if ghostcnStyles.heading}}<h2 class="ghcn-tag-grid__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">{{ghostcnStyles.heading}}</h2>{{/if}}
+  <div class="ghcn-tag-grid__grid{{#if ghostcnStyles.gridClass}} {{ghostcnStyles.gridClass}}{{/if}}">{{#foreach tags visibility="public"}}
+    {{#> "components/card" heading=name description=description class=ghostcnStyles.cardClass titleClass=ghostcnStyles.cardTitleClass descriptionClass=ghostcnStyles.descriptionClass variant=ghostcnStyles.cardVariant}}
+      {{> "components/button" href=url text="Explore topic" ariaLabel=name variant="outline" size="sm" class=ghostcnStyles.buttonClass}}
+    {{/components/card}}
+  {{/foreach}}</div>
+</section>{{else}}{{#if ghostcnStyles.emptyText}}<section class="ghcn-tag-grid{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}"><p class="ghcn-tag-grid__empty">{{ghostcnStyles.emptyText}}</p></section>{{/if}}{{/if}}
+{{/get}}
+{{/with}}

@@ -5,6 +5,12 @@ const readingComponents = require('./reading-components');
 const primitives = require('./ui-primitives');
 const composedComponents = require('./composed-components');
 const extraComponents = require('./extra-components');
+const morePrimitives = require('./more-primitives');
+const editorialComponents = require('./editorial-components');
+const growthComponents = require('./growth-components');
+const publishingPro = require('./publishing-pro');
+const conversionComponents = require('./conversion-components');
+const utilityComponents = require('./utility-components');
 const { applyStyleSlots } = require('./component-styling');
 const { token, section, sectionTitle, surface, cardTitle, focusWithin } = require('./component-defaults');
 
@@ -93,10 +99,22 @@ const newsletterForm = {
     font-family: inherit;
     font-size: ${token('text-body')};
     line-height: 1.5;
-    padding: ${token('panel-padding')};
+    padding: clamp(28px, 4.5vw, 48px) clamp(24px, 4.5vw, 52px);
     text-align: center;
-    width: min(100% - 32px, 704px);
+    width: min(100% - 32px, 1152px);
     margin-inline: auto;
+    border-radius: calc(${token('panel-radius')} + 6px);
+    display: grid;
+    gap: 24px;
+    align-items: center;
+}
+
+@media (min-width: 820px) {
+    .gh-newsletter-form {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        text-align: left;
+        gap: 40px;
+    }
 }
 
 .gh-newsletter-form *,
@@ -105,26 +123,32 @@ const newsletterForm = {
     box-sizing: border-box;
 }
 
-.gh-newsletter-heading { margin-bottom: 16px; }
+.gh-newsletter-heading { margin: 0; }
 
 .gh-newsletter-title {
     ${sectionTitle}
+    font-size: clamp(24px, 3vw, 32px);
     margin: 0 0 8px;
     color: inherit;
 }
 
 .gh-newsletter-desc {
     color: var(--muted-foreground, #71717a);
-    font-size: ${token('text-small')};
-    line-height: 1.5;
+    font-size: 15px;
+    line-height: 1.6;
     margin: 0 auto;
-    max-width: 28rem;
+    max-width: 46ch;
+}
+
+@media (min-width: 820px) {
+    .gh-newsletter-desc { margin: 0; }
 }
 
 .gh-newsletter-fields {
     display: grid;
-    gap: ${token('control-gap')};
-    max-width: 28rem;
+    gap: 8px;
+    width: 100%;
+    max-width: 460px;
     margin: 0 auto;
     position: relative;
 }
@@ -135,16 +159,22 @@ const newsletterForm = {
     }
 }
 
+@media (min-width: 820px) {
+    .gh-newsletter-fields {
+        margin: 0 0 0 auto;
+    }
+}
+
 .gh-newsletter-input {
     min-width: 0;
-    min-height: ${token('control-height')};
-    padding: ${token('control-padding')};
+    min-height: 44px;
+    padding: 0 14px;
     background-color: var(--background, #ffffff);
     color: var(--foreground, #09090b);
     border: 1px solid var(--input, #e4e4e7);
     border-radius: ${token('control-radius')};
     font-family: inherit;
-    font-size: ${token('text-small')};
+    font-size: 14.5px;
     line-height: 1.25;
 }
 
@@ -153,11 +183,11 @@ ${focusWithin('.gh-newsletter-form')}
 .gh-newsletter-btn {
     background-color: var(--primary, var(--ghost-accent-color, #18181b));
     color: var(--primary-foreground, #ffffff);
-    min-height: ${token('control-height')};
-    padding: ${token('control-padding')};
+    min-height: 44px;
+    padding: 0 22px;
     border-radius: ${token('control-radius')};
     font-family: inherit;
-    font-size: ${token('text-small')};
+    font-size: 14px;
     font-weight: 600;
     line-height: 1.25;
     border: 1px solid transparent;
@@ -285,13 +315,13 @@ const authorCard = {
     font-size: ${token('text-body')};
     line-height: 1.5;
     isolation: isolate;
-    padding: ${token('panel-padding')};
+    padding: 24px 28px;
     margin: ${token('section-space')} auto;
-    width: min(100% - 32px, 704px);
+    width: min(100%, 760px);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: ${token('grid-gap')};
+    gap: 20px;
 }
 
 .gh-author-card *,
@@ -303,34 +333,32 @@ const authorCard = {
 @media (min-width: 640px) {
     .gh-author-card {
         flex-direction: row;
-        align-items: flex-start;
+        align-items: center;
     }
 }
 
 .gh-author-avatar {
-    width: 56px;
-    height: 56px;
-    flex: 0 0 56px;
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
     border-radius: 9999px;
     object-fit: cover;
-    border: 2px solid var(--border, #e4e4e7);
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border, #e4e4e7);
 }
 
 .gh-author-avatar-fallback {
-    width: 56px;
-    height: 56px;
-    flex: 0 0 56px;
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
     border-radius: 9999px;
-    background-color: var(--muted, #f4f4f5);
+    background-color: var(--secondary, #f4f4f5);
     color: var(--foreground, #09090b);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.5rem;
+    font-size: 22px;
     font-weight: 700;
-    border: 2px solid var(--border, #e4e4e7);
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border, #e4e4e7);
 }
 
 .gh-author-details {
@@ -362,9 +390,9 @@ const authorCard = {
 
 .gh-author-bio {
     color: var(--muted-foreground, #71717a);
-    font-size: 0.875rem;
-    line-height: 1.5;
-    margin: 0.5rem 0 1rem;
+    font-size: 14px;
+    line-height: 1.58;
+    margin: 6px 0 10px;
 }
 
 .gh-author-meta {
@@ -372,10 +400,11 @@ const authorCard = {
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 1rem;
-    font-size: 0.75rem;
+    gap: 14px;
+    font-size: 12.5px;
     color: var(--muted-foreground, #71717a);
 }
+.gh-author-meta:empty { display: none; }
 
 .gh-author-meta a {
     color: var(--primary, var(--ghost-accent-color, #18181b));
@@ -457,21 +486,20 @@ const postCard = {
       name: "post-card.css",
       type: "style",
       target: "assets/css/components/post-card.css",
-      content: `/* ghostcn: Post Card Styles */
+      content: `/* ghostcn: Post Card Styles — Biron editorial frameless card */
 .gh-post-card {
-    ${surface}
+    box-sizing: border-box;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    background: transparent;
+    color: var(--card-foreground, var(--foreground, #09090b));
     font-family: inherit;
     font-size: ${token('text-body')};
     line-height: 1.5;
     isolation: isolate;
-    overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: border-color 180ms ease;
-}
-
-.gh-post-card:hover {
-    border-color: color-mix(in srgb, var(--foreground) 22%, var(--border));
+    gap: 16px;
 }
 
 .gh-post-card *,
@@ -481,9 +509,11 @@ const postCard = {
 }
 
 .gh-post-card-image {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 10;
     overflow: hidden;
     display: block;
+    border-radius: calc(${token('panel-radius')} + 4px);
+    border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
     background-color: var(--muted, #f4f4f5);
 }
 
@@ -492,11 +522,11 @@ const postCard = {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 300ms ease;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .gh-post-card:hover .gh-post-card-image img {
-    transform: scale(1.02);
+    transform: scale(1.035);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -504,67 +534,83 @@ const postCard = {
 }
 
 .gh-post-card-content {
-    padding: ${token('panel-padding')};
+    padding: 0 2px;
     flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 14px;
+}
+
+.gh-post-card-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    color: var(--muted-foreground);
+    font-size: 12.5px;
 }
 
 .gh-post-card-tag {
-    color: inherit;
-    font-size: inherit;
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    background: var(--secondary);
+    color: var(--foreground);
+    font-size: 11.5px;
     font-weight: 600;
+    letter-spacing: 0.01em;
     text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease;
 }
 
 .gh-post-card-tag:hover {
-    text-decoration: underline;
+    background: var(--primary);
+    color: var(--primary-foreground);
 }
 
 .gh-post-card-title {
     ${cardTitle}
-    margin: 8px 0;
+    line-height: 1.28;
+    margin: 0 0 8px;
 }
 
 .gh-post-card-title a {
     color: inherit;
     text-decoration: none;
-    transition: color 0.15s ease;
+    transition: opacity 150ms ease;
 }
 
 .gh-post-card-title a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    opacity: 0.78;
 }
 
 .gh-post-card-excerpt {
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 2;
     overflow: hidden;
     color: var(--muted-foreground, #71717a);
-    font-size: ${token('text-small')};
-    line-height: 1.5;
-    margin: 0 0 16px;
+    font-size: 14.5px;
+    line-height: 1.58;
+    margin: 0;
 }
 
 .gh-post-card-footer {
-    padding-top: 1rem;
-    border-top: 1px solid var(--border, #e4e4e7);
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 4px 12px;
-    font-size: ${token('text-meta')};
+    font-size: 12.5px;
     color: var(--muted-foreground, #71717a);
 }
 
-.gh-post-card-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; color: var(--muted-foreground); font-size: ${token('text-meta')}; }
 .gh-post-card-reading-time { color: var(--muted-foreground); }
-.gh-post-card-separator { color: color-mix(in srgb, var(--muted-foreground) 40%, transparent); }
-.gh-post-card-author { display: flex; align-items: center; gap: 0.5rem; font-weight: 500; }
+.gh-post-card-separator { color: color-mix(in srgb, var(--muted-foreground) 45%, transparent); }
+.gh-post-card-author { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--foreground); }
 ${focusWithin('.gh-post-card')}
 .gh-post-card-image:focus-visible { outline-offset: -3px; }
 `
@@ -589,7 +635,7 @@ function makeCssHostIndependent(component) {
   }
 }
 
-const allComponents = [newsletterForm, pricingTable, authorCard, postCard, ...coreComponents, ...readingComponents, ...primitives, ...composedComponents, ...extraComponents];
+const allComponents = [newsletterForm, pricingTable, authorCard, postCard, ...coreComponents, ...readingComponents, ...primitives, ...composedComponents, ...extraComponents, ...morePrimitives, ...editorialComponents, ...growthComponents, ...publishingPro, ...conversionComponents, ...utilityComponents];
 applyStyleSlots(pricingTable, {
   class: ['gh-pricing'], titleClass: ['gh-pricing-title'], gridClass: ['gh-pricing-grid'],
   cardClass: ['gh-pricing-card'], buttonClass: ['ghcn-button'], cardTitleClass: ['gh-pricing-card-title'],
@@ -634,7 +680,7 @@ for (const component of coreComponents) {
   fs.writeFileSync(path.join(componentsDir, `${component.name}.json`), JSON.stringify(component, null, 2), 'utf8');
   console.log(`Created ${component.name}.json`);
 }
-for (const component of [...readingComponents, ...primitives, ...composedComponents, ...extraComponents]) {
+for (const component of [...readingComponents, ...primitives, ...composedComponents, ...extraComponents, ...morePrimitives, ...editorialComponents, ...growthComponents, ...publishingPro, ...conversionComponents, ...utilityComponents]) {
   fs.writeFileSync(path.join(componentsDir, `${component.name}.json`), JSON.stringify(component, null, 2), 'utf8');
   console.log(`Created ${component.name}.json`);
 }

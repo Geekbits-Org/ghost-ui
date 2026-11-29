@@ -1,0 +1,94 @@
+{
+  "name": "radio-group",
+  "type": "components:ui",
+  "description": "Accessible native radio button group with default and selectable card styles.",
+  "dependencies": [],
+  "ghost_version": ">=5.0.0",
+  "parameters": {
+    "variant": {
+      "description": "Presentation: default or card.",
+      "options": [
+        "default",
+        "card"
+      ],
+      "default": "default"
+    },
+    "size": {
+      "description": "Control scale: sm, default, or lg.",
+      "options": [
+        "sm",
+        "default",
+        "lg"
+      ],
+      "default": "default"
+    },
+    "legend": {
+      "description": "Group heading label.",
+      "default": "Delivery frequency"
+    },
+    "name": {
+      "description": "Shared native radio group name.",
+      "default": "ghcn-radio"
+    },
+    "option1": {
+      "description": "First option label.",
+      "default": "Every new post"
+    },
+    "option1Desc": {
+      "description": "Optional first option description."
+    },
+    "option1Value": {
+      "description": "Optional first option value."
+    },
+    "option2": {
+      "description": "Second option label.",
+      "default": "Weekly Sunday digest"
+    },
+    "option2Desc": {
+      "description": "Optional second option description."
+    },
+    "option2Value": {
+      "description": "Optional second option value."
+    },
+    "option3": {
+      "description": "Optional third option label."
+    },
+    "option3Desc": {
+      "description": "Optional third option description."
+    },
+    "option3Value": {
+      "description": "Optional third option value."
+    }
+  },
+  "files": [
+    {
+      "name": "radio-group.hbs",
+      "type": "partial",
+      "target": "partials/components/radio-group.hbs",
+      "content": "{{!-- Styling parameters: class, legendClass, optionClass --}}\n{{#with this as |ghostcnStyles|}}\n<fieldset class=\"ghcn-ui-radio{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-variant=\"{{#match variant \"card\"}}card{{else}}default{{/match}}\" data-size=\"{{#match size \"sm\"}}sm{{else}}{{#match size \"lg\"}}lg{{else}}default{{/match}}{{/match}}\">\n  <legend class=\"ghcn-ui-radio__legend{{#if ghostcnStyles.legendClass}} {{ghostcnStyles.legendClass}}{{/if}}\">{{#if legend}}{{legend}}{{else}}Delivery frequency{{/if}}</legend>\n  <div class=\"ghcn-ui-radio__options\">\n    <label class=\"ghcn-ui-radio__option{{#if ghostcnStyles.optionClass}} {{ghostcnStyles.optionClass}}{{/if}}\">\n      <span class=\"ghcn-ui-radio__control\">\n        <input class=\"ghcn-ui-radio__input\" type=\"radio\" name=\"{{#if name}}{{name}}{{else}}ghcn-radio{{/if}}\" value=\"{{#if option1Value}}{{option1Value}}{{else}}option-1{{/if}}\" checked />\n        <span class=\"ghcn-ui-radio__dot\" aria-hidden=\"true\"></span>\n      </span>\n      <span class=\"ghcn-ui-radio__copy\">\n        <span class=\"ghcn-ui-radio__label\">{{#if option1}}{{option1}}{{else}}Every new post{{/if}}</span>\n        {{#if option1Desc}}<span class=\"ghcn-ui-radio__desc\">{{option1Desc}}</span>{{/if}}\n      </span>\n    </label>\n    <label class=\"ghcn-ui-radio__option{{#if ghostcnStyles.optionClass}} {{ghostcnStyles.optionClass}}{{/if}}\">\n      <span class=\"ghcn-ui-radio__control\">\n        <input class=\"ghcn-ui-radio__input\" type=\"radio\" name=\"{{#if name}}{{name}}{{else}}ghcn-radio{{/if}}\" value=\"{{#if option2Value}}{{option2Value}}{{else}}option-2{{/if}}\" />\n        <span class=\"ghcn-ui-radio__dot\" aria-hidden=\"true\"></span>\n      </span>\n      <span class=\"ghcn-ui-radio__copy\">\n        <span class=\"ghcn-ui-radio__label\">{{#if option2}}{{option2}}{{else}}Weekly Sunday digest{{/if}}</span>\n        {{#if option2Desc}}<span class=\"ghcn-ui-radio__desc\">{{option2Desc}}</span>{{/if}}\n      </span>\n    </label>\n    {{#if option3}}\n    <label class=\"ghcn-ui-radio__option{{#if ghostcnStyles.optionClass}} {{ghostcnStyles.optionClass}}{{/if}}\">\n      <span class=\"ghcn-ui-radio__control\">\n        <input class=\"ghcn-ui-radio__input\" type=\"radio\" name=\"{{#if name}}{{name}}{{else}}ghcn-radio{{/if}}\" value=\"{{#if option3Value}}{{option3Value}}{{else}}option-3{{/if}}\" />\n        <span class=\"ghcn-ui-radio__dot\" aria-hidden=\"true\"></span>\n      </span>\n      <span class=\"ghcn-ui-radio__copy\">\n        <span class=\"ghcn-ui-radio__label\">{{option3}}</span>\n        {{#if option3Desc}}<span class=\"ghcn-ui-radio__desc\">{{option3Desc}}</span>{{/if}}\n      </span>\n    </label>\n    {{/if}}\n  </div>\n</fieldset>\n{{/with}}"
+    },
+    {
+      "name": "radio-group.css",
+      "type": "style",
+      "target": "assets/css/components/radio-group.css",
+      "content": ".ghcn-ui-radio { box-sizing: border-box; margin: 0; padding: 0; border: 0; width: 100%; font-family: inherit; font-size: var(--ghcn-text-small, 14px); color: var(--foreground); }\n.ghcn-ui-radio *, .ghcn-ui-radio *::before, .ghcn-ui-radio *::after { box-sizing: border-box; }\n.ghcn-ui-radio__legend { padding: 0; margin-bottom: 10px; font-size: 13.5px; font-weight: 600; color: var(--foreground); }\n.ghcn-ui-radio__options { display: grid; gap: 10px; }\n.ghcn-ui-radio__option { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }\n.ghcn-ui-radio:where([data-variant=\"card\"]) .ghcn-ui-radio__option { box-sizing: border-box; min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--border, #e4e4e7); border-radius: var(--ghcn-panel-radius, min(var(--radius, 8px), 24px)); background: var(--card, #fff); color: var(--card-foreground, #09090b); padding: 13px 15px; transition: border-color 150ms ease, background-color 150ms ease; }\n.ghcn-ui-radio:where([data-variant=\"card\"]) .ghcn-ui-radio__option:hover { border-color: color-mix(in srgb, var(--foreground) 22%, var(--border)); }\n.ghcn-ui-radio:where([data-variant=\"card\"]) .ghcn-ui-radio__option:has(input:checked) { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 5%, var(--card)); }\n.ghcn-ui-radio__control { position: relative; flex: 0 0 auto; margin-top: 2px; display: inline-flex; }\n.ghcn-ui-radio__input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }\n.ghcn-ui-radio__dot { width: 18px; height: 18px; border-radius: 9999px; border: 1.5px solid var(--input, var(--border)); background: var(--background); display: grid; place-items: center; transition: border-color 150ms ease; }\n.ghcn-ui-radio__dot::after { content: \"\"; width: 8px; height: 8px; border-radius: 9999px; background: var(--primary); transform: scale(0); transition: transform 140ms ease; }\n.ghcn-ui-radio__input:checked + .ghcn-ui-radio__dot { border-color: var(--primary); }\n.ghcn-ui-radio__input:checked + .ghcn-ui-radio__dot::after { transform: scale(1); }\n.ghcn-ui-radio__input:focus-visible + .ghcn-ui-radio__dot { outline: 2px solid var(--ring, var(--primary)); outline-offset: 2px; }\n.ghcn-ui-radio__copy { display: grid; gap: 2px; min-width: 0; }\n.ghcn-ui-radio__label { font-weight: 500; line-height: 1.4; color: var(--foreground); }\n.ghcn-ui-radio__desc { font-size: 12.5px; line-height: 1.45; color: var(--muted-foreground); }\n.ghcn-ui-radio:where([data-size=\"sm\"]) { font-size: 13px; }\n.ghcn-ui-radio:where([data-size=\"sm\"]) .ghcn-ui-radio__dot { width: 16px; height: 16px; }\n.ghcn-ui-radio:where([data-size=\"sm\"]) .ghcn-ui-radio__dot::after { width: 6px; height: 6px; }\n.ghcn-ui-radio:where([data-size=\"lg\"]) { font-size: 15px; }\n.ghcn-ui-radio:where([data-size=\"lg\"]) .ghcn-ui-radio__dot { width: 20px; height: 20px; }\n.ghcn-ui-radio:where([data-size=\"lg\"]) .ghcn-ui-radio__dot::after { width: 10px; height: 10px; }"
+    }
+  ],
+  "gscan": {
+    "rules_satisfied": [
+      "GS010-PJ-VALID"
+    ],
+    "notes": "Zero-JS semantic fieldset/legend native radio group."
+  },
+  "styleSlots": {
+    "class": [
+      ".ghcn-ui-radio"
+    ],
+    "legendClass": [
+      ".ghcn-ui-radio__legend"
+    ],
+    "optionClass": [
+      ".ghcn-ui-radio__option"
+    ]
+  }
+}

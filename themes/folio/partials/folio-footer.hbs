@@ -1,0 +1,43 @@
+{{!-- Folio Editorial Footer: airy, restrained Biron-style colophon --}}
+<footer class="folio-footer">
+    <div class="folio-footer__inner">
+        <div class="folio-footer__top">
+            <div class="folio-footer__brand-col">
+                <a class="folio-footer__brand" href="{{@site.url}}">
+                    {{#if @site.logo}}
+                        <img class="folio-footer__logo" src="{{img_url @site.logo size="s"}}" alt="{{@site.title}}" />
+                    {{else}}
+                        <span class="folio-footer__title">{{@site.title}}</span>
+                    {{/if}}
+                </a>
+                {{#if @site.description}}
+                    <p class="folio-footer__desc">{{@site.description}}</p>
+                {{/if}}
+            </div>
+
+            <div class="folio-footer__links-col">
+                {{#if @site.secondary_navigation}}
+                    <nav class="folio-footer__nav" aria-label="Footer navigation">
+                        {{navigation type="secondary"}}
+                    </nav>
+                {{else}}{{#if @site.navigation}}
+                    <nav class="folio-footer__nav" aria-label="Footer navigation">
+                        {{navigation}}
+                    </nav>
+                {{/if}}{{/if}}
+                <div class="folio-footer__social">
+                    {{> "components/social-links" variant="ghost" size="sm"}}
+                </div>
+            </div>
+        </div>
+
+        <div class="folio-footer__bottom">
+            <p class="folio-footer__copy">&copy; {{date format="YYYY"}} {{@site.title}}. All rights reserved.</p>
+            <p class="folio-footer__powered">
+                <a href="/rss/">RSS</a>
+                <span aria-hidden="true">·</span>
+                <a href="https://ghost.org" target="_blank" rel="noopener noreferrer">Published with Ghost</a>
+            </p>
+        </div>
+    </div>
+</footer>

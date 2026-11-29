@@ -1,0 +1,9 @@
+{{!-- Styling parameters: class, titleClass, descriptionClass, imageClass, badgeClass --}}
+{{#with this as |ghostcnStyles|}}
+<header class="ghcn-archive-header{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}">
+  {{#if eyebrow}}{{> "components/badge" text=eyebrow variant="secondary" class=ghostcnStyles.badgeClass}}{{/if}}
+  <h1 class="ghcn-archive-header__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">{{#if heading}}{{heading}}{{else}}{{#if name}}{{name}}{{else}}{{@site.title}}{{/if}}{{/if}}</h1>
+  {{#if description}}<p class="ghcn-archive-header__description{{#if ghostcnStyles.descriptionClass}} {{ghostcnStyles.descriptionClass}}{{/if}}">{{description}}</p>{{else}}{{#if bio}}<p class="ghcn-archive-header__description{{#if ghostcnStyles.descriptionClass}} {{ghostcnStyles.descriptionClass}}{{/if}}">{{bio}}</p>{{/if}}{{/if}}
+  {{#if archiveImage}}<img class="ghcn-archive-header__image{{#if ghostcnStyles.imageClass}} {{ghostcnStyles.imageClass}}{{/if}}" src="{{img_url archiveImage size="l"}}" alt="{{imageAlt}}" />{{/if}}
+</header>
+{{/with}}

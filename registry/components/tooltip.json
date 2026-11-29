@@ -1,0 +1,65 @@
+{
+  "name": "tooltip",
+  "type": "components:ui",
+  "description": "Pure CSS hover and keyboard-focus tooltip for metadata hints, icons, and badges.",
+  "dependencies": [],
+  "ghost_version": ">=5.0.0",
+  "parameters": {
+    "placement": {
+      "description": "Bubble side: top, bottom, left, or right.",
+      "options": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ],
+      "default": "top"
+    },
+    "variant": {
+      "description": "Bubble surface: default (inverted contrast) or light.",
+      "options": [
+        "default",
+        "light"
+      ],
+      "default": "default"
+    },
+    "label": {
+      "description": "Trigger button text when not used as a partial block.",
+      "default": "Hover or focus me"
+    },
+    "content": {
+      "description": "Tooltip message text."
+    }
+  },
+  "files": [
+    {
+      "name": "tooltip.hbs",
+      "type": "partial",
+      "target": "partials/components/tooltip.hbs",
+      "content": "{{!-- Styling parameters: class, triggerClass, bubbleClass --}}\n{{#with this as |ghostcnStyles|}}\n<span class=\"ghcn-ui-tooltip{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-placement=\"{{#match placement \"bottom\"}}bottom{{else}}{{#match placement \"left\"}}left{{else}}{{#match placement \"right\"}}right{{else}}top{{/match}}{{/match}}{{/match}}\" data-variant=\"{{#match variant \"light\"}}light{{else}}default{{/match}}\">\n  <button type=\"button\" class=\"ghcn-ui-tooltip__trigger{{#if ghostcnStyles.triggerClass}} {{ghostcnStyles.triggerClass}}{{/if}}\">\n    {{#> @partial-block}}{{#if label}}{{label}}{{else}}Hover or focus me{{/if}}{{/@partial-block}}\n  </button>\n  <span class=\"ghcn-ui-tooltip__bubble{{#if ghostcnStyles.bubbleClass}} {{ghostcnStyles.bubbleClass}}{{/if}}\" role=\"tooltip\">{{#if content}}{{content}}{{else}}Pure CSS tooltip — accessible via keyboard focus and hover.{{/if}}</span>\n</span>\n{{/with}}"
+    },
+    {
+      "name": "tooltip.css",
+      "type": "style",
+      "target": "assets/css/components/tooltip.css",
+      "content": ".ghcn-ui-tooltip { box-sizing: border-box; position: relative; display: inline-flex; align-items: center; font-family: inherit; }\n.ghcn-ui-tooltip *, .ghcn-ui-tooltip *::before, .ghcn-ui-tooltip *::after { box-sizing: border-box; }\n.ghcn-ui-tooltip__trigger { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--ghcn-control-radius, var(--radius, 8px)); background: var(--card, var(--background)); color: var(--foreground); font: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; }\n.ghcn-ui-tooltip__trigger:hover { background: var(--secondary); }\n.ghcn-ui-tooltip__bubble { position: absolute; z-index: 40; width: max-content; max-width: 240px; padding: 7px 11px; border-radius: 7px; background: var(--foreground); color: var(--background); font-size: 12px; font-weight: 500; line-height: 1.4; text-align: center; box-shadow: 0 8px 20px rgba(0, 0, 0, .18); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 150ms ease, transform 150ms ease, visibility 150ms ease; }\n.ghcn-ui-tooltip:where([data-variant=\"light\"]) .ghcn-ui-tooltip__bubble { background: var(--popover, var(--card)); color: var(--popover-foreground, var(--foreground)); border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(0, 0, 0, .1); }\n.ghcn-ui-tooltip:where([data-placement=\"top\"]) .ghcn-ui-tooltip__bubble { bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(4px); }\n.ghcn-ui-tooltip:where([data-placement=\"bottom\"]) .ghcn-ui-tooltip__bubble { top: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(-4px); }\n.ghcn-ui-tooltip:where([data-placement=\"left\"]) .ghcn-ui-tooltip__bubble { right: calc(100% + 8px); top: 50%; transform: translateY(-50%) translateX(4px); }\n.ghcn-ui-tooltip:where([data-placement=\"right\"]) .ghcn-ui-tooltip__bubble { left: calc(100% + 8px); top: 50%; transform: translateY(-50%) translateX(-4px); }\n.ghcn-ui-tooltip:hover .ghcn-ui-tooltip__bubble,\n.ghcn-ui-tooltip:focus-within .ghcn-ui-tooltip__bubble { opacity: 1; visibility: visible; }\n.ghcn-ui-tooltip:where([data-placement=\"top\"]):is(:hover, :focus-within) .ghcn-ui-tooltip__bubble,\n.ghcn-ui-tooltip:where([data-placement=\"bottom\"]):is(:hover, :focus-within) .ghcn-ui-tooltip__bubble { transform: translateX(-50%) translateY(0); }\n.ghcn-ui-tooltip:where([data-placement=\"left\"]):is(:hover, :focus-within) .ghcn-ui-tooltip__bubble,\n.ghcn-ui-tooltip:where([data-placement=\"right\"]):is(:hover, :focus-within) .ghcn-ui-tooltip__bubble { transform: translateY(-50%) translateX(0); }\n@media (prefers-reduced-motion: reduce) { .ghcn-ui-tooltip__bubble { transition: none; } }\n.ghcn-ui-tooltip:focus-visible, :where(.ghcn-ui-tooltip) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }"
+    }
+  ],
+  "gscan": {
+    "rules_satisfied": [
+      "GS010-PJ-VALID"
+    ],
+    "notes": "Pure CSS tooltip responding to hover and keyboard :focus-within."
+  },
+  "styleSlots": {
+    "class": [
+      ".ghcn-ui-tooltip"
+    ],
+    "triggerClass": [
+      ".ghcn-ui-tooltip__trigger"
+    ],
+    "bubbleClass": [
+      ".ghcn-ui-tooltip__bubble"
+    ]
+  }
+}

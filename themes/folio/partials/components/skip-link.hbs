@@ -1,0 +1,4 @@
+{{!-- Styling parameters: class --}}
+{{#with this as |ghostcnStyles|}}
+<a class="ghcn-skip-link{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" href="{{#if href}}{{href}}{{else}}#main-content{{/if}}" data-variant="{{#match variant "pill"}}pill{{else}}default{{/match}}" data-always-visible="{{#if alwaysVisible}}true{{else}}false{{/if}}">{{#if label}}{{label}}{{else}}Skip to main content{{/if}}</a>
+{{/with}}

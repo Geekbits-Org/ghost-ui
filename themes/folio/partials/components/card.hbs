@@ -1,0 +1,9 @@
+{{!-- Styling parameters: class, titleClass, descriptionClass, contentClass, footerClass --}}
+{{#with this as |ghostcnStyles|}}
+<div class="ghcn-ui-card{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-variant="{{#match variant "secondary"}}secondary{{else}}{{#match variant "outline"}}outline{{else}}default{{/match}}{{/match}}" data-size="{{#match size "sm"}}sm{{else}}{{#match size "lg"}}lg{{else}}default{{/match}}{{/match}}">
+  {{#if heading}}<h3 class="ghcn-ui-card__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">{{heading}}</h3>{{/if}}
+  {{#if description}}<p class="ghcn-ui-card__description{{#if ghostcnStyles.descriptionClass}} {{ghostcnStyles.descriptionClass}}{{/if}}">{{description}}</p>{{/if}}
+  <div class="ghcn-ui-card__content{{#if ghostcnStyles.contentClass}} {{ghostcnStyles.contentClass}}{{/if}}">{{#> @partial-block}}{{body}}{{/@partial-block}}</div>
+  {{#if footer}}<div class="ghcn-ui-card__footer{{#if ghostcnStyles.footerClass}} {{ghostcnStyles.footerClass}}{{/if}}">{{footer}}</div>{{/if}}
+</div>
+{{/with}}

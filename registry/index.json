@@ -314,5 +314,394 @@
       "visibility-badge.hbs",
       "visibility-badge.css"
     ]
+  },
+  {
+    "name": "callout",
+    "description": "Editorial callout box with semantic note, tip, warning, and danger accents.",
+    "category": "components:ui",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "callout.hbs",
+      "callout.css"
+    ]
+  },
+  {
+    "name": "tabs",
+    "description": "Accessible tabbed panel switcher with underline, pills, and boxed variants plus arrow-key navigation.",
+    "category": "components:ui",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "tabs.hbs",
+      "tabs.css",
+      "tabs.js"
+    ]
+  },
+  {
+    "name": "dialog",
+    "description": "Accessible native HTML dialog modal with backdrop click, Escape key close, and customizable content.",
+    "category": "components:ui",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "dialog.hbs",
+      "dialog.css",
+      "dialog.js"
+    ]
+  },
+  {
+    "name": "dropdown",
+    "description": "Accessible popover menu built on native details/summary with Escape and outside-click dismissal.",
+    "category": "components:ui",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "dropdown.hbs",
+      "dropdown.css",
+      "dropdown.js"
+    ]
+  },
+  {
+    "name": "separator",
+    "description": "Editorial horizontal divider with solid, dashed, and labeled variants.",
+    "category": "components:ui",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "separator.hbs",
+      "separator.css"
+    ]
+  },
+  {
+    "name": "empty-state",
+    "description": "Reusable empty state block with icon, title, message, and optional call-to-action button.",
+    "category": "components:ui",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "empty-state.hbs",
+      "empty-state.css"
+    ]
+  },
+  {
+    "name": "textarea",
+    "description": "Accessible labeled multiline textarea with optional hint, invalid, and disabled states.",
+    "category": "components:ui",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "textarea.hbs",
+      "textarea.css"
+    ]
+  },
+  {
+    "name": "select",
+    "description": "Accessible labeled native select dropdown with custom chevron icon and filled variant.",
+    "category": "components:ui",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "select.hbs",
+      "select.css"
+    ]
+  },
+  {
+    "name": "checkbox",
+    "description": "Accessible native checkbox with inline and card variants, optional description, and crisp tick mark.",
+    "category": "components:ui",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "checkbox.hbs",
+      "checkbox.css"
+    ]
+  },
+  {
+    "name": "hero",
+    "description": "Publication homepage hero with centered, split, editorial, and cover variants plus optional inline signup.",
+    "category": "components:content",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "hero.hbs",
+      "hero.css"
+    ]
+  },
+  {
+    "name": "post-list",
+    "description": "Compact editorial post list for newsletter archives, feeds, and sidebars.",
+    "category": "components:content",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "post-list.hbs",
+      "post-list.css"
+    ]
+  },
+  {
+    "name": "author-stack",
+    "description": "Overlapping multi-author avatar stack with linked names and optional date/reading time.",
+    "category": "components:content",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "author-stack.hbs",
+      "author-stack.css"
+    ]
+  },
+  {
+    "name": "code-copy",
+    "description": "Progressive-enhancement copy button and language header automatically added to Ghost post code blocks.",
+    "category": "components:content",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "code-copy.hbs",
+      "code-copy.css",
+      "code-copy.js"
+    ]
+  },
+  {
+    "name": "image-lightbox",
+    "description": "Zero-dependency zoom lightbox for Ghost Koenig image and gallery cards with keyboard navigation.",
+    "category": "components:content",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "image-lightbox.hbs",
+      "image-lightbox.css",
+      "image-lightbox.js"
+    ]
+  },
+  {
+    "name": "back-to-top",
+    "description": "Scroll-to-top button that reveals after scrolling past the hero and respects prefers-reduced-motion.",
+    "category": "components:content",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "back-to-top.hbs",
+      "back-to-top.css",
+      "back-to-top.js"
+    ]
+  },
+  {
+    "name": "reading-meta",
+    "description": "Reusable post metadata row with author, date, reading time, and optional tag or comment count.",
+    "category": "components:content",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "reading-meta.hbs",
+      "reading-meta.css"
+    ]
+  },
+  {
+    "name": "subscribe-bar",
+    "description": "Compact single-row native Ghost members subscribe bar for headers, footers, and hero sections.",
+    "category": "components:members",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "subscribe-bar.hbs",
+      "subscribe-bar.css"
+    ]
+  },
+  {
+    "name": "search-trigger",
+    "description": "Keyboard-hinted search trigger wired directly to Ghost native Sodo Search (data-ghost-search).",
+    "category": "components:layout",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "search-trigger.hbs",
+      "search-trigger.css",
+      "search-trigger.js"
+    ]
+  },
+  {
+    "name": "tier-comparison",
+    "description": "Responsive Ghost membership tier comparison matrix displaying live monthly/yearly prices, benefits, and Portal CTAs.",
+    "category": "components:members",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "tier-comparison.hbs",
+      "tier-comparison.css"
+    ]
+  },
+  {
+    "name": "social-links",
+    "description": "Accessible social channel icon bar reading Ghost site accounts with optional Bluesky, GitHub, LinkedIn, YouTube, Instagram, email, and RSS.",
+    "category": "components:layout",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "social-links.hbs",
+      "social-links.css"
+    ]
+  },
+  {
+    "name": "tag-bar",
+    "description": "Horizontal snap-scrolling topic bar populated from public Ghost tags for quick category browsing.",
+    "category": "components:content",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "tag-bar.hbs",
+      "tag-bar.css"
+    ]
+  },
+  {
+    "name": "series-nav",
+    "description": "Numbered multi-part series box grouping chronological Ghost posts under a shared tag and highlighting the active installment.",
+    "category": "components:content",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "series-nav.hbs",
+      "series-nav.css"
+    ]
+  },
+  {
+    "name": "magazine-grid",
+    "description": "Editorial newsroom grid pairing a large featured lead story with a stacked right-hand dispatch rail.",
+    "category": "components:content",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "magazine-grid.hbs",
+      "magazine-grid.css"
+    ]
+  },
+  {
+    "name": "comments-section",
+    "description": "Styled surface container wrapping Ghost native comments with heading and live comment count badge.",
+    "category": "components:content",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "comments-section.hbs",
+      "comments-section.css"
+    ]
+  },
+  {
+    "name": "reader-controls",
+    "description": "Compact reading comfort toolbar letting readers adjust article font size and serif/sans typeface with localStorage persistence.",
+    "category": "components:content",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "reader-controls.hbs",
+      "reader-controls.css",
+      "reader-controls.js"
+    ]
+  },
+  {
+    "name": "pull-quote",
+    "description": "Editorial pull quote and reader testimonial block with accent rule, optional avatar, and centered/card variants.",
+    "category": "components:content",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "pull-quote.hbs",
+      "pull-quote.css"
+    ]
+  },
+  {
+    "name": "account-card",
+    "description": "Signed-in Ghost member profile panel with tier badge, Portal management links, sign-out action, and visitor sign-in fallback.",
+    "category": "components:members",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "account-card.hbs",
+      "account-card.css"
+    ]
+  },
+  {
+    "name": "sticky-subscribe",
+    "description": "Scroll-triggered, session-dismissible native Ghost subscribe prompt that hides automatically for signed-in members.",
+    "category": "components:members",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "sticky-subscribe.hbs",
+      "sticky-subscribe.css",
+      "sticky-subscribe.js"
+    ]
+  },
+  {
+    "name": "faq-section",
+    "description": "Zero-JS membership FAQ block with native details disclosures and Schema.org FAQPage microdata.",
+    "category": "components:members",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "faq-section.hbs",
+      "faq-section.css"
+    ]
+  },
+  {
+    "name": "stat-strip",
+    "description": "Editorial social-proof and publication metrics strip for About and Subscribe landing pages.",
+    "category": "components:members",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "stat-strip.hbs",
+      "stat-strip.css"
+    ]
+  },
+  {
+    "name": "switch",
+    "description": "Accessible zero-JS native toggle switch (role=\"switch\") with default and selectable card styles.",
+    "category": "components:ui",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "switch.hbs",
+      "switch.css"
+    ]
+  },
+  {
+    "name": "radio-group",
+    "description": "Accessible native radio button group with default and selectable card styles.",
+    "category": "components:ui",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "radio-group.hbs",
+      "radio-group.css"
+    ]
+  },
+  {
+    "name": "tooltip",
+    "description": "Pure CSS hover and keyboard-focus tooltip for metadata hints, icons, and badges.",
+    "category": "components:ui",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "tooltip.hbs",
+      "tooltip.css"
+    ]
+  },
+  {
+    "name": "timeline",
+    "description": "Vertical editorial timeline for publication changelogs, company milestones, and author biographies.",
+    "category": "components:ui",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "timeline.hbs",
+      "timeline.css"
+    ]
+  },
+  {
+    "name": "skeleton",
+    "description": "Accessible shimmer loading placeholder presets (card, post, avatar, text) with reduced-motion support.",
+    "category": "components:ui",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "skeleton.hbs",
+      "skeleton.css"
+    ]
+  },
+  {
+    "name": "error-card",
+    "description": "Drop-in 404/500 error page block for Ghost error.hbs with status code, native search trigger, and home CTA.",
+    "category": "components:layout",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "error-card.hbs",
+      "error-card.css"
+    ]
+  },
+  {
+    "name": "skip-link",
+    "description": "WCAG keyboard-accessible \"Skip to content\" link hidden visually until focused via Tab.",
+    "category": "components:layout",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "skip-link.hbs",
+      "skip-link.css"
+    ]
+  },
+  {
+    "name": "mobile-dock",
+    "description": "Thumb-friendly mobile bottom navigation bar with Home, Ghost Search, Member Portal, and Top actions.",
+    "category": "components:layout",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "mobile-dock.hbs",
+      "mobile-dock.css"
+    ]
   }
 ]

@@ -15,6 +15,14 @@ ${selector}__empty { color: var(--muted-foreground); }`;
 const gridSlots = root => ({ class: [root], titleClass: [`${root}__title`], gridClass: [`${root}__grid`] });
 const headingParam = { heading: { description: 'Optional section heading.' }, emptyText: { description: 'Optional message when no content is available; otherwise render nothing.' } };
 
+const postGridCss = `.ghcn-post-grid { ${section} ${wideSection} }
+.ghcn-post-grid__title { ${sectionTitle} margin: 0 0 24px; }
+.ghcn-post-grid__grid { display: grid; grid-template-columns: 1fr; gap: 36px 28px; }
+@media (min-width: 640px) { .ghcn-post-grid__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 980px) { .ghcn-post-grid__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ghcn-post-grid__grid > * { min-width: 0; }
+.ghcn-post-grid__empty { color: var(--muted-foreground); }`;
+
 const postGrid = block('post-grid', 'A responsive grid using post-card; pass posts from a loop, archive or get query.', ['post-card'], `{{#if posts}}
 <section class="ghcn-post-grid" aria-label="Posts">
   {{#if heading}}<h2 class="ghcn-post-grid__title">{{heading}}</h2>{{/if}}
@@ -22,7 +30,7 @@ const postGrid = block('post-grid', 'A responsive grid using post-card; pass pos
     {{> "components/post-card" class=ghostcnStyles.cardClass titleClass=ghostcnStyles.cardTitleClass imageClass=ghostcnStyles.imageClass descriptionClass=ghostcnStyles.descriptionClass}}
   {{/foreach}}</div>
 </section>
-{{else}}{{#if emptyText}}<section class="ghcn-post-grid"><p class="ghcn-post-grid__empty">{{emptyText}}</p></section>{{/if}}{{/if}}`, gridCss('.ghcn-post-grid'), gridSlots('ghcn-post-grid'), {
+{{else}}{{#if emptyText}}<section class="ghcn-post-grid"><p class="ghcn-post-grid__empty">{{emptyText}}</p></section>{{/if}}{{/if}}`, postGridCss, gridSlots('ghcn-post-grid'), {
   cardClass: ['.gh-post-card'], cardTitleClass: ['.gh-post-card-title'], imageClass: ['.gh-post-card-img'], descriptionClass: ['.gh-post-card-excerpt']
 }, headingParam);
 

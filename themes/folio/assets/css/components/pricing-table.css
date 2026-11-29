@@ -1,0 +1,46 @@
+@layer theme, base, components, utilities;
+@layer components {
+/* ghostcn: live membership pricing */
+.gh-pricing { box-sizing: border-box; min-width: 0; margin-block: var(--ghcn-section-space, clamp(24px, 4vw, 48px)); font-family: inherit; font-size: var(--ghcn-text-body, 16px); line-height: 1.5; color: var(--foreground); width: min(100% - 32px, 960px); margin-inline: auto; }
+.gh-pricing *, .gh-pricing *::before, .gh-pricing *::after { box-sizing: border-box; }
+.gh-pricing-title { font-size: var(--ghcn-title-section, clamp(24px, 3vw, 32px)); font-weight: 700; line-height: 1.18; letter-spacing: -.035em; text-wrap: balance; margin: 0 0 16px; text-align: center; }
+.gh-pricing-billing { display: flex; align-items: center; justify-content: center; gap: 4px; width: fit-content; margin: 0 auto var(--ghcn-section-gap, 20px); padding: 4px; border: 1px solid var(--border); border-radius: 9999px; background: var(--secondary); }
+.gh-pricing-billing[hidden] { display: none; }
+.gh-pricing-billing__btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border: 1px solid transparent; border-radius: 9999px; background: transparent; color: var(--muted-foreground); font: inherit; font-size: var(--ghcn-text-small, 14px); font-weight: 600; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; }
+.gh-pricing-billing__btn:hover { color: var(--foreground); }
+.gh-pricing-billing__btn[aria-pressed="true"] { background: var(--background); color: var(--foreground); border-color: var(--border); box-shadow: 0 1px 2px #0001; }
+.gh-pricing-billing__badge { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 9999px; background: var(--primary); color: var(--primary-foreground); font-size: 11px; font-weight: 700; }
+.gh-pricing-billing__badge[hidden] { display: none; }
+.gh-pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 288px), 1fr)); gap: var(--ghcn-grid-gap, 16px); }
+.gh-pricing-card { box-sizing: border-box; min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--border, #e4e4e7); border-radius: var(--ghcn-panel-radius, min(var(--radius, 8px), 24px)); background: var(--card, #fff); color: var(--card-foreground, #09090b); display: flex; flex-direction: column; gap: 16px; padding: var(--ghcn-panel-padding, clamp(16px, 3vw, 24px)); }
+.gh-pricing-card--paid { border-color: color-mix(in srgb, var(--foreground) 24%, var(--border)); }
+.gh-pricing-card:only-child { width: min(100%, 440px); justify-self: center; }
+.gh-pricing-card__header { display: grid; gap: 4px; }
+.gh-pricing-card__rates { display: grid; gap: 4px; }
+/* Follow the card's local foreground, not the page's dark/light tokens.
+   A custom background must be paired with a readable foreground at the call site. */
+.gh-pricing-card-title { font-size: var(--ghcn-title-card, 20px); font-weight: 650; line-height: 1.3; letter-spacing: -.025em; color: inherit; margin: 0; }
+.gh-pricing-description { margin: 0; color: inherit; font-size: var(--ghcn-text-small, 14px); }
+.gh-pricing-benefits { display: grid; gap: 8px; margin: 0; padding: 14px 0 0; border-block-start: 1px solid var(--border); list-style: none; color: inherit; font-size: var(--ghcn-text-small, 14px); }
+.gh-pricing-benefits li { display: flex; align-items: baseline; gap: 10px; color: inherit; }
+.gh-pricing-benefits li::before { content: ""; flex: 0 0 5px; height: 9px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.gh-pricing-price { font-size: var(--ghcn-title-section, clamp(24px, 3vw, 32px)); font-weight: 700; line-height: 1.18; letter-spacing: -.035em; text-wrap: balance; margin: 0; color: inherit; font-variant-numeric: tabular-nums; }
+.gh-pricing-price span { font-size: var(--ghcn-text-small, 14px); font-weight: 400; letter-spacing: normal; color: inherit; }
+.gh-pricing-price--alternate { font-size: var(--ghcn-text-small, 14px); font-weight: 600; line-height: 1.5; letter-spacing: normal; }
+.gh-pricing-actions { display: grid; align-content: start; gap: 4px; margin-block-start: auto; padding-block-start: 4px; }
+.gh-pricing-actions:empty, .gh-pricing-card__rates:empty { display: none; }
+:where(.gh-pricing-actions) .ghcn-button--outline { background: var(--background); }
+.gh-pricing-alternate { justify-self: center; background: transparent; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+/* Progressive billing toggle: when JS activates, promote the selected interval to primary */
+.gh-pricing:where([data-billing="monthly"]) [data-pricing-interval="yearly"],
+.gh-pricing:where([data-billing="yearly"]) [data-pricing-interval="monthly"] { display: none; }
+.gh-pricing:where([data-billing="yearly"]) .gh-pricing-price--alternate { font-size: var(--ghcn-title-section, clamp(24px, 3vw, 32px)); font-weight: 700; line-height: 1.18; letter-spacing: -.035em; text-wrap: balance; }
+.gh-pricing:where([data-billing="yearly"]) .gh-pricing-alternate { justify-self: stretch; background: var(--primary); color: var(--primary-foreground); text-decoration: none; }
+.gh-pricing:focus-visible, :where(.gh-pricing) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }
+@media (min-width: 640px) {
+    :where(.gh-pricing:not([data-billing]) .gh-pricing-grid:has(.gh-pricing-price--alternate)) .gh-pricing-card__rates { min-block-size: calc(1.18 * var(--ghcn-title-section, clamp(24px, 3vw, 32px)) + 25px); align-content: start; }
+    :where(.gh-pricing:not([data-billing]) .gh-pricing-grid:has(.gh-pricing-price--alternate)) .gh-pricing-actions { min-block-size: calc(2 * var(--ghcn-control-height, 40px) + 8px); }
+}
+@media (prefers-reduced-motion: reduce) { .gh-pricing-billing__btn { transition: none; } }
+
+}

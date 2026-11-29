@@ -1,0 +1,16 @@
+{{!-- Styling parameters: class, quoteClass, citeClass --}}
+{{#with this as |ghostcnStyles|}}
+<figure class="ghcn-pull-quote{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-variant="{{#match variant "centered"}}centered{{else}}{{#match variant "card"}}card{{else}}default{{/match}}{{/match}}" data-size="{{#match size "sm"}}sm{{else}}{{#match size "lg"}}lg{{else}}default{{/match}}{{/match}}">
+  <svg class="ghcn-pull-quote__mark" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M9.98 6.5c-2.6 1.24-4.18 3.38-4.44 6.13.45-.18.96-.28 1.5-.28 1.98 0 3.46 1.46 3.46 3.44 0 2.02-1.56 3.6-3.66 3.6-2.46 0-4.24-1.94-4.24-4.96 0-4.28 2.46-7.68 6.5-9.53l.88 1.6Zm10.5 0c-2.6 1.24-4.18 3.38-4.44 6.13.45-.18.96-.28 1.5-.28 1.98 0 3.46 1.46 3.46 3.44 0 2.02-1.56 3.6-3.66 3.6-2.46 0-4.24-1.94-4.24-4.96 0-4.28 2.46-7.68 6.5-9.53l.88 1.6Z"/></svg>
+  <blockquote class="ghcn-pull-quote__text{{#if ghostcnStyles.quoteClass}} {{ghostcnStyles.quoteClass}}{{/if}}">
+    {{#> @partial-block}}{{#if quote}}<p>{{quote}}</p>{{else}}<p>Independent publishing works best when the design gets out of the way and lets ideas breathe.</p>{{/if}}{{/@partial-block}}
+  </blockquote>
+  <figcaption class="ghcn-pull-quote__cite{{#if ghostcnStyles.citeClass}} {{ghostcnStyles.citeClass}}{{/if}}">
+    {{#if avatar}}<img class="ghcn-pull-quote__avatar" src="{{img_url avatar size="xs"}}" alt="{{#if attribution}}{{attribution}}{{else}}Reader{{/if}}" loading="lazy" />{{/if}}
+    <span class="ghcn-pull-quote__meta">
+      <strong class="ghcn-pull-quote__author">{{#if attribution}}{{attribution}}{{else}}Alex Reader{{/if}}</strong>
+      {{#if role}}<span class="ghcn-pull-quote__role">{{role}}</span>{{/if}}
+    </span>
+  </figcaption>
+</figure>
+{{/with}}

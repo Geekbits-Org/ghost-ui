@@ -1,0 +1,44 @@
+{{!-- Styling parameters: class, titleClass, itemClass --}}
+{{#with this as |ghostcnStyles|}}
+<section class="ghcn-faq{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-variant="{{#match variant "bordered"}}bordered{{else}}{{#match variant "split"}}split{{else}}default{{/match}}{{/match}}" itemscope itemtype="https://schema.org/FAQPage">
+  <header class="ghcn-faq__header">
+    {{#if eyebrow}}<span class="ghcn-faq__eyebrow">{{eyebrow}}</span>{{/if}}
+    <h2 class="ghcn-faq__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">{{#if heading}}{{heading}}{{else}}Frequently asked questions{{/if}}</h2>
+    {{#if description}}<p class="ghcn-faq__desc">{{description}}</p>{{/if}}
+  </header>
+  <div class="ghcn-faq__list">
+    <details class="ghcn-faq__item{{#if ghostcnStyles.itemClass}} {{ghostcnStyles.itemClass}}{{/if}}" open itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="ghcn-faq__q" itemprop="name"><span>{{#if q1}}{{q1}}{{else}}How does paid membership work?{{/if}}</span><svg class="ghcn-faq__chevron" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></summary>
+      <div class="ghcn-faq__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">{{#if a1}}{{a1}}{{else}}Choose a monthly or annual tier in Ghost Portal for instant access to member-only stories, full archives, and community discussions.{{/if}}</p></div>
+    </details>
+    {{#if q2}}
+    <details class="ghcn-faq__item{{#if ghostcnStyles.itemClass}} {{ghostcnStyles.itemClass}}{{/if}}" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="ghcn-faq__q" itemprop="name"><span>{{q2}}</span><svg class="ghcn-faq__chevron" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></summary>
+      <div class="ghcn-faq__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">{{a2}}</p></div>
+    </details>
+    {{else}}
+    <details class="ghcn-faq__item{{#if ghostcnStyles.itemClass}} {{ghostcnStyles.itemClass}}{{/if}}" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="ghcn-faq__q" itemprop="name"><span>Can I cancel or switch plans anytime?</span><svg class="ghcn-faq__chevron" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></summary>
+      <div class="ghcn-faq__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Yes. Open your Ghost Portal account menu at any time to switch between monthly and yearly billing or cancel with one click.</p></div>
+    </details>
+    {{/if}}
+    {{#if q3}}
+    <details class="ghcn-faq__item{{#if ghostcnStyles.itemClass}} {{ghostcnStyles.itemClass}}{{/if}}" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="ghcn-faq__q" itemprop="name"><span>{{q3}}</span><svg class="ghcn-faq__chevron" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></summary>
+      <div class="ghcn-faq__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">{{a3}}</p></div>
+    </details>
+    {{else}}
+    <details class="ghcn-faq__item{{#if ghostcnStyles.itemClass}} {{ghostcnStyles.itemClass}}{{/if}}" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="ghcn-faq__q" itemprop="name"><span>Will I receive new posts by email?</span><svg class="ghcn-faq__chevron" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></summary>
+      <div class="ghcn-faq__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Every new issue is delivered straight to your inbox, and you can toggle individual newsletters on or off in your account settings.</p></div>
+    </details>
+    {{/if}}
+    {{#if q4}}
+    <details class="ghcn-faq__item{{#if ghostcnStyles.itemClass}} {{ghostcnStyles.itemClass}}{{/if}}" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="ghcn-faq__q" itemprop="name"><span>{{q4}}</span><svg class="ghcn-faq__chevron" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></summary>
+      <div class="ghcn-faq__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">{{a4}}</p></div>
+    </details>
+    {{/if}}
+  </div>
+</section>
+{{/with}}

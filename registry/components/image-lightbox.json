@@ -1,0 +1,44 @@
+{
+  "name": "image-lightbox",
+  "type": "components:content",
+  "description": "Zero-dependency zoom lightbox for Ghost Koenig image and gallery cards with keyboard navigation.",
+  "dependencies": [],
+  "ghost_version": ">=5.0.0",
+  "parameters": {
+    "contentSelector": {
+      "description": "CSS selector containing Ghost Koenig image/gallery cards.",
+      "default": ".ghcn-article-content"
+    }
+  },
+  "files": [
+    {
+      "name": "image-lightbox.hbs",
+      "type": "partial",
+      "target": "partials/components/image-lightbox.hbs",
+      "content": "{{!-- Styling parameters: class --}}\n{{#with this as |ghostcnStyles|}}\n<div class=\"ghcn-lightbox{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-ghcn-lightbox data-content-selector=\"{{#if contentSelector}}{{contentSelector}}{{else}}.ghcn-article-content{{/if}}\">\n  <dialog class=\"ghcn-lightbox__dialog\" aria-label=\"Image viewer\">\n    <div class=\"ghcn-lightbox__frame\">\n      <div class=\"ghcn-lightbox__toolbar\">\n        <span class=\"ghcn-lightbox__counter\" data-lightbox-counter></span>\n        <button type=\"button\" class=\"ghcn-lightbox__btn\" data-lightbox-close aria-label=\"Close image viewer\">\n          <svg aria-hidden=\"true\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"><path d=\"M4 4l8 8M12 4l-8 8\"/></svg>\n        </button>\n      </div>\n      <div class=\"ghcn-lightbox__stage\">\n        <button type=\"button\" class=\"ghcn-lightbox__btn ghcn-lightbox__nav\" data-lightbox-prev aria-label=\"Previous image\" hidden>&larr;</button>\n        <img class=\"ghcn-lightbox__img\" data-lightbox-img alt=\"\" />\n        <button type=\"button\" class=\"ghcn-lightbox__btn ghcn-lightbox__nav\" data-lightbox-next aria-label=\"Next image\" hidden>&rarr;</button>\n      </div>\n      <p class=\"ghcn-lightbox__caption\" data-lightbox-caption></p>\n    </div>\n  </dialog>\n</div>\n{{/with}}"
+    },
+    {
+      "name": "image-lightbox.css",
+      "type": "style",
+      "target": "assets/css/components/image-lightbox.css",
+      "content": ".ghcn-lightbox-trigger { cursor: zoom-in; transition: opacity 150ms ease; }\n.ghcn-lightbox-trigger:hover { opacity: 0.94; }\n.ghcn-lightbox__dialog { padding: 16px; border: 0; background: transparent; max-width: min(100vw - 32px, 1100px); max-height: calc(100dvh - 32px); width: 100%; overflow: visible; color: #fafafa; }\n.ghcn-lightbox__dialog::backdrop { background: rgba(10, 10, 10, 0.86); backdrop-filter: blur(4px); }\n.ghcn-lightbox__frame { display: grid; gap: 12px; justify-items: center; }\n.ghcn-lightbox__toolbar { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; }\n.ghcn-lightbox__counter { font-size: 13px; color: #d4d4d8; font-variant-numeric: tabular-nums; }\n.ghcn-lightbox__stage { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; }\n.ghcn-lightbox__img { display: block; max-width: 100%; max-height: 76dvh; border-radius: var(--ghcn-panel-radius, min(var(--radius, 8px), 24px)); object-fit: contain; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45); }\n.ghcn-lightbox__btn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; flex: 0 0 auto; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 9999px; background: rgba(24, 24, 27, 0.8); color: #fafafa; font: inherit; font-size: 16px; cursor: pointer; }\n.ghcn-lightbox__btn[hidden] { display: none; }\n.ghcn-lightbox__btn:hover { background: rgba(255, 255, 255, 0.16); }\n.ghcn-lightbox__caption { margin: 0; max-width: 64ch; text-align: center; font-size: 13px; color: #d4d4d8; }\n.ghcn-lightbox__caption:empty { display: none; }\n.ghcn-lightbox:focus-visible, :where(.ghcn-lightbox) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }\n"
+    },
+    {
+      "name": "image-lightbox.js",
+      "type": "js",
+      "target": "assets/js/components/image-lightbox.js",
+      "content": "/* ghostcn image-lightbox: click-to-zoom native <dialog> viewer for Ghost Koenig image/gallery cards. */\n(() => {\n  function init() {\n    document.querySelectorAll('[data-ghcn-lightbox]').forEach(root => {\n      if (root.dataset.ghcnLightboxReady) return;\n      const modal = root.querySelector('dialog');\n      const stageImg = root.querySelector('[data-lightbox-img]');\n      const captionEl = root.querySelector('[data-lightbox-caption]');\n      const counterEl = root.querySelector('[data-lightbox-counter]');\n      const prevBtn = root.querySelector('[data-lightbox-prev]');\n      const nextBtn = root.querySelector('[data-lightbox-next]');\n      if (!modal || !stageImg) return;\n      root.dataset.ghcnLightboxReady = 'true';\n\n      let scope = document;\n      try {\n        const target = document.querySelector(root.dataset.contentSelector || '.ghcn-article-content');\n        if (target) scope = target;\n      } catch {}\n\n      const images = [...scope.querySelectorAll('.kg-image-card img, .kg-gallery-card img, [data-ghcn-zoomable]')].filter(img => !img.closest('a'));\n      if (!images.length) return;\n      let current = 0;\n\n      const show = index => {\n        current = ((index % images.length) + images.length) % images.length;\n        const img = images[current];\n        stageImg.src = img.currentSrc || img.src;\n        stageImg.alt = img.alt || '';\n        const fig = img.closest('figure');\n        const cap = fig?.querySelector('figcaption')?.textContent?.trim() || img.alt || '';\n        if (captionEl) captionEl.textContent = cap;\n        if (counterEl) counterEl.textContent = images.length > 1 ? (current + 1) + ' / ' + images.length : '';\n        if (prevBtn) prevBtn.hidden = images.length < 2;\n        if (nextBtn) nextBtn.hidden = images.length < 2;\n      };\n\n      images.forEach((img, index) => {\n        img.classList.add('ghcn-lightbox-trigger');\n        img.setAttribute('tabindex', '0');\n        img.setAttribute('role', 'button');\n        img.setAttribute('aria-label', (img.alt ? img.alt + ' — ' : '') + 'Zoom image');\n        const open = () => {\n          show(index);\n          if (typeof modal.showModal === 'function') modal.showModal();\n          else modal.setAttribute('open', '');\n        };\n        img.addEventListener('click', open);\n        img.addEventListener('keydown', event => {\n          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); }\n        });\n      });\n\n      root.querySelector('[data-lightbox-close]')?.addEventListener('click', () => modal.close());\n      prevBtn?.addEventListener('click', () => show(current - 1));\n      nextBtn?.addEventListener('click', () => show(current + 1));\n      modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });\n      modal.addEventListener('keydown', event => {\n        if (event.key === 'ArrowLeft' && images.length > 1) { event.preventDefault(); show(current - 1); }\n        else if (event.key === 'ArrowRight' && images.length > 1) { event.preventDefault(); show(current + 1); }\n      });\n    });\n  }\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });\n  else init();\n})();"
+    }
+  ],
+  "gscan": {
+    "rules_satisfied": [
+      "GS010-PJ-VALID"
+    ],
+    "notes": "Uses native <dialog> element and enhances unlinked .kg-image-card and .kg-gallery-card images."
+  },
+  "styleSlots": {
+    "class": [
+      ".ghcn-lightbox"
+    ]
+  }
+}

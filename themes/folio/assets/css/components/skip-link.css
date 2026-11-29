@@ -1,0 +1,9 @@
+@layer theme, base, components, utilities;
+@layer components {
+.ghcn-skip-link { box-sizing: border-box; position: fixed; top: 12px; left: 12px; z-index: 90; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: var(--ghcn-control-radius, var(--radius, 8px)); background: var(--primary); color: var(--primary-foreground); font-family: inherit; font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 10px 24px rgba(0, 0, 0, .2); transform: translateY(-160%); opacity: 0; transition: transform 150ms ease, opacity 150ms ease; }
+.ghcn-skip-link:where([data-variant="pill"]) { border-radius: 9999px; }
+.ghcn-skip-link:focus,
+.ghcn-skip-link:focus-visible { transform: translateY(0); opacity: 1; outline: 2px solid var(--ring, var(--foreground)); outline-offset: 2px; }
+.ghcn-skip-link[data-always-visible="true"] { position: relative; top: auto; left: auto; z-index: auto; transform: none; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .ghcn-skip-link { transition: none; } }
+}

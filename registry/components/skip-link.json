@@ -1,0 +1,53 @@
+{
+  "name": "skip-link",
+  "type": "components:layout",
+  "description": "WCAG keyboard-accessible \"Skip to content\" link hidden visually until focused via Tab.",
+  "dependencies": [],
+  "ghost_version": ">=5.0.0",
+  "parameters": {
+    "variant": {
+      "description": "Shape: default or pill.",
+      "options": [
+        "default",
+        "pill"
+      ],
+      "default": "default"
+    },
+    "href": {
+      "description": "Target landmark anchor id.",
+      "default": "#main-content"
+    },
+    "label": {
+      "description": "Link text.",
+      "default": "Skip to main content"
+    },
+    "alwaysVisible": {
+      "description": "Keep visible inline (useful for style previews)."
+    }
+  },
+  "files": [
+    {
+      "name": "skip-link.hbs",
+      "type": "partial",
+      "target": "partials/components/skip-link.hbs",
+      "content": "{{!-- Styling parameters: class --}}\n{{#with this as |ghostcnStyles|}}\n<a class=\"ghcn-skip-link{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" href=\"{{#if href}}{{href}}{{else}}#main-content{{/if}}\" data-variant=\"{{#match variant \"pill\"}}pill{{else}}default{{/match}}\" data-always-visible=\"{{#if alwaysVisible}}true{{else}}false{{/if}}\">{{#if label}}{{label}}{{else}}Skip to main content{{/if}}</a>\n{{/with}}"
+    },
+    {
+      "name": "skip-link.css",
+      "type": "style",
+      "target": "assets/css/components/skip-link.css",
+      "content": ".ghcn-skip-link { box-sizing: border-box; position: fixed; top: 12px; left: 12px; z-index: 90; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: var(--ghcn-control-radius, var(--radius, 8px)); background: var(--primary); color: var(--primary-foreground); font-family: inherit; font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 10px 24px rgba(0, 0, 0, .2); transform: translateY(-160%); opacity: 0; transition: transform 150ms ease, opacity 150ms ease; }\n.ghcn-skip-link:where([data-variant=\"pill\"]) { border-radius: 9999px; }\n.ghcn-skip-link:focus,\n.ghcn-skip-link:focus-visible { transform: translateY(0); opacity: 1; outline: 2px solid var(--ring, var(--foreground)); outline-offset: 2px; }\n.ghcn-skip-link[data-always-visible=\"true\"] { position: relative; top: auto; left: auto; z-index: auto; transform: none; opacity: 1; }\n@media (prefers-reduced-motion: reduce) { .ghcn-skip-link { transition: none; } }"
+    }
+  ],
+  "gscan": {
+    "rules_satisfied": [
+      "GS010-PJ-VALID"
+    ],
+    "notes": "Zero-JS WCAG 2.1 Level A bypass block link for default.hbs."
+  },
+  "styleSlots": {
+    "class": [
+      ".ghcn-skip-link"
+    ]
+  }
+}

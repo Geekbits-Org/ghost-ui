@@ -1,0 +1,104 @@
+{{!-- Styling parameters: class, titleClass, gridClass, cardClass, buttonClass, cardTitleClass, descriptionClass, priceClass, benefitsClass --}}
+{{#with this as |ghostcnStyles|}}
+{{!-- Component: Pricing Table | Usage: {{> "components/pricing-table"}} --}}
+{{#if @site.members_enabled}}
+{{#unless @site.members_invite_only}}
+{{#if @site.allow_self_signup}}
+<section class="gh-pricing{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-ghcn-pricing data-default-billing="{{#match defaultBilling "yearly"}}yearly{{else}}monthly{{/match}}" aria-label="Membership plans">
+    <h2 class="gh-pricing-title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">{{#if title}}{{title}}{{else}}Choose your membership{{/if}}</h2>
+    <div class="gh-pricing-billing" data-ghcn-billing-toggle role="group" aria-label="Billing interval" hidden>
+        <button type="button" class="gh-pricing-billing__btn" data-billing-choice="monthly" aria-pressed="true">Monthly</button>
+        <button type="button" class="gh-pricing-billing__btn" data-billing-choice="yearly" aria-pressed="false">Yearly <span class="gh-pricing-billing__badge" data-billing-savings hidden></span></button>
+    </div>
+    <div class="gh-pricing-grid{{#if ghostcnStyles.gridClass}} {{ghostcnStyles.gridClass}}{{/if}}">
+    {{#get "tiers" filter="visibility:public+active:true" include="monthly_price,yearly_price,benefits"}}
+    {{#if tiers}}
+    {{#foreach tiers}}
+        {{#match type "free"}}
+        <article class="gh-pricing-card{{#if ghostcnStyles.cardClass}} {{ghostcnStyles.cardClass}}{{/if}}">
+    <header class="gh-pricing-card__header">
+        <h3 class="gh-pricing-card-title{{#if ghostcnStyles.cardTitleClass}} {{ghostcnStyles.cardTitleClass}}{{/if}}">{{name}}</h3>
+        {{#if description}}<p class="gh-pricing-description{{#if ghostcnStyles.descriptionClass}} {{ghostcnStyles.descriptionClass}}{{/if}}">{{description}}</p>{{/if}}
+    </header>
+    <div class="gh-pricing-card__rates"><p class="gh-pricing-price{{#if ghostcnStyles.priceClass}} {{ghostcnStyles.priceClass}}{{/if}}">Free</p></div>
+    {{#if benefits}}
+    <ul class="gh-pricing-benefits{{#if ghostcnStyles.benefitsClass}} {{ghostcnStyles.benefitsClass}}{{/if}}" role="list">{{#foreach benefits}}<li>{{this}}</li>{{/foreach}}</ul>
+    {{/if}}
+    <div class="gh-pricing-actions">
+    {{#if @member}}<a class="ghcn-button{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-button--outline" href="#/portal/account" data-portal="account">Manage account</a>
+    {{else}}<a class="ghcn-button{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-button--outline" href="#/portal/signup/free" data-portal="signup/free">Join free</a>{{/if}}</div>
+</article>
+        {{else}}
+        {{#if @site.paid_members_enabled}}
+        {{#if monthly_price}}
+        <article class="gh-pricing-card{{#if ghostcnStyles.cardClass}} {{ghostcnStyles.cardClass}}{{/if}} gh-pricing-card--paid"{{#if monthly_price}} data-monthly-cents="{{monthly_price}}"{{/if}}{{#if yearly_price}} data-yearly-cents="{{yearly_price}}"{{/if}}>
+    <header class="gh-pricing-card__header">
+        <h3 class="gh-pricing-card-title{{#if ghostcnStyles.cardTitleClass}} {{ghostcnStyles.cardTitleClass}}{{/if}}">{{name}}</h3>
+        {{#if description}}<p class="gh-pricing-description{{#if ghostcnStyles.descriptionClass}} {{ghostcnStyles.descriptionClass}}{{/if}}">{{description}}</p>{{/if}}
+    </header>
+    <div class="gh-pricing-card__rates">
+    {{#if monthly_price}}
+        <p class="gh-pricing-price{{#if ghostcnStyles.priceClass}} {{ghostcnStyles.priceClass}}{{/if}}"{{#if yearly_price}} data-pricing-interval="monthly"{{/if}}>{{price monthly_price currency=currency}} <span>/ month</span></p>
+        {{#if yearly_price}}<p class="gh-pricing-price{{#if ghostcnStyles.priceClass}} {{ghostcnStyles.priceClass}}{{/if}} gh-pricing-price--alternate" data-pricing-interval="yearly">{{price yearly_price currency=currency}} <span>/ year</span></p>{{/if}}
+    {{else}}
+        {{#if yearly_price}}<p class="gh-pricing-price{{#if ghostcnStyles.priceClass}} {{ghostcnStyles.priceClass}}{{/if}}">{{price yearly_price currency=currency}} <span>/ year</span></p>{{/if}}
+    {{/if}}</div>
+    {{#if benefits}}
+    <ul class="gh-pricing-benefits{{#if ghostcnStyles.benefitsClass}} {{ghostcnStyles.benefitsClass}}{{/if}}" role="list">{{#foreach benefits}}<li>{{this}}</li>{{/foreach}}</ul>
+    {{/if}}
+    <div class="gh-pricing-actions">
+    {{#if @member}}
+        <a class="ghcn-button{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}" href="#/portal/account/plans" data-portal="account/plans">{{#if @member.paid}}Manage plan{{else}}Upgrade membership{{/if}}</a>
+    {{else}}
+        {{#if monthly_price}}
+            <a class="ghcn-button{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}"{{#if yearly_price}} data-pricing-interval="monthly"{{/if}} href="#/portal/signup/{{id}}/monthly" data-portal="signup/{{id}}/monthly" aria-label="Subscribe monthly to {{name}}">Subscribe monthly</a>
+            {{#if yearly_price}}<a class="ghcn-button{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} gh-pricing-alternate" data-pricing-interval="yearly" href="#/portal/signup/{{id}}/yearly" data-portal="signup/{{id}}/yearly" aria-label="Subscribe yearly to {{name}}">Subscribe yearly</a>{{/if}}
+        {{else}}
+            {{#if yearly_price}}<a class="ghcn-button{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}" href="#/portal/signup/{{id}}/yearly" data-portal="signup/{{id}}/yearly" aria-label="Subscribe yearly to {{name}}">Subscribe yearly</a>{{/if}}
+        {{/if}}
+    {{/if}}</div>
+</article>
+        {{else if yearly_price}}
+        <article class="gh-pricing-card{{#if ghostcnStyles.cardClass}} {{ghostcnStyles.cardClass}}{{/if}} gh-pricing-card--paid"{{#if monthly_price}} data-monthly-cents="{{monthly_price}}"{{/if}}{{#if yearly_price}} data-yearly-cents="{{yearly_price}}"{{/if}}>
+    <header class="gh-pricing-card__header">
+        <h3 class="gh-pricing-card-title{{#if ghostcnStyles.cardTitleClass}} {{ghostcnStyles.cardTitleClass}}{{/if}}">{{name}}</h3>
+        {{#if description}}<p class="gh-pricing-description{{#if ghostcnStyles.descriptionClass}} {{ghostcnStyles.descriptionClass}}{{/if}}">{{description}}</p>{{/if}}
+    </header>
+    <div class="gh-pricing-card__rates">
+    {{#if monthly_price}}
+        <p class="gh-pricing-price{{#if ghostcnStyles.priceClass}} {{ghostcnStyles.priceClass}}{{/if}}"{{#if yearly_price}} data-pricing-interval="monthly"{{/if}}>{{price monthly_price currency=currency}} <span>/ month</span></p>
+        {{#if yearly_price}}<p class="gh-pricing-price{{#if ghostcnStyles.priceClass}} {{ghostcnStyles.priceClass}}{{/if}} gh-pricing-price--alternate" data-pricing-interval="yearly">{{price yearly_price currency=currency}} <span>/ year</span></p>{{/if}}
+    {{else}}
+        {{#if yearly_price}}<p class="gh-pricing-price{{#if ghostcnStyles.priceClass}} {{ghostcnStyles.priceClass}}{{/if}}">{{price yearly_price currency=currency}} <span>/ year</span></p>{{/if}}
+    {{/if}}</div>
+    {{#if benefits}}
+    <ul class="gh-pricing-benefits{{#if ghostcnStyles.benefitsClass}} {{ghostcnStyles.benefitsClass}}{{/if}}" role="list">{{#foreach benefits}}<li>{{this}}</li>{{/foreach}}</ul>
+    {{/if}}
+    <div class="gh-pricing-actions">
+    {{#if @member}}
+        <a class="ghcn-button{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}" href="#/portal/account/plans" data-portal="account/plans">{{#if @member.paid}}Manage plan{{else}}Upgrade membership{{/if}}</a>
+    {{else}}
+        {{#if monthly_price}}
+            <a class="ghcn-button{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}"{{#if yearly_price}} data-pricing-interval="monthly"{{/if}} href="#/portal/signup/{{id}}/monthly" data-portal="signup/{{id}}/monthly" aria-label="Subscribe monthly to {{name}}">Subscribe monthly</a>
+            {{#if yearly_price}}<a class="ghcn-button{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} gh-pricing-alternate" data-pricing-interval="yearly" href="#/portal/signup/{{id}}/yearly" data-portal="signup/{{id}}/yearly" aria-label="Subscribe yearly to {{name}}">Subscribe yearly</a>{{/if}}
+        {{else}}
+            {{#if yearly_price}}<a class="ghcn-button{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}" href="#/portal/signup/{{id}}/yearly" data-portal="signup/{{id}}/yearly" aria-label="Subscribe yearly to {{name}}">Subscribe yearly</a>{{/if}}
+        {{/if}}
+    {{/if}}</div>
+</article>
+        {{/if}}
+        {{/if}}
+        {{/match}}
+    {{/foreach}}
+    {{else}}
+        <p class="gh-pricing-empty">Membership plans are currently unavailable.</p>
+    {{/if}}
+    {{else}}
+        <p class="gh-pricing-empty">Membership plans are currently unavailable.</p>
+    {{/get}}
+    </div>
+</section>
+{{/if}}
+{{/unless}}
+{{/if}}
+{{/with}}

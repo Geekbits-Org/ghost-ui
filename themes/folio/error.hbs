@@ -1,0 +1,14 @@
+{{!< default}}
+
+{{> "components/error-card"
+    variant="default"
+    statusCode=statusCode
+    heading=message
+    description="The page you requested could not be found. Try searching the archive or explore recent stories below."
+}}
+
+{{#get "posts" limit="3" include="tags,authors"}}
+    {{#if posts}}
+        {{> "components/post-grid" heading="Recent stories"}}
+    {{/if}}
+{{/get}}

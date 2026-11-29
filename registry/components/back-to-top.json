@@ -1,0 +1,72 @@
+{
+  "name": "back-to-top",
+  "type": "components:content",
+  "description": "Scroll-to-top button that reveals after scrolling past the hero and respects prefers-reduced-motion.",
+  "dependencies": [],
+  "ghost_version": ">=5.0.0",
+  "parameters": {
+    "variant": {
+      "description": "Surface and shape style.",
+      "options": [
+        "default",
+        "outline",
+        "pill"
+      ],
+      "default": "default"
+    },
+    "size": {
+      "description": "Button scale.",
+      "options": [
+        "sm",
+        "default",
+        "lg"
+      ],
+      "default": "default"
+    },
+    "label": {
+      "description": "Accessible name (and visible text when showLabel=true).",
+      "default": "Back to top"
+    },
+    "showLabel": {
+      "description": "Boolean. Display the text label beside the arrow."
+    },
+    "threshold": {
+      "description": "Scroll depth in pixels before showing the fixed button.",
+      "default": "320"
+    },
+    "alwaysVisible": {
+      "description": "Boolean. Render inline and always visible (useful in footers and previews)."
+    }
+  },
+  "files": [
+    {
+      "name": "back-to-top.hbs",
+      "type": "partial",
+      "target": "partials/components/back-to-top.hbs",
+      "content": "{{!-- Styling parameters: class --}}\n{{#with this as |ghostcnStyles|}}\n<button type=\"button\" class=\"ghcn-back-to-top{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-ghcn-back-to-top data-variant=\"{{#match variant \"outline\"}}outline{{else}}{{#match variant \"pill\"}}pill{{else}}default{{/match}}{{/match}}\" data-size=\"{{#match size \"sm\"}}sm{{else}}{{#match size \"lg\"}}lg{{else}}default{{/match}}{{/match}}\" data-threshold=\"{{#if threshold}}{{threshold}}{{else}}320{{/if}}\"{{#if alwaysVisible}} data-always-visible=\"true\"{{else}} hidden{{/if}} aria-label=\"{{#if label}}{{label}}{{else}}Back to top{{/if}}\">\n  <svg aria-hidden=\"true\" viewBox=\"0 0 20 20\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 15.5V4.5M5.5 9 10 4.5 14.5 9\"/></svg>\n  {{#if showLabel}}<span class=\"ghcn-back-to-top__label\">{{#if label}}{{label}}{{else}}Top{{/if}}</span>{{/if}}\n</button>\n{{/with}}"
+    },
+    {
+      "name": "back-to-top.css",
+      "type": "style",
+      "target": "assets/css/components/back-to-top.css",
+      "content": ".ghcn-back-to-top { box-sizing: border-box; position: fixed; right: 20px; bottom: 20px; z-index: 35; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 42px; height: 42px; padding: 0 12px; border: 1px solid transparent; border-radius: var(--ghcn-control-radius, var(--radius, 8px)); background: var(--primary); color: var(--primary-foreground); font-family: inherit; font-size: var(--ghcn-text-small, 14px); font-weight: 600; cursor: pointer; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14); transition: opacity 150ms ease, transform 150ms ease, background-color 150ms ease; }\n.ghcn-back-to-top[hidden] { display: none; }\n.ghcn-back-to-top:hover { opacity: 0.92; transform: translateY(-2px); }\n.ghcn-back-to-top:where([data-always-visible=\"true\"]) { position: static; }\n.ghcn-back-to-top:where([data-size=\"sm\"]) { min-width: 34px; height: 34px; padding: 0 9px; font-size: 12px; }\n.ghcn-back-to-top:where([data-size=\"lg\"]) { min-width: 48px; height: 48px; padding: 0 16px; font-size: 15px; }\n.ghcn-back-to-top:where([data-variant=\"outline\"]) { background: var(--card); color: var(--foreground); border-color: var(--border); }\n.ghcn-back-to-top:where([data-variant=\"outline\"]):hover { background: var(--muted); opacity: 1; }\n.ghcn-back-to-top:where([data-variant=\"pill\"]) { border-radius: 9999px; background: var(--card); color: var(--foreground); border-color: var(--border); }\n.ghcn-back-to-top:where([data-variant=\"pill\"]):hover { background: var(--muted); opacity: 1; }\n.ghcn-back-to-top:focus-visible, :where(.ghcn-back-to-top) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) { .ghcn-back-to-top { transition: none; } .ghcn-back-to-top:hover { transform: none; } }\n"
+    },
+    {
+      "name": "back-to-top.js",
+      "type": "js",
+      "target": "assets/js/components/back-to-top.js",
+      "content": "/* ghostcn back-to-top: reveals after scroll threshold and scrolls smoothly respecting reduced motion. */\n(() => {\n  function init() {\n    const buttons = [...document.querySelectorAll('[data-ghcn-back-to-top]')].filter(btn => !btn.dataset.ghcnTopReady);\n    if (!buttons.length) return;\n    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');\n    buttons.forEach(btn => {\n      btn.dataset.ghcnTopReady = 'true';\n      btn.addEventListener('click', () => {\n        window.scrollTo({ top: 0, behavior: reduced.matches ? 'instant' : 'smooth' });\n      });\n    });\n    const update = () => {\n      const y = window.scrollY || document.documentElement.scrollTop || 0;\n      buttons.forEach(btn => {\n        if (btn.dataset.alwaysVisible === 'true') { btn.hidden = false; return; }\n        const threshold = Number(btn.dataset.threshold) || 320;\n        btn.hidden = y < threshold;\n      });\n    };\n    update();\n    window.addEventListener('scroll', update, { passive: true });\n  }\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });\n  else init();\n})();"
+    }
+  ],
+  "gscan": {
+    "rules_satisfied": [
+      "GS010-PJ-VALID"
+    ],
+    "notes": "Uses native Ghost content and site helpers."
+  },
+  "styleSlots": {
+    "class": [
+      ".ghcn-back-to-top"
+    ]
+  }
+}

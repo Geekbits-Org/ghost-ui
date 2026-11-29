@@ -1,0 +1,20 @@
+@layer theme, base, components, utilities;
+@layer components {
+.ghcn-author-stack { box-sizing: border-box; display: inline-flex; align-items: center; gap: 12px; color: var(--foreground); font-family: inherit; font-size: var(--ghcn-text-small, 14px); line-height: 1.35; }
+.ghcn-author-stack *, .ghcn-author-stack *::before, .ghcn-author-stack *::after { box-sizing: border-box; }
+.ghcn-author-stack__avatars { display: inline-flex; align-items: center; }
+.ghcn-author-stack__avatar { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 9999px; border: 2px solid var(--background); background: var(--secondary); color: var(--secondary-foreground); font-size: 13px; font-weight: 700; text-transform: uppercase; overflow: hidden; box-shadow: 0 0 0 1px var(--border); }
+.ghcn-author-stack__avatar + .ghcn-author-stack__avatar { margin-left: -10px; }
+.ghcn-author-stack__avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ghcn-author-stack:where([data-size="sm"]) .ghcn-author-stack__avatar { width: 28px; height: 28px; font-size: 11px; }
+.ghcn-author-stack:where([data-size="sm"]) .ghcn-author-stack__avatar + .ghcn-author-stack__avatar { margin-left: -8px; }
+.ghcn-author-stack:where([data-size="lg"]) .ghcn-author-stack__avatar { width: 46px; height: 46px; font-size: 15px; }
+.ghcn-author-stack__info { display: grid; gap: 2px; min-width: 0; }
+.ghcn-author-stack__names { font-weight: 600; color: var(--foreground); }
+.ghcn-author-stack__names a { color: inherit; text-decoration: none; }
+.ghcn-author-stack__names a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ghcn-author-stack__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--muted-foreground); font-size: var(--ghcn-text-meta, 13px); }
+.ghcn-author-stack:where([data-variant="compact"]) .ghcn-author-stack__info { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.ghcn-author-stack:focus-visible, :where(.ghcn-author-stack) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }
+
+}

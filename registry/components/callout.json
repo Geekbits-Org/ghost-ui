@@ -1,0 +1,56 @@
+{
+  "name": "callout",
+  "type": "components:ui",
+  "description": "Editorial callout box with semantic note, tip, warning, and danger accents.",
+  "dependencies": [],
+  "ghost_version": ">=5.0.0",
+  "parameters": {
+    "variant": {
+      "description": "Semantic tone and icon.",
+      "options": [
+        "note",
+        "tip",
+        "warning",
+        "danger"
+      ],
+      "default": "note"
+    },
+    "heading": {
+      "description": "Optional callout title."
+    },
+    "body": {
+      "description": "Escaped text content when not used as a partial block."
+    }
+  },
+  "files": [
+    {
+      "name": "callout.hbs",
+      "type": "partial",
+      "target": "partials/components/callout.hbs",
+      "content": "{{!-- Styling parameters: class, titleClass, contentClass --}}\n{{#with this as |ghostcnStyles|}}\n<aside class=\"ghcn-callout{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-variant=\"{{#match variant \"tip\"}}tip{{else}}{{#match variant \"warning\"}}warning{{else}}{{#match variant \"danger\"}}danger{{else}}note{{/match}}{{/match}}{{/match}}\">\n  <div class=\"ghcn-callout__icon-wrap\">\n    {{#match variant \"tip\"}}<svg class=\"ghcn-callout__icon\" aria-hidden=\"true\" viewBox=\"0 0 20 20\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 2.5a5 5 0 0 0-3 9c.6.5 1 1.2 1 2h4c0-.8.4-1.5 1-2a5 5 0 0 0-3-9Z\"/><path d=\"M8 16h4M8.75 18h2.5\"/></svg>{{else}}{{#match variant \"warning\"}}<svg class=\"ghcn-callout__icon\" aria-hidden=\"true\" viewBox=\"0 0 20 20\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8.7 3.4 2.3 14.5a1.5 1.5 0 0 0 1.3 2.25h12.8a1.5 1.5 0 0 0 1.3-2.25L11.3 3.4a1.5 1.5 0 0 0-2.6 0Z\"/><path d=\"M10 8v3.5M10 14h.01\"/></svg>{{else}}{{#match variant \"danger\"}}<svg class=\"ghcn-callout__icon\" aria-hidden=\"true\" viewBox=\"0 0 20 20\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"10\" cy=\"10\" r=\"7.5\"/><path d=\"m7.5 7.5 5 5M12.5 7.5l-5 5\"/></svg>{{else}}<svg class=\"ghcn-callout__icon\" aria-hidden=\"true\" viewBox=\"0 0 20 20\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"10\" cy=\"10\" r=\"7.5\"/><path d=\"M10 9v4.5M10 6.25h.01\"/></svg>{{/match}}{{/match}}{{/match}}\n  </div>\n  <div class=\"ghcn-callout__body\">\n    {{#if heading}}<p class=\"ghcn-callout__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}\">{{heading}}</p>{{/if}}\n    <div class=\"ghcn-callout__content{{#if ghostcnStyles.contentClass}} {{ghostcnStyles.contentClass}}{{/if}}\">{{#> @partial-block}}{{#if body}}<p>{{body}}</p>{{else}}<p>Highlight an important takeaway, editorial note, or reader tip.</p>{{/if}}{{/@partial-block}}</div>\n  </div>\n</aside>\n{{/with}}"
+    },
+    {
+      "name": "callout.css",
+      "type": "style",
+      "target": "assets/css/components/callout.css",
+      "content": ".ghcn-callout { box-sizing: border-box; font-family: inherit; font-size: var(--ghcn-text-body, 16px); line-height: 1.5; color: var(--foreground); }\n.ghcn-callout *, .ghcn-callout *::before, .ghcn-callout *::after { box-sizing: border-box; }\n.ghcn-callout:focus-visible, :where(.ghcn-callout) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }\n.ghcn-callout { display: flex; align-items: flex-start; gap: 12px; margin-block: 20px; padding: 16px 18px; border: 1px solid var(--border); border-inline-start: 3px solid var(--primary); border-radius: var(--ghcn-panel-radius, min(var(--radius, 8px), 24px)); background: var(--card); color: var(--card-foreground); }\n.ghcn-callout__icon-wrap { flex: 0 0 auto; display: inline-flex; margin-top: 2px; color: var(--primary); }\n.ghcn-callout:where([data-variant=\"tip\"]) { border-inline-start-color: var(--success, #15803d); background: color-mix(in srgb, var(--success, #15803d) 7%, var(--card)); }\n.ghcn-callout:where([data-variant=\"tip\"]) .ghcn-callout__icon-wrap { color: var(--success, #15803d); }\n.ghcn-callout:where([data-variant=\"warning\"]) { border-inline-start-color: #d97706; background: color-mix(in srgb, #d97706 8%, var(--card)); }\n.ghcn-callout:where([data-variant=\"warning\"]) .ghcn-callout__icon-wrap { color: #b45309; }\n:is(.dark, .dark-mode, [data-theme=\"dark\"]) .ghcn-callout:where([data-variant=\"warning\"]) .ghcn-callout__icon-wrap { color: #fbbf24; }\n.ghcn-callout:where([data-variant=\"danger\"]) { border-inline-start-color: var(--destructive); background: color-mix(in srgb, var(--destructive) 8%, var(--card)); }\n.ghcn-callout:where([data-variant=\"danger\"]) .ghcn-callout__icon-wrap { color: var(--destructive); }\n.ghcn-callout__body { min-width: 0; flex: 1; }\n.ghcn-callout__title { margin: 0 0 4px; font-size: var(--ghcn-text-small, 14px); font-weight: 700; color: var(--foreground); }\n.ghcn-callout__content { font-size: var(--ghcn-text-small, 14px); color: var(--muted-foreground); }\n.ghcn-callout__content > :first-child { margin-top: 0; }\n.ghcn-callout__content > :last-child { margin-bottom: 0; }\n"
+    }
+  ],
+  "gscan": {
+    "rules_satisfied": [
+      "GS010-PJ-VALID"
+    ],
+    "notes": "Self-contained Ghostcn UI primitive."
+  },
+  "styleSlots": {
+    "class": [
+      ".ghcn-callout"
+    ],
+    "titleClass": [
+      ".ghcn-callout__title"
+    ],
+    "contentClass": [
+      ".ghcn-callout__content"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{{!-- Styling parameters: class, contentClass, linkClass, buttonClass --}}
+{{#with this as |ghostcnStyles|}}
+<div class="ghcn-announcement{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-ghcn-announcement data-variant="{{#match variant "secondary"}}secondary{{else}}{{#match variant "outline"}}outline{{else}}default{{/match}}{{/match}}" data-storage-key="{{#if storageKey}}{{storageKey}}{{else}}default{{/if}}" role="region" aria-label="Announcement">
+  <div class="ghcn-announcement__inner ghcn-container">
+    <p class="ghcn-announcement__content{{#if ghostcnStyles.contentClass}} {{ghostcnStyles.contentClass}}{{/if}}">
+      <span>{{#if text}}{{text}}{{else}}New issue out now — explore the latest stories.{{/if}}</span>
+      {{#if href}}<a class="ghcn-announcement__link{{#if ghostcnStyles.linkClass}} {{ghostcnStyles.linkClass}}{{/if}}" href="{{href}}"{{#if dataPortal}} data-portal="{{dataPortal}}"{{/if}}>{{#if linkText}}{{linkText}}{{else}}Learn more{{/if}} <span aria-hidden="true">&rarr;</span></a>{{/if}}
+    </p>
+    {{#unless hideDismiss}}
+    <button type="button" class="ghcn-announcement__dismiss{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}" data-announcement-dismiss aria-label="Dismiss announcement">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+    </button>
+    {{/unless}}
+  </div>
+</div>
+{{/with}}

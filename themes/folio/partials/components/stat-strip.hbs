@@ -1,0 +1,26 @@
+{{!-- Styling parameters: class, itemClass, valueClass, labelClass --}}
+{{#with this as |ghostcnStyles|}}
+<section class="ghcn-stat-strip{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-variant="{{#match variant "cards"}}cards{{else}}{{#match variant "minimal"}}minimal{{else}}default{{/match}}{{/match}}" aria-label="{{#if heading}}{{heading}}{{else}}Publication metrics{{/if}}">
+  {{#if heading}}<h2 class="ghcn-stat-strip__heading">{{heading}}</h2>{{/if}}
+  <dl class="ghcn-stat-strip__grid">
+    <div class="ghcn-stat-strip__item{{#if ghostcnStyles.itemClass}} {{ghostcnStyles.itemClass}}{{/if}}">
+      <dt class="ghcn-stat-strip__label{{#if ghostcnStyles.labelClass}} {{ghostcnStyles.labelClass}}{{/if}}">{{#if stat1Label}}{{stat1Label}}{{else}}Active readers{{/if}}</dt>
+      <dd class="ghcn-stat-strip__value{{#if ghostcnStyles.valueClass}} {{ghostcnStyles.valueClass}}{{/if}}">{{#if stat1Value}}{{stat1Value}}{{else}}14,200+{{/if}}</dd>
+    </div>
+    <div class="ghcn-stat-strip__item{{#if ghostcnStyles.itemClass}} {{ghostcnStyles.itemClass}}{{/if}}">
+      <dt class="ghcn-stat-strip__label{{#if ghostcnStyles.labelClass}} {{ghostcnStyles.labelClass}}{{/if}}">{{#if stat2Label}}{{stat2Label}}{{else}}Published issues{{/if}}</dt>
+      <dd class="ghcn-stat-strip__value{{#if ghostcnStyles.valueClass}} {{ghostcnStyles.valueClass}}{{/if}}">{{#if stat2Value}}{{stat2Value}}{{else}}180+{{/if}}</dd>
+    </div>
+    <div class="ghcn-stat-strip__item{{#if ghostcnStyles.itemClass}} {{ghostcnStyles.itemClass}}{{/if}}">
+      <dt class="ghcn-stat-strip__label{{#if ghostcnStyles.labelClass}} {{ghostcnStyles.labelClass}}{{/if}}">{{#if stat3Label}}{{stat3Label}}{{else}}Open rate{{/if}}</dt>
+      <dd class="ghcn-stat-strip__value{{#if ghostcnStyles.valueClass}} {{ghostcnStyles.valueClass}}{{/if}}">{{#if stat3Value}}{{stat3Value}}{{else}}54%{{/if}}</dd>
+    </div>
+    {{#if stat4Value}}
+    <div class="ghcn-stat-strip__item{{#if ghostcnStyles.itemClass}} {{ghostcnStyles.itemClass}}{{/if}}">
+      <dt class="ghcn-stat-strip__label{{#if ghostcnStyles.labelClass}} {{ghostcnStyles.labelClass}}{{/if}}">{{stat4Label}}</dt>
+      <dd class="ghcn-stat-strip__value{{#if ghostcnStyles.valueClass}} {{ghostcnStyles.valueClass}}{{/if}}">{{stat4Value}}</dd>
+    </div>
+    {{/if}}
+  </dl>
+</section>
+{{/with}}

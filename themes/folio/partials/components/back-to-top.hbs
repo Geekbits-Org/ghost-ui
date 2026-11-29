@@ -1,0 +1,7 @@
+{{!-- Styling parameters: class --}}
+{{#with this as |ghostcnStyles|}}
+<button type="button" class="ghcn-back-to-top{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-ghcn-back-to-top data-variant="{{#match variant "outline"}}outline{{else}}{{#match variant "pill"}}pill{{else}}default{{/match}}{{/match}}" data-size="{{#match size "sm"}}sm{{else}}{{#match size "lg"}}lg{{else}}default{{/match}}{{/match}}" data-threshold="{{#if threshold}}{{threshold}}{{else}}320{{/if}}"{{#if alwaysVisible}} data-always-visible="true"{{else}} hidden{{/if}} aria-label="{{#if label}}{{label}}{{else}}Back to top{{/if}}">
+  <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15.5V4.5M5.5 9 10 4.5 14.5 9"/></svg>
+  {{#if showLabel}}<span class="ghcn-back-to-top__label">{{#if label}}{{label}}{{else}}Top{{/if}}</span>{{/if}}
+</button>
+{{/with}}

@@ -1,0 +1,18 @@
+{{!-- Styling parameters: class, labelClass, kbdClass --}}
+{{#with this as |ghostcnStyles|}}
+<button
+  type="button"
+  class="ghcn-search-trigger{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}"
+  data-ghcn-search-trigger
+  data-ghost-search
+  data-variant="{{#match variant "button"}}button{{else}}{{#match variant "icon"}}icon{{else}}default{{/match}}{{/match}}"
+  data-size="{{#match size "sm"}}sm{{else}}{{#match size "lg"}}lg{{else}}default{{/match}}{{/match}}"
+  aria-label="{{#if ariaLabel}}{{ariaLabel}}{{else}}{{#if label}}{{label}}{{else}}Search posts{{/if}}{{/if}}"
+>
+  <svg class="ghcn-search-trigger__icon" aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5.75"/><path d="m13.5 13.5 4 4"/></svg>
+  <span class="ghcn-search-trigger__label{{#if ghostcnStyles.labelClass}} {{ghostcnStyles.labelClass}}{{/if}}">{{#if label}}{{label}}{{else}}Search posts...{{/if}}</span>
+  {{#unless hideShortcut}}
+  <kbd class="ghcn-search-trigger__kbd{{#if ghostcnStyles.kbdClass}} {{ghostcnStyles.kbdClass}}{{/if}}">{{#if shortcut}}{{shortcut}}{{else}}⌘K{{/if}}</kbd>
+  {{/unless}}
+</button>
+{{/with}}

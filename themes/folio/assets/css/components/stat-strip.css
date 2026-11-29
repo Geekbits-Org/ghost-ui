@@ -1,0 +1,19 @@
+@layer theme, base, components, utilities;
+@layer components {
+.ghcn-stat-strip { box-sizing: border-box; min-width: 0; margin-block: var(--ghcn-section-space, clamp(24px, 4vw, 48px)); font-family: inherit; font-size: var(--ghcn-text-body, 16px); line-height: 1.5; color: var(--foreground); width: min(100% - 32px, 1152px); margin-inline: auto; }
+.ghcn-stat-strip *, .ghcn-stat-strip *::before, .ghcn-stat-strip *::after { box-sizing: border-box; }
+.ghcn-stat-strip__heading { font-size: var(--ghcn-title-section, clamp(24px, 3vw, 32px)); font-weight: 700; line-height: 1.18; letter-spacing: -.035em; text-wrap: balance; margin: 0 0 18px; font-size: 20px; }
+.ghcn-stat-strip__grid { box-sizing: border-box; min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--border, #e4e4e7); border-radius: var(--ghcn-panel-radius, min(var(--radius, 8px), 24px)); background: var(--card, #fff); color: var(--card-foreground, #09090b); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); margin: 0; overflow: hidden; box-shadow: 0 1px 2px rgba(0, 0, 0, .03); }
+.ghcn-stat-strip__item { display: flex; flex-direction: column-reverse; gap: 4px; padding: 22px 24px; border-bottom: 1px solid var(--border); }
+@media (min-width: 600px) {
+  .ghcn-stat-strip__item { border-bottom: 0; border-right: 1px solid var(--border); }
+  .ghcn-stat-strip__item:last-child { border-right: 0; }
+}
+.ghcn-stat-strip__item:last-child { border-bottom: 0; }
+.ghcn-stat-strip__value { margin: 0; font-size: clamp(24px, 3vw, 34px); font-weight: 700; line-height: 1.1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; color: var(--foreground); }
+.ghcn-stat-strip__label { font-size: 13px; font-weight: 500; color: var(--muted-foreground); }
+.ghcn-stat-strip:where([data-variant="cards"]) .ghcn-stat-strip__grid { background: transparent; border: 0; border-radius: 0; box-shadow: none; gap: 14px; overflow: visible; }
+.ghcn-stat-strip:where([data-variant="cards"]) .ghcn-stat-strip__item { box-sizing: border-box; min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--border, #e4e4e7); border-radius: var(--ghcn-panel-radius, min(var(--radius, 8px), 24px)); background: var(--card, #fff); color: var(--card-foreground, #09090b); border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(0, 0, 0, .03); }
+.ghcn-stat-strip:where([data-variant="minimal"]) .ghcn-stat-strip__grid { background: transparent; border: 0; border-block: 1px solid var(--border); border-radius: 0; box-shadow: none; }
+.ghcn-stat-strip:where([data-variant="minimal"]) .ghcn-stat-strip__item { border-right: 0; padding: 20px 16px; }
+}

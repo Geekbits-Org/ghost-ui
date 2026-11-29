@@ -1,0 +1,17 @@
+@layer theme, base, components, utilities;
+@layer components {
+.ghcn-reading-progress { box-sizing: border-box; position: sticky; top: 0; z-index: 40; width: 100%; height: 3px; background: color-mix(in srgb, var(--border) 60%, transparent); overflow: hidden; }
+.ghcn-reading-progress:where([data-size="sm"]) { height: 2px; }
+.ghcn-reading-progress:where([data-size="lg"]) { height: 5px; }
+.ghcn-reading-progress__bar { display: block; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; appearance: none; background: transparent; color: var(--primary); accent-color: var(--primary); }
+.ghcn-reading-progress__bar::-webkit-progress-bar { background: transparent; }
+.ghcn-reading-progress__bar::-webkit-progress-value { background: var(--primary); transition: width 80ms linear; }
+.ghcn-reading-progress__bar::-moz-progress-bar { background: var(--primary); }
+.ghcn-reading-progress:where([data-variant="subtle"]) .ghcn-reading-progress__bar { color: var(--muted-foreground); accent-color: var(--muted-foreground); }
+.ghcn-reading-progress:where([data-variant="subtle"]) .ghcn-reading-progress__bar::-webkit-progress-value { background: var(--muted-foreground); }
+.ghcn-reading-progress:where([data-variant="subtle"]) .ghcn-reading-progress__bar::-moz-progress-bar { background: var(--muted-foreground); }
+.ghcn-reading-progress:where([data-variant="gradient"]) .ghcn-reading-progress__bar::-webkit-progress-value { background: linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 55%, var(--foreground))); }
+.ghcn-reading-progress:where([data-variant="gradient"]) .ghcn-reading-progress__bar::-moz-progress-bar { background: linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 55%, var(--foreground))); }
+@media (prefers-reduced-motion: reduce) { .ghcn-reading-progress__bar::-webkit-progress-value { transition: none; } }
+
+}

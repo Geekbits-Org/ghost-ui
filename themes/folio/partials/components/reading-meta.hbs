@@ -1,0 +1,23 @@
+{{!-- Styling parameters: class, authorClass, tagClass --}}
+{{#with this as |ghostcnStyles|}}
+<div class="ghcn-reading-meta{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-variant="{{#match variant "compact"}}compact{{else}}{{#match variant "pill"}}pill{{else}}default{{/match}}{{/match}}">
+  {{#primary_author}}
+  <a class="ghcn-reading-meta__author{{#if ghostcnStyles.authorClass}} {{ghostcnStyles.authorClass}}{{/if}}" href="{{url}}">
+    {{#if profile_image}}<img class="ghcn-reading-meta__avatar" src="{{img_url profile_image size="xs"}}" alt="" loading="lazy" />{{else}}<span class="ghcn-reading-meta__avatar ghcn-reading-meta__avatar--fallback" aria-hidden="true">{{name.[0]}}</span>{{/if}}
+    <span>{{name}}</span>
+  </a>
+  <span class="ghcn-reading-meta__sep" aria-hidden="true">&bull;</span>
+  {{/primary_author}}
+  <time class="ghcn-reading-meta__date" datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMM YYYY"}}</time>
+  <span class="ghcn-reading-meta__sep" aria-hidden="true">&bull;</span>
+  <span class="ghcn-reading-meta__time">{{reading_time}}</span>
+  {{#if primary_tag}}
+  <span class="ghcn-reading-meta__sep" aria-hidden="true">&bull;</span>
+  <a class="ghcn-reading-meta__tag{{#if ghostcnStyles.tagClass}} {{ghostcnStyles.tagClass}}{{/if}}" href="{{primary_tag.url}}">{{primary_tag.name}}</a>
+  {{/if}}
+  {{#if @site.comments_enabled}}{{#if comments}}
+  <span class="ghcn-reading-meta__sep" aria-hidden="true">&bull;</span>
+  <span class="ghcn-reading-meta__comments">{{comment_count empty="0 comments" singular="1 comment" plural="% comments"}}</span>
+  {{/if}}{{/if}}
+</div>
+{{/with}}

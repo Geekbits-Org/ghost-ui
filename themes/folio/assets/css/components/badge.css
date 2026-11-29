@@ -1,0 +1,15 @@
+@layer theme, base, components, utilities;
+@layer components {
+.ghcn-ui-badge { box-sizing: border-box; font-family: inherit; font-size: var(--ghcn-text-body, 16px); line-height: 1.5; color: var(--foreground); }
+.ghcn-ui-badge, .ghcn-ui-badge * { box-sizing: border-box; }
+.ghcn-ui-badge:where([data-size="sm"]) { font-size: 14px; }
+.ghcn-ui-badge:where([data-size="lg"]) { font-size: 18px; }
+.ghcn-ui-badge:focus-visible, :where(.ghcn-ui-badge) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }
+.ghcn-ui-badge { display: inline-flex; align-items: center; padding: 3px 9px; border: 1px solid var(--border); border-radius: 999px; background: var(--secondary); color: var(--secondary-foreground); font-size: 12px; font-weight: 600; line-height: 1.25; }
+.ghcn-ui-badge:where([data-size="sm"]) { font-size: 11px; padding: 2px 7px; }
+.ghcn-ui-badge:where([data-size="lg"]) { font-size: 14px; padding: 4px 10px; }
+.ghcn-ui-badge:where([data-variant="secondary"]) { background: var(--muted); color: var(--muted-foreground); border-color: transparent; }
+.ghcn-ui-badge:where([data-variant="outline"]) { background: transparent; color: var(--foreground); border-color: var(--border); }
+.ghcn-ui-badge:where([data-variant="destructive"]) { background: var(--destructive); color: var(--destructive-foreground); }
+
+}

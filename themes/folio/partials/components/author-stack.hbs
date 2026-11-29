@@ -1,0 +1,34 @@
+{{!-- Styling parameters: class, avatarClass, namesClass, metaClass --}}
+{{#with this as |ghostcnStyles|}}
+<div class="ghcn-author-stack{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-variant="{{#match variant "compact"}}compact{{else}}default{{/match}}" data-size="{{#match size "sm"}}sm{{else}}{{#match size "lg"}}lg{{else}}default{{/match}}{{/match}}">
+  <div class="ghcn-author-stack__avatars" aria-hidden="true">
+    {{#if authors}}
+      {{#foreach authors}}
+        <span class="ghcn-author-stack__avatar{{#if ghostcnStyles.avatarClass}} {{ghostcnStyles.avatarClass}}{{/if}}">
+          {{#if profile_image}}<img src="{{img_url profile_image size="xs"}}" alt="" loading="lazy" />{{else}}<span>{{name.[0]}}</span>{{/if}}
+        </span>
+      {{/foreach}}
+    {{else}}{{#primary_author}}
+      <span class="ghcn-author-stack__avatar{{#if ghostcnStyles.avatarClass}} {{ghostcnStyles.avatarClass}}{{/if}}">
+        {{#if profile_image}}<img src="{{img_url profile_image size="xs"}}" alt="" loading="lazy" />{{else}}<span>{{name.[0]}}</span>{{/if}}
+      </span>
+    {{/primary_author}}{{/if}}
+  </div>
+  <div class="ghcn-author-stack__info">
+    <div class="ghcn-author-stack__names{{#if ghostcnStyles.namesClass}} {{ghostcnStyles.namesClass}}{{/if}}">
+      {{#if authors}}
+        {{#foreach authors}}<a href="{{url}}">{{name}}</a>{{#unless @last}}<span class="ghcn-author-stack__sep">, </span>{{/unless}}{{/foreach}}
+      {{else}}{{#primary_author}}
+        <a href="{{url}}">{{name}}</a>
+      {{/primary_author}}{{/if}}
+    </div>
+    {{#unless hideMeta}}
+    <div class="ghcn-author-stack__meta{{#if ghostcnStyles.metaClass}} {{ghostcnStyles.metaClass}}{{/if}}">
+      <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMM YYYY"}}</time>
+      <span aria-hidden="true">&bull;</span>
+      <span>{{reading_time}}</span>
+    </div>
+    {{/unless}}
+  </div>
+</div>
+{{/with}}

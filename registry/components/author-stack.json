@@ -1,0 +1,63 @@
+{
+  "name": "author-stack",
+  "type": "components:content",
+  "description": "Overlapping multi-author avatar stack with linked names and optional date/reading time.",
+  "dependencies": [],
+  "ghost_version": ">=5.0.0",
+  "parameters": {
+    "variant": {
+      "description": "Stacked info or single-line compact byline.",
+      "options": [
+        "default",
+        "compact"
+      ],
+      "default": "default"
+    },
+    "size": {
+      "description": "Avatar size.",
+      "options": [
+        "sm",
+        "default",
+        "lg"
+      ],
+      "default": "default"
+    },
+    "hideMeta": {
+      "description": "Boolean. Hide date and reading time."
+    }
+  },
+  "files": [
+    {
+      "name": "author-stack.hbs",
+      "type": "partial",
+      "target": "partials/components/author-stack.hbs",
+      "content": "{{!-- Styling parameters: class, avatarClass, namesClass, metaClass --}}\n{{#with this as |ghostcnStyles|}}\n<div class=\"ghcn-author-stack{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-variant=\"{{#match variant \"compact\"}}compact{{else}}default{{/match}}\" data-size=\"{{#match size \"sm\"}}sm{{else}}{{#match size \"lg\"}}lg{{else}}default{{/match}}{{/match}}\">\n  <div class=\"ghcn-author-stack__avatars\" aria-hidden=\"true\">\n    {{#if authors}}\n      {{#foreach authors}}\n        <span class=\"ghcn-author-stack__avatar{{#if ghostcnStyles.avatarClass}} {{ghostcnStyles.avatarClass}}{{/if}}\">\n          {{#if profile_image}}<img src=\"{{img_url profile_image size=\"xs\"}}\" alt=\"\" loading=\"lazy\" />{{else}}<span>{{name.[0]}}</span>{{/if}}\n        </span>\n      {{/foreach}}\n    {{else}}{{#primary_author}}\n      <span class=\"ghcn-author-stack__avatar{{#if ghostcnStyles.avatarClass}} {{ghostcnStyles.avatarClass}}{{/if}}\">\n        {{#if profile_image}}<img src=\"{{img_url profile_image size=\"xs\"}}\" alt=\"\" loading=\"lazy\" />{{else}}<span>{{name.[0]}}</span>{{/if}}\n      </span>\n    {{/primary_author}}{{/if}}\n  </div>\n  <div class=\"ghcn-author-stack__info\">\n    <div class=\"ghcn-author-stack__names{{#if ghostcnStyles.namesClass}} {{ghostcnStyles.namesClass}}{{/if}}\">\n      {{#if authors}}\n        {{#foreach authors}}<a href=\"{{url}}\">{{name}}</a>{{#unless @last}}<span class=\"ghcn-author-stack__sep\">, </span>{{/unless}}{{/foreach}}\n      {{else}}{{#primary_author}}\n        <a href=\"{{url}}\">{{name}}</a>\n      {{/primary_author}}{{/if}}\n    </div>\n    {{#unless hideMeta}}\n    <div class=\"ghcn-author-stack__meta{{#if ghostcnStyles.metaClass}} {{ghostcnStyles.metaClass}}{{/if}}\">\n      <time datetime=\"{{date format=\"YYYY-MM-DD\"}}\">{{date format=\"D MMM YYYY\"}}</time>\n      <span aria-hidden=\"true\">&bull;</span>\n      <span>{{reading_time}}</span>\n    </div>\n    {{/unless}}\n  </div>\n</div>\n{{/with}}"
+    },
+    {
+      "name": "author-stack.css",
+      "type": "style",
+      "target": "assets/css/components/author-stack.css",
+      "content": ".ghcn-author-stack { box-sizing: border-box; display: inline-flex; align-items: center; gap: 12px; color: var(--foreground); font-family: inherit; font-size: var(--ghcn-text-small, 14px); line-height: 1.35; }\n.ghcn-author-stack *, .ghcn-author-stack *::before, .ghcn-author-stack *::after { box-sizing: border-box; }\n.ghcn-author-stack__avatars { display: inline-flex; align-items: center; }\n.ghcn-author-stack__avatar { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 9999px; border: 2px solid var(--background); background: var(--secondary); color: var(--secondary-foreground); font-size: 13px; font-weight: 700; text-transform: uppercase; overflow: hidden; box-shadow: 0 0 0 1px var(--border); }\n.ghcn-author-stack__avatar + .ghcn-author-stack__avatar { margin-left: -10px; }\n.ghcn-author-stack__avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }\n.ghcn-author-stack:where([data-size=\"sm\"]) .ghcn-author-stack__avatar { width: 28px; height: 28px; font-size: 11px; }\n.ghcn-author-stack:where([data-size=\"sm\"]) .ghcn-author-stack__avatar + .ghcn-author-stack__avatar { margin-left: -8px; }\n.ghcn-author-stack:where([data-size=\"lg\"]) .ghcn-author-stack__avatar { width: 46px; height: 46px; font-size: 15px; }\n.ghcn-author-stack__info { display: grid; gap: 2px; min-width: 0; }\n.ghcn-author-stack__names { font-weight: 600; color: var(--foreground); }\n.ghcn-author-stack__names a { color: inherit; text-decoration: none; }\n.ghcn-author-stack__names a:hover { text-decoration: underline; text-underline-offset: 3px; }\n.ghcn-author-stack__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--muted-foreground); font-size: var(--ghcn-text-meta, 13px); }\n.ghcn-author-stack:where([data-variant=\"compact\"]) .ghcn-author-stack__info { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }\n.ghcn-author-stack:focus-visible, :where(.ghcn-author-stack) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }\n"
+    }
+  ],
+  "gscan": {
+    "rules_satisfied": [
+      "GS010-PJ-VALID"
+    ],
+    "notes": "Uses native Ghost content and site helpers."
+  },
+  "styleSlots": {
+    "class": [
+      ".ghcn-author-stack"
+    ],
+    "avatarClass": [
+      ".ghcn-author-stack__avatar"
+    ],
+    "namesClass": [
+      ".ghcn-author-stack__names"
+    ],
+    "metaClass": [
+      ".ghcn-author-stack__meta"
+    ]
+  }
+}

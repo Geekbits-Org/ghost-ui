@@ -1,0 +1,85 @@
+{
+  "name": "dropdown",
+  "type": "components:ui",
+  "description": "Accessible popover menu built on native details/summary with Escape and outside-click dismissal.",
+  "dependencies": [],
+  "ghost_version": ">=5.0.0",
+  "parameters": {
+    "variant": {
+      "description": "Trigger button treatment.",
+      "options": [
+        "default",
+        "outline",
+        "ghost"
+      ],
+      "default": "default"
+    },
+    "align": {
+      "description": "Menu horizontal alignment.",
+      "options": [
+        "start",
+        "end"
+      ],
+      "default": "start"
+    },
+    "label": {
+      "description": "Trigger button text.",
+      "default": "Menu"
+    },
+    "item1Label": {
+      "description": "First link label (or pass custom links in a partial block)."
+    },
+    "item1Href": {
+      "description": "First link URL."
+    },
+    "item2Label": {
+      "description": "Second link label."
+    },
+    "item2Href": {
+      "description": "Second link URL."
+    },
+    "item3Label": {
+      "description": "Third link label."
+    },
+    "item3Href": {
+      "description": "Third link URL."
+    }
+  },
+  "files": [
+    {
+      "name": "dropdown.hbs",
+      "type": "partial",
+      "target": "partials/components/dropdown.hbs",
+      "content": "{{!-- Styling parameters: class, triggerClass, menuClass --}}\n{{#with this as |ghostcnStyles|}}\n<details class=\"ghcn-dropdown{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-ghcn-dropdown data-variant=\"{{#match variant \"outline\"}}outline{{else}}{{#match variant \"ghost\"}}ghost{{else}}default{{/match}}{{/match}}\" data-align=\"{{#match align \"end\"}}end{{else}}start{{/match}}\">\n  <summary class=\"ghcn-dropdown__trigger{{#if ghostcnStyles.triggerClass}} {{ghostcnStyles.triggerClass}}{{/if}}\">\n    <span>{{#if label}}{{label}}{{else}}Menu{{/if}}</span>\n    <svg class=\"ghcn-dropdown__chevron\" aria-hidden=\"true\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m4 6 4 4 4-4\"/></svg>\n  </summary>\n  <div class=\"ghcn-dropdown__menu{{#if ghostcnStyles.menuClass}} {{ghostcnStyles.menuClass}}{{/if}}\" role=\"menu\">\n    {{#> @partial-block}}\n      {{#if item1Label}}<a class=\"ghcn-dropdown__item\" role=\"menuitem\" href=\"{{#if item1Href}}{{item1Href}}{{else}}#{{/if}}\">{{item1Label}}</a>{{/if}}\n      {{#if item2Label}}<a class=\"ghcn-dropdown__item\" role=\"menuitem\" href=\"{{#if item2Href}}{{item2Href}}{{else}}#{{/if}}\">{{item2Label}}</a>{{/if}}\n      {{#if item3Label}}<a class=\"ghcn-dropdown__item\" role=\"menuitem\" href=\"{{#if item3Href}}{{item3Href}}{{else}}#{{/if}}\">{{item3Label}}</a>{{/if}}\n    {{/@partial-block}}\n  </div>\n</details>\n{{/with}}"
+    },
+    {
+      "name": "dropdown.css",
+      "type": "style",
+      "target": "assets/css/components/dropdown.css",
+      "content": ".ghcn-dropdown { box-sizing: border-box; font-family: inherit; font-size: var(--ghcn-text-body, 16px); line-height: 1.5; color: var(--foreground); }\n.ghcn-dropdown *, .ghcn-dropdown *::before, .ghcn-dropdown *::after { box-sizing: border-box; }\n.ghcn-dropdown:focus-visible, :where(.ghcn-dropdown) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }\n.ghcn-dropdown { position: relative; display: inline-block; }\n.ghcn-dropdown__trigger { display: inline-flex; align-items: center; gap: 6px; min-height: var(--ghcn-control-height, 40px); padding: var(--ghcn-control-padding, 8px 14px); border: 1px solid var(--border); border-radius: var(--ghcn-control-radius, var(--radius, 8px)); background: var(--card); color: var(--foreground); font-size: var(--ghcn-text-small, 14px); font-weight: 600; list-style: none; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; }\n.ghcn-dropdown__trigger::-webkit-details-marker { display: none; }\n.ghcn-dropdown__trigger:hover { background: var(--muted); }\n.ghcn-dropdown:where([data-variant=\"outline\"]) .ghcn-dropdown__trigger { background: transparent; }\n.ghcn-dropdown:where([data-variant=\"ghost\"]) .ghcn-dropdown__trigger { background: transparent; border-color: transparent; }\n.ghcn-dropdown:where([data-variant=\"ghost\"]) .ghcn-dropdown__trigger:hover { background: var(--muted); }\n.ghcn-dropdown__chevron { color: var(--muted-foreground); transition: transform 160ms ease; }\n.ghcn-dropdown[open] > .ghcn-dropdown__trigger .ghcn-dropdown__chevron { transform: rotate(180deg); }\n.ghcn-dropdown__menu { box-sizing: border-box; min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--border, #e4e4e7); border-radius: var(--ghcn-panel-radius, min(var(--radius, 8px), 24px)); background: var(--card, #fff); color: var(--card-foreground, #09090b); position: absolute; top: calc(100% + 6px); left: 0; z-index: 40; min-width: 190px; padding: 6px; background: var(--popover); color: var(--popover-foreground); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14); display: grid; gap: 2px; }\n.ghcn-dropdown:where([data-align=\"end\"]) .ghcn-dropdown__menu { left: auto; right: 0; }\n.ghcn-dropdown__item { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: calc(var(--ghcn-control-radius, var(--radius, 8px)) - 2px); color: var(--popover-foreground); font-size: var(--ghcn-text-small, 14px); font-weight: 500; text-decoration: none; transition: background-color 120ms ease; }\n.ghcn-dropdown__item:hover { background: var(--muted); }\n@media (prefers-reduced-motion: reduce) { .ghcn-dropdown__trigger, .ghcn-dropdown__chevron, .ghcn-dropdown__item { transition: none; } }\n"
+    },
+    {
+      "name": "dropdown.js",
+      "type": "js",
+      "target": "assets/js/components/dropdown.js",
+      "content": "/* ghostcn dropdown: closes native <details> menus on Escape or outside click. */\n(() => {\n  if (document.documentElement.dataset.ghcnDropdownInit) return;\n  document.documentElement.dataset.ghcnDropdownInit = 'true';\n  document.addEventListener('click', event => {\n    document.querySelectorAll('details[data-ghcn-dropdown][open]').forEach(menu => {\n      if (!menu.contains(event.target)) menu.open = false;\n    });\n  });\n  document.addEventListener('keydown', event => {\n    if (event.key !== 'Escape') return;\n    document.querySelectorAll('details[data-ghcn-dropdown][open]').forEach(menu => {\n      menu.open = false;\n      menu.querySelector('summary')?.focus();\n    });\n  });\n})();"
+    }
+  ],
+  "gscan": {
+    "rules_satisfied": [
+      "GS010-PJ-VALID"
+    ],
+    "notes": "Self-contained Ghostcn UI primitive."
+  },
+  "styleSlots": {
+    "class": [
+      ".ghcn-dropdown"
+    ],
+    "triggerClass": [
+      ".ghcn-dropdown__trigger"
+    ],
+    "menuClass": [
+      ".ghcn-dropdown__menu"
+    ]
+  }
+}

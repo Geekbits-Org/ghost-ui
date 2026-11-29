@@ -1,0 +1,22 @@
+{{!-- Styling parameters: class, innerClass, navClass, socialClass --}}
+{{#with this as |ghostcnStyles|}}
+{{!-- Component: Site Footer | Usage: {{> "components/site-footer"}} --}}
+<footer class="ghcn-footer{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}">
+    <div class="ghcn-footer__inner{{#if ghostcnStyles.innerClass}} {{ghostcnStyles.innerClass}}{{/if}} ghcn-container">
+        <div class="ghcn-footer__brand">
+            <a href="{{@site.url}}">{{@site.title}}</a>
+            {{#if @site.description}}<p>{{@site.description}}</p>{{/if}}
+        </div>
+        <nav class="ghcn-footer__nav{{#if ghostcnStyles.navClass}} {{ghostcnStyles.navClass}}{{/if}}" aria-label="Footer navigation">{{navigation type="secondary"}}</nav>
+        <div class="ghcn-footer__social{{#if ghostcnStyles.socialClass}} {{ghostcnStyles.socialClass}}{{/if}}">
+            {{#if @site.facebook}}<a href="{{social_url type="facebook"}}" target="_blank" rel="noopener">Facebook</a>{{/if}}
+            {{#if @site.twitter}}<a href="{{social_url type="twitter"}}" target="_blank" rel="noopener">X</a>{{/if}}
+            <a href="{{#match @site.url "/"}}/rss/{{else}}{{@site.url}}/rss/{{/match}}">RSS</a>
+        </div>
+    </div>
+    <div class="ghcn-footer__legal ghcn-container">
+        <span>&copy; {{date format="YYYY"}} {{@site.title}}</span>
+        <span>Published with <a href="https://ghost.org" target="_blank" rel="noopener">Ghost</a></span>
+    </div>
+</footer>
+{{/with}}

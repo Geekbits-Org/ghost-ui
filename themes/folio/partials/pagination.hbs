@@ -1,0 +1,16 @@
+{{!-- Styling parameters: class, buttonClass, statusClass --}}
+{{#with this as |ghostcnStyles|}}
+{{#if prev}}
+<nav class="ghcn-pagination{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" aria-label="Pagination">
+    <div class="ghcn-pagination__side"><a class="ghcn-button{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-button--outline" href="{{page_url prev}}" rel="prev"><span aria-hidden="true">&larr;</span> Newer</a></div>
+    <span class="ghcn-pagination__status{{#if ghostcnStyles.statusClass}} {{ghostcnStyles.statusClass}}{{/if}}">Page <strong>{{page}}</strong> of <strong>{{pages}}</strong></span>
+    <div class="ghcn-pagination__side ghcn-pagination__side--end">{{#if next}}<a class="ghcn-button{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-button--outline" href="{{page_url next}}" rel="next">Older <span aria-hidden="true">&rarr;</span></a>{{/if}}</div>
+</nav>
+{{else}}{{#if next}}
+<nav class="ghcn-pagination{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" aria-label="Pagination">
+    <div class="ghcn-pagination__side"></div>
+    <span class="ghcn-pagination__status{{#if ghostcnStyles.statusClass}} {{ghostcnStyles.statusClass}}{{/if}}">Page <strong>{{page}}</strong> of <strong>{{pages}}</strong></span>
+    <div class="ghcn-pagination__side ghcn-pagination__side--end"><a class="ghcn-button{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-button--outline" href="{{page_url next}}" rel="next">Older <span aria-hidden="true">&rarr;</span></a></div>
+</nav>
+{{/if}}{{/if}}
+{{/with}}

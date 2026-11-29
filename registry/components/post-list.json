@@ -1,0 +1,62 @@
+{
+  "name": "post-list",
+  "type": "components:content",
+  "description": "Compact editorial post list for newsletter archives, feeds, and sidebars.",
+  "dependencies": [],
+  "ghost_version": ">=5.0.0",
+  "parameters": {
+    "variant": {
+      "description": "Feed layout treatment.",
+      "options": [
+        "default",
+        "compact",
+        "bordered",
+        "minimal"
+      ],
+      "default": "default"
+    },
+    "heading": {
+      "description": "Optional section heading."
+    },
+    "showImage": {
+      "description": "Boolean. Show feature image thumbnails beside each post."
+    },
+    "emptyText": {
+      "description": "Optional message when no posts are available."
+    }
+  },
+  "files": [
+    {
+      "name": "post-list.hbs",
+      "type": "partial",
+      "target": "partials/components/post-list.hbs",
+      "content": "{{!-- Styling parameters: class, titleClass, itemClass, postTitleClass --}}\n{{#with this as |ghostcnStyles|}}\n{{#if posts}}\n<section class=\"ghcn-post-list{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-variant=\"{{#match variant \"compact\"}}compact{{else}}{{#match variant \"bordered\"}}bordered{{else}}{{#match variant \"minimal\"}}minimal{{else}}default{{/match}}{{/match}}{{/match}}\" aria-label=\"{{#if heading}}{{heading}}{{else}}Posts{{/if}}\">\n  {{#if heading}}<h2 class=\"ghcn-post-list__heading{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}\">{{heading}}</h2>{{/if}}\n  <div class=\"ghcn-post-list__items\">\n    {{#foreach posts}}\n    <article class=\"ghcn-post-list__item{{#if ghostcnStyles.itemClass}} {{ghostcnStyles.itemClass}}{{/if}}\">\n      {{#if ghostcnStyles.showImage}}{{#if feature_image}}\n      <a class=\"ghcn-post-list__thumb\" href=\"{{url}}\" tabindex=\"-1\" aria-hidden=\"true\">\n        <img src=\"{{img_url feature_image size=\"s\"}}\" alt=\"\" loading=\"lazy\" />\n      </a>\n      {{/if}}{{/if}}\n      <div class=\"ghcn-post-list__body\">\n        <div class=\"ghcn-post-list__meta\">\n          <time datetime=\"{{date format=\"YYYY-MM-DD\"}}\">{{date format=\"D MMM YYYY\"}}</time>\n          {{#if primary_tag}}<span aria-hidden=\"true\">&bull;</span><a class=\"ghcn-post-list__tag\" href=\"{{primary_tag.url}}\">{{primary_tag.name}}</a>{{/if}}\n          <span aria-hidden=\"true\">&bull;</span>\n          <span>{{reading_time}}</span>\n        </div>\n        <h3 class=\"ghcn-post-list__title{{#if ghostcnStyles.postTitleClass}} {{ghostcnStyles.postTitleClass}}{{/if}}\"><a href=\"{{url}}\">{{title}}</a></h3>\n        {{#if excerpt}}<p class=\"ghcn-post-list__excerpt\">{{excerpt words=\"24\"}}</p>{{/if}}\n      </div>\n      <a class=\"ghcn-post-list__arrow\" href=\"{{url}}\" tabindex=\"-1\" aria-hidden=\"true\">&rarr;</a>\n    </article>\n    {{/foreach}}\n  </div>\n</section>\n{{else}}{{#if emptyText}}<section class=\"ghcn-post-list{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\"><p class=\"ghcn-post-list__empty\">{{emptyText}}</p></section>{{/if}}{{/if}}\n{{/with}}"
+    },
+    {
+      "name": "post-list.css",
+      "type": "style",
+      "target": "assets/css/components/post-list.css",
+      "content": ".ghcn-post-list { box-sizing: border-box; min-width: 0; margin-block: var(--ghcn-section-space, clamp(24px, 4vw, 48px)); font-family: inherit; font-size: var(--ghcn-text-body, 16px); line-height: 1.5; color: var(--foreground); width: min(100% - 32px, 820px); margin-inline: auto; }\n.ghcn-post-list *, .ghcn-post-list *::before, .ghcn-post-list *::after { box-sizing: border-box; }\n.ghcn-post-list__heading { font-size: var(--ghcn-title-section, clamp(24px, 3vw, 32px)); font-weight: 700; line-height: 1.18; letter-spacing: -.035em; text-wrap: balance; margin: 0 0 var(--ghcn-section-gap, 20px); }\n.ghcn-post-list__items { display: grid; }\n.ghcn-post-list__item { display: flex; align-items: flex-start; gap: 18px; padding-block: 20px; border-bottom: 1px solid var(--border); transition: background-color 150ms ease, border-color 150ms ease; }\n.ghcn-post-list__item:first-child { border-top: 1px solid var(--border); }\n.ghcn-post-list__thumb { flex: 0 0 112px; aspect-ratio: 16 / 10; border-radius: var(--ghcn-control-radius, var(--radius, 8px)); overflow: hidden; background: var(--muted); border: 1px solid var(--border); }\n.ghcn-post-list__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }\n.ghcn-post-list__body { min-width: 0; flex: 1; }\n.ghcn-post-list__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; color: var(--muted-foreground); font-size: var(--ghcn-text-meta, 13px); font-variant-numeric: tabular-nums; }\n.ghcn-post-list__tag { color: var(--foreground); font-weight: 600; text-decoration: none; }\n.ghcn-post-list__tag:hover { text-decoration: underline; text-underline-offset: 3px; }\n.ghcn-post-list__title { font-size: var(--ghcn-title-card, 20px); font-weight: 650; line-height: 1.3; letter-spacing: -.025em; color: inherit; margin: 0; }\n.ghcn-post-list__title a { color: inherit; text-decoration: none; }\n.ghcn-post-list__title a:hover { text-decoration: underline; text-underline-offset: 3px; }\n.ghcn-post-list__excerpt { margin: 6px 0 0; color: var(--muted-foreground); font-size: var(--ghcn-text-small, 14px); line-height: 1.55; }\n.ghcn-post-list__arrow { flex: 0 0 auto; align-self: center; color: var(--muted-foreground); text-decoration: none; font-size: 18px; transition: transform 160ms ease, color 160ms ease; }\n.ghcn-post-list__item:hover .ghcn-post-list__arrow { transform: translateX(3px); color: var(--foreground); }\n.ghcn-post-list__empty { color: var(--muted-foreground); }\n\n/* Compact: hide excerpts and tighten row rhythm */\n.ghcn-post-list:where([data-variant=\"compact\"]) .ghcn-post-list__item { padding-block: 13px; align-items: center; }\n.ghcn-post-list:where([data-variant=\"compact\"]) .ghcn-post-list__excerpt { display: none; }\n.ghcn-post-list:where([data-variant=\"compact\"]) .ghcn-post-list__title { font-size: 16px; }\n\n/* Bordered: individual elevated surface rows */\n.ghcn-post-list:where([data-variant=\"bordered\"]) .ghcn-post-list__items { gap: 12px; }\n.ghcn-post-list:where([data-variant=\"bordered\"]) .ghcn-post-list__item { box-sizing: border-box; min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--border, #e4e4e7); border-radius: var(--ghcn-panel-radius, min(var(--radius, 8px), 24px)); background: var(--card, #fff); color: var(--card-foreground, #09090b); padding: 18px 20px; }\n.ghcn-post-list:where([data-variant=\"bordered\"]) .ghcn-post-list__item:hover { border-color: color-mix(in srgb, var(--foreground) 22%, var(--border)); }\n\n/* Minimal: clean date-left archive layout without arrows */\n.ghcn-post-list:where([data-variant=\"minimal\"]) .ghcn-post-list__excerpt,\n.ghcn-post-list:where([data-variant=\"minimal\"]) .ghcn-post-list__arrow { display: none; }\n.ghcn-post-list:where([data-variant=\"minimal\"]) .ghcn-post-list__item { padding-block: 12px; border-color: color-mix(in srgb, var(--border) 60%, transparent); }\n\n@media (max-width: 560px) {\n  .ghcn-post-list__thumb { flex-basis: 84px; }\n  .ghcn-post-list__arrow { display: none; }\n}\n.ghcn-post-list:focus-visible, :where(.ghcn-post-list) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) { .ghcn-post-list__item, .ghcn-post-list__arrow { transition: none; transform: none; } }\n"
+    }
+  ],
+  "gscan": {
+    "rules_satisfied": [
+      "GS010-PJ-VALID"
+    ],
+    "notes": "Uses native Ghost content and site helpers."
+  },
+  "styleSlots": {
+    "class": [
+      ".ghcn-post-list"
+    ],
+    "titleClass": [
+      ".ghcn-post-list__heading"
+    ],
+    "itemClass": [
+      ".ghcn-post-list__item"
+    ],
+    "postTitleClass": [
+      ".ghcn-post-list__title"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{{!< default}}
+
+{{#page}}
+{{> "components/archive-header"
+    eyebrow="Account"
+    heading=title
+    description=custom_excerpt
+}}
+{{/page}}
+
+<div class="folio-container folio-account-wrap">
+    {{> "components/account-card" variant="default"}}
+</div>
+
+{{> "components/separator" variant="ornament"}}
+
+{{> "components/faq-section"
+    variant="bordered"
+    heading="Account help"
+    description="Need to update your card, change billing interval, or adjust email newsletters?"
+}}

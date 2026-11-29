@@ -28,16 +28,19 @@ const related = component('related-posts', 'Related reading from the same primar
 {{#get "posts" filter="id:-{{id}}" limit="3" include="tags,authors"}}${relatedBody}{{/get}}
 {{/if}}`, `
 .ghcn-related { ${section} }
-.ghcn-related__title { ${sectionTitle} margin: 0 0 ${token('section-gap')}; }
-.ghcn-related__grid { ${grid()} }
-.ghcn-related__card { ${surface} overflow: hidden; }
-.ghcn-related__image-link { display: block; aspect-ratio: 16/9; overflow: hidden; }
-.ghcn-related__image { display: block; width: 100%; height: 100%; object-fit: cover; }
-.ghcn-related__content { padding: ${token('panel-padding')}; }
-.ghcn-related__card-title { ${cardTitle} margin: 0 0 8px; }
-.ghcn-related__card-title a { color: inherit; text-decoration: none; }
-.ghcn-related__card-title a:hover { text-decoration: underline; }
-.ghcn-related__description { color: var(--muted-foreground); font-size: ${token('text-small')}; margin: 0; }
+.ghcn-related__title { ${sectionTitle} margin: 0 0 24px; }
+.ghcn-related__grid { display: grid; grid-template-columns: 1fr; gap: 32px 28px; }
+@media (min-width: 640px) { .ghcn-related__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 980px) { .ghcn-related__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ghcn-related__card { box-sizing: border-box; min-width: 0; background: transparent; color: var(--foreground); display: flex; flex-direction: column; gap: 14px; }
+.ghcn-related__image-link { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: calc(${token('panel-radius')} + 4px); border: 1px solid color-mix(in srgb, var(--border) 75%, transparent); background: var(--muted); }
+.ghcn-related__image { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1); }
+.ghcn-related__card:hover .ghcn-related__image { transform: scale(1.03); }
+.ghcn-related__content { padding: 0 2px; }
+.ghcn-related__card-title { ${cardTitle} margin: 0 0 6px; line-height: 1.3; }
+.ghcn-related__card-title a { color: inherit; text-decoration: none; transition: opacity 150ms ease; }
+.ghcn-related__card-title a:hover { opacity: 0.78; }
+.ghcn-related__description { color: var(--muted-foreground); font-size: 14.5px; line-height: 1.55; margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .ghcn-related a:focus-visible { ${focus} }
 `, { class: ['ghcn-related'], titleClass: ['ghcn-related__title'], gridClass: ['ghcn-related__grid'], cardClass: ['ghcn-related__card'], cardTitleClass: ['ghcn-related__card-title'], imageClass: ['ghcn-related__image'], contentClass: ['ghcn-related__content'], descriptionClass: ['ghcn-related__description'] }, [], {}, {
   heading: { description: 'Optional section heading override.', default: 'Keep reading' }

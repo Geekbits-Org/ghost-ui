@@ -1,0 +1,33 @@
+{{!-- Styling parameters: class, titleClass, gridClass, cardClass, cardTitleClass, imageClass, contentClass, descriptionClass --}}
+{{#with this as |ghostcnStyles|}}
+{{!-- Use inside {{#post}}. heading overrides the section title. Empty results render nothing. --}}
+{{#if primary_tag}}
+{{#get "posts" filter="id:-{{id}}+tag:{{primary_tag.slug}}" limit="3" include="tags,authors"}}{{#if posts}}
+<section class="ghcn-related{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" aria-label="Related posts">
+  <h2 class="ghcn-related__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">{{#if ghostcnStyles.heading}}{{ghostcnStyles.heading}}{{else}}Keep reading{{/if}}</h2>
+  <div class="ghcn-related__grid{{#if ghostcnStyles.gridClass}} {{ghostcnStyles.gridClass}}{{/if}}">
+    {{#foreach posts}}
+    <article class="ghcn-related__card{{#if ghostcnStyles.cardClass}} {{ghostcnStyles.cardClass}}{{/if}}">
+      {{#if feature_image}}<a class="ghcn-related__image-link" href="{{url}}" tabindex="-1" aria-hidden="true"><img class="ghcn-related__image{{#if ghostcnStyles.imageClass}} {{ghostcnStyles.imageClass}}{{/if}}" src="{{img_url feature_image size="m"}}" alt="" loading="lazy" /></a>{{/if}}
+      <div class="ghcn-related__content{{#if ghostcnStyles.contentClass}} {{ghostcnStyles.contentClass}}{{/if}}"><h3 class="ghcn-related__card-title{{#if ghostcnStyles.cardTitleClass}} {{ghostcnStyles.cardTitleClass}}{{/if}}"><a href="{{url}}">{{title}}</a></h3><p class="ghcn-related__description{{#if ghostcnStyles.descriptionClass}} {{ghostcnStyles.descriptionClass}}{{/if}}">{{excerpt words="20"}}</p></div>
+    </article>
+    {{/foreach}}
+  </div>
+</section>
+{{/if}}{{/get}}
+{{else}}
+{{#get "posts" filter="id:-{{id}}" limit="3" include="tags,authors"}}{{#if posts}}
+<section class="ghcn-related{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" aria-label="Related posts">
+  <h2 class="ghcn-related__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">{{#if ghostcnStyles.heading}}{{ghostcnStyles.heading}}{{else}}Keep reading{{/if}}</h2>
+  <div class="ghcn-related__grid{{#if ghostcnStyles.gridClass}} {{ghostcnStyles.gridClass}}{{/if}}">
+    {{#foreach posts}}
+    <article class="ghcn-related__card{{#if ghostcnStyles.cardClass}} {{ghostcnStyles.cardClass}}{{/if}}">
+      {{#if feature_image}}<a class="ghcn-related__image-link" href="{{url}}" tabindex="-1" aria-hidden="true"><img class="ghcn-related__image{{#if ghostcnStyles.imageClass}} {{ghostcnStyles.imageClass}}{{/if}}" src="{{img_url feature_image size="m"}}" alt="" loading="lazy" /></a>{{/if}}
+      <div class="ghcn-related__content{{#if ghostcnStyles.contentClass}} {{ghostcnStyles.contentClass}}{{/if}}"><h3 class="ghcn-related__card-title{{#if ghostcnStyles.cardTitleClass}} {{ghostcnStyles.cardTitleClass}}{{/if}}"><a href="{{url}}">{{title}}</a></h3><p class="ghcn-related__description{{#if ghostcnStyles.descriptionClass}} {{ghostcnStyles.descriptionClass}}{{/if}}">{{excerpt words="20"}}</p></div>
+    </article>
+    {{/foreach}}
+  </div>
+</section>
+{{/if}}{{/get}}
+{{/if}}
+{{/with}}

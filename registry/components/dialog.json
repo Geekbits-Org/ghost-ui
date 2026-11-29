@@ -1,0 +1,83 @@
+{
+  "name": "dialog",
+  "type": "components:ui",
+  "description": "Accessible native HTML dialog modal with backdrop click, Escape key close, and customizable content.",
+  "dependencies": [],
+  "ghost_version": ">=5.0.0",
+  "parameters": {
+    "variant": {
+      "description": "Dialog layout style.",
+      "options": [
+        "default",
+        "centered",
+        "sheet"
+      ],
+      "default": "default"
+    },
+    "triggerText": {
+      "description": "Label for the trigger button.",
+      "default": "Open dialog"
+    },
+    "heading": {
+      "description": "Dialog heading."
+    },
+    "description": {
+      "description": "Short subtitle under the heading."
+    },
+    "body": {
+      "description": "Escaped text body when not called as a partial block."
+    },
+    "actionText": {
+      "description": "Optional primary action label in the footer."
+    },
+    "actionHref": {
+      "description": "Optional trusted URL for the primary action."
+    },
+    "dataPortal": {
+      "description": "Optional Ghost Portal trigger for the primary action link."
+    }
+  },
+  "files": [
+    {
+      "name": "dialog.hbs",
+      "type": "partial",
+      "target": "partials/components/dialog.hbs",
+      "content": "{{!-- Styling parameters: class, triggerClass, surfaceClass, titleClass, contentClass --}}\n{{#with this as |ghostcnStyles|}}\n<div class=\"ghcn-dialog-root{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-ghcn-dialog data-variant=\"{{#match variant \"centered\"}}centered{{else}}{{#match variant \"sheet\"}}sheet{{else}}default{{/match}}{{/match}}\">\n  <button type=\"button\" class=\"ghcn-dialog__trigger{{#if ghostcnStyles.triggerClass}} {{ghostcnStyles.triggerClass}}{{/if}} ghcn-button ghcn-button--outline\" data-dialog-open>{{#if triggerText}}{{triggerText}}{{else}}Open dialog{{/if}}</button>\n  <dialog class=\"ghcn-dialog\" aria-label=\"{{#if heading}}{{heading}}{{else}}Dialog{{/if}}\">\n    <div class=\"ghcn-dialog__surface{{#if ghostcnStyles.surfaceClass}} {{ghostcnStyles.surfaceClass}}{{/if}}\">\n      <div class=\"ghcn-dialog__header\">\n        <div class=\"ghcn-dialog__headings\">\n          {{#if heading}}<h3 class=\"ghcn-dialog__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}\">{{heading}}</h3>{{/if}}\n          {{#if description}}<p class=\"ghcn-dialog__description\">{{description}}</p>{{/if}}\n        </div>\n        <button type=\"button\" class=\"ghcn-dialog__close\" data-dialog-close aria-label=\"Close dialog\">\n          <svg aria-hidden=\"true\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"><path d=\"M4 4l8 8M12 4l-8 8\"/></svg>\n        </button>\n      </div>\n      <div class=\"ghcn-dialog__content{{#if ghostcnStyles.contentClass}} {{ghostcnStyles.contentClass}}{{/if}}\">{{#> @partial-block}}{{#if body}}<p>{{body}}</p>{{/if}}{{/@partial-block}}</div>\n      {{#if actionText}}\n      <div class=\"ghcn-dialog__footer\">\n        <button type=\"button\" class=\"ghcn-button ghcn-button--outline\" data-dialog-close>Cancel</button>\n        {{#if actionHref}}<a class=\"ghcn-button\" href=\"{{actionHref}}\"{{#if dataPortal}} data-portal=\"{{dataPortal}}\"{{/if}}>{{actionText}}</a>{{else}}<button type=\"button\" class=\"ghcn-button\" data-dialog-close>{{actionText}}</button>{{/if}}\n      </div>\n      {{/if}}\n    </div>\n  </dialog>\n</div>\n{{/with}}"
+    },
+    {
+      "name": "dialog.css",
+      "type": "style",
+      "target": "assets/css/components/dialog.css",
+      "content": ".ghcn-dialog-root { box-sizing: border-box; font-family: inherit; font-size: var(--ghcn-text-body, 16px); line-height: 1.5; color: var(--foreground); }\n.ghcn-dialog-root *, .ghcn-dialog-root *::before, .ghcn-dialog-root *::after { box-sizing: border-box; }\n.ghcn-dialog-root:focus-visible, :where(.ghcn-dialog-root) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }\n.ghcn-dialog-root { display: inline-block; }\n.ghcn-dialog { padding: 0; border: 0; background: transparent; color: var(--card-foreground); max-width: min(100% - 32px, 480px); width: 100%; overflow: visible; }\n.ghcn-dialog::backdrop { background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(2px); }\n.ghcn-dialog__surface { box-sizing: border-box; min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--border, #e4e4e7); border-radius: var(--ghcn-panel-radius, min(var(--radius, 8px), 24px)); background: var(--card, #fff); color: var(--card-foreground, #09090b); padding: var(--ghcn-panel-padding, clamp(16px, 3vw, 24px)); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22); }\n.ghcn-dialog-root:where([data-variant=\"centered\"]) .ghcn-dialog__surface { text-align: center; }\n.ghcn-dialog-root:where([data-variant=\"centered\"]) .ghcn-dialog__header { justify-content: center; position: relative; }\n.ghcn-dialog-root:where([data-variant=\"centered\"]) .ghcn-dialog__close { position: absolute; right: 0; top: 0; }\n.ghcn-dialog-root:where([data-variant=\"centered\"]) .ghcn-dialog__footer { justify-content: center; }\n.ghcn-dialog-root:where([data-variant=\"sheet\"]) .ghcn-dialog { margin: auto 0 0 auto; max-width: min(100%, 420px); height: 100%; max-height: 100dvh; }\n.ghcn-dialog-root:where([data-variant=\"sheet\"]) .ghcn-dialog__surface { height: 100%; border-radius: 0; border-right: 0; border-block: 0; display: flex; flex-direction: column; }\n.ghcn-dialog__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }\n.ghcn-dialog__headings { min-width: 0; }\n.ghcn-dialog__title { font-size: var(--ghcn-title-card, 20px); font-weight: 650; line-height: 1.3; letter-spacing: -.025em; color: inherit; margin: 0; }\n.ghcn-dialog__description { margin: 4px 0 0; color: var(--muted-foreground); font-size: var(--ghcn-text-small, 14px); }\n.ghcn-dialog__close { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex: 0 0 auto; border: 1px solid transparent; border-radius: var(--ghcn-control-radius, var(--radius, 8px)); background: transparent; color: var(--muted-foreground); cursor: pointer; }\n.ghcn-dialog__close:hover { background: var(--muted); color: var(--foreground); }\n.ghcn-dialog__content { font-size: var(--ghcn-text-small, 14px); color: var(--muted-foreground); }\n.ghcn-dialog__content:empty { display: none; }\n.ghcn-dialog__content > :first-child { margin-top: 0; }\n.ghcn-dialog__content > :last-child { margin-bottom: 0; }\n.ghcn-dialog__footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }\n"
+    },
+    {
+      "name": "dialog.js",
+      "type": "js",
+      "target": "assets/js/components/dialog.js",
+      "content": "/* ghostcn dialog: native HTML <dialog> modal with backdrop click and Escape support. */\n(() => {\n  function init() {\n    document.querySelectorAll('[data-ghcn-dialog]').forEach(wrapper => {\n      if (wrapper.dataset.ghcnDialogReady) return;\n      const modal = wrapper.querySelector('dialog');\n      const openBtn = wrapper.querySelector('[data-dialog-open]');\n      if (!modal || !openBtn) return;\n      wrapper.dataset.ghcnDialogReady = 'true';\n      openBtn.addEventListener('click', () => {\n        if (typeof modal.showModal === 'function') modal.showModal();\n        else modal.setAttribute('open', '');\n      });\n      wrapper.querySelectorAll('[data-dialog-close]').forEach(btn => {\n        btn.addEventListener('click', () => modal.close());\n      });\n      modal.addEventListener('click', event => {\n        if (event.target === modal) modal.close();\n      });\n    });\n  }\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });\n  else init();\n})();"
+    }
+  ],
+  "gscan": {
+    "rules_satisfied": [
+      "GS010-PJ-VALID"
+    ],
+    "notes": "Self-contained Ghostcn UI primitive."
+  },
+  "styleSlots": {
+    "class": [
+      ".ghcn-dialog-root"
+    ],
+    "triggerClass": [
+      ".ghcn-dialog__trigger"
+    ],
+    "surfaceClass": [
+      ".ghcn-dialog__surface"
+    ],
+    "titleClass": [
+      ".ghcn-dialog__title"
+    ],
+    "contentClass": [
+      ".ghcn-dialog__content"
+    ]
+  }
+}

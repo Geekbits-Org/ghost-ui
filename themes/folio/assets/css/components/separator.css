@@ -1,0 +1,15 @@
+@layer theme, base, components, utilities;
+@layer components {
+.ghcn-separator { box-sizing: border-box; font-family: inherit; font-size: var(--ghcn-text-body, 16px); line-height: 1.5; color: var(--foreground); }
+.ghcn-separator *, .ghcn-separator *::before, .ghcn-separator *::after { box-sizing: border-box; }
+.ghcn-separator:focus-visible, :where(.ghcn-separator) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }
+.ghcn-separator { margin-block: 28px; width: 100%; }
+hr.ghcn-separator { height: 0; border: 0; border-top: 1px solid var(--border); }
+hr.ghcn-separator:where([data-variant="dashed"]) { border-top-style: dashed; }
+hr.ghcn-separator:where([data-variant="ornament"]) { border-top: 0; text-align: center; height: auto; overflow: visible; }
+hr.ghcn-separator:where([data-variant="ornament"])::before { content: "· · ·"; color: var(--muted-foreground); letter-spacing: 0.5em; font-size: 16px; }
+div.ghcn-separator { display: flex; align-items: center; gap: 14px; }
+.ghcn-separator__line { flex: 1; height: 1px; background: var(--border); }
+.ghcn-separator__label { color: var(--muted-foreground); font-size: var(--ghcn-text-meta, 13px); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+
+}

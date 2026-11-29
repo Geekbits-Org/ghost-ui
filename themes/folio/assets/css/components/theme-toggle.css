@@ -1,0 +1,22 @@
+@layer theme, base, components, utilities;
+@layer components {
+.ghcn-theme-toggle { box-sizing: border-box; display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: 9999px; background: var(--secondary); color: var(--foreground); font-family: inherit; font-size: var(--ghcn-text-small, 14px); line-height: 1; }
+.ghcn-theme-toggle *, .ghcn-theme-toggle *::before, .ghcn-theme-toggle *::after { box-sizing: border-box; }
+.ghcn-theme-toggle:where([data-variant="compact"]), .ghcn-theme-toggle:where([data-variant="outline"]) { padding: 0; background: transparent; border-color: transparent; }
+.ghcn-theme-toggle__btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 32px; height: 32px; padding: 0 8px; border: 1px solid transparent; border-radius: 9999px; background: transparent; color: var(--muted-foreground); font: inherit; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; }
+.ghcn-theme-toggle:where([data-size="sm"]) .ghcn-theme-toggle__btn { min-width: 28px; height: 28px; padding: 0 6px; font-size: 12px; }
+.ghcn-theme-toggle:where([data-size="lg"]) .ghcn-theme-toggle__btn { min-width: 38px; height: 38px; padding: 0 12px; font-size: 15px; }
+.ghcn-theme-toggle__btn:hover { color: var(--foreground); }
+.ghcn-theme-toggle__btn[aria-pressed="true"] { background: var(--background); color: var(--foreground); border-color: var(--border); box-shadow: 0 1px 2px #0001; }
+.ghcn-theme-toggle:where([data-variant="compact"]) .ghcn-theme-toggle__btn--cycle,
+.ghcn-theme-toggle:where([data-variant="outline"]) .ghcn-theme-toggle__btn--cycle { border-color: var(--border); background: var(--card); color: var(--foreground); border-radius: var(--ghcn-control-radius, var(--radius, 8px)); padding: 0 10px; }
+.ghcn-theme-toggle:where([data-variant="compact"]) .ghcn-theme-toggle__btn--cycle { padding: 0; }
+.ghcn-theme-toggle:where([data-variant="compact"]) .ghcn-theme-toggle__btn--cycle:hover,
+.ghcn-theme-toggle:where([data-variant="outline"]) .ghcn-theme-toggle__btn--cycle:hover { background: var(--muted); }
+.ghcn-theme-toggle__btn--cycle .ghcn-theme-toggle__moon { display: none; }
+.ghcn-theme-toggle[data-resolved="dark"] .ghcn-theme-toggle__btn--cycle .ghcn-theme-toggle__sun { display: none; }
+.ghcn-theme-toggle[data-resolved="dark"] .ghcn-theme-toggle__btn--cycle .ghcn-theme-toggle__moon { display: block; }
+.ghcn-theme-toggle:focus-visible, :where(.ghcn-theme-toggle) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ghcn-theme-toggle__btn { transition: none; } }
+
+}

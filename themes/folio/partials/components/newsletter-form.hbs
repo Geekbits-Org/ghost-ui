@@ -1,0 +1,55 @@
+{{!-- Styling parameters: class, titleClass, descriptionClass, formClass, inputClass, buttonClass --}}
+{{#with this as |ghostcnStyles|}}
+{{!--
+  Component: Newsletter Form
+  Usage: {{> "components/newsletter-form" title="Subscribe to our newsletter" description="Get the latest posts delivered right to your inbox."}}
+--}}
+{{#if @site.members_enabled}}
+{{#unless @site.members_invite_only}}
+{{#if @site.allow_self_signup}}
+{{#unless @member}}
+<section class="gh-newsletter-form{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}">
+    <div class="gh-newsletter-heading">
+        <h3 class="gh-newsletter-title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">
+            {{#if title}}{{title}}{{else}}Subscribe to our newsletter{{/if}}
+        </h3>
+        <p class="gh-newsletter-desc{{#if ghostcnStyles.descriptionClass}} {{ghostcnStyles.descriptionClass}}{{/if}}">
+            {{#if description}}{{description}}{{else}}Get the latest stories, news, and perspectives delivered directly to your inbox.{{/if}}
+        </p>
+    </div>
+
+    {{!-- Ghost native members form handling --}}
+    {{#if @site.portal_signup_checkbox_required}}
+    <a class="ghcn-button{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}" href="#/portal/signup" data-portal="signup">Subscribe</a>
+    {{else}}
+    <form data-members-form="subscribe" class="gh-newsletter-fields{{#if ghostcnStyles.formClass}} {{ghostcnStyles.formClass}}{{/if}}">
+        <input
+            data-members-email
+            type="email"
+            aria-label="Email address"
+            autocomplete="email"
+            required
+            placeholder="jamie@example.com"
+            class="gh-newsletter-input{{#if ghostcnStyles.inputClass}} {{ghostcnStyles.inputClass}}{{/if}}"
+        />
+        <button type="submit" class="gh-newsletter-btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}">
+            <span class="button-text">Subscribe</span>
+        </button>
+
+        {{!-- Ghost automatic states (hidden by default, shown via Ghost Portal JS) --}}
+        <div class="gh-newsletter-msg-success message-success" role="status" data-members-success>
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg>
+            <span>Check your inbox to confirm your subscription!</span>
+        </div>
+        <div class="gh-newsletter-msg-error message-error" role="alert" data-members-error>
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+            <span>Please enter a valid email address.</span>
+        </div>
+    </form>
+    {{/if}}
+</section>
+{{/unless}}
+{{/if}}
+{{/unless}}
+{{/if}}
+{{/with}}

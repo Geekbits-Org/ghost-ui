@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ghostcn.geekbits.dev/schema.json",
+  "style": "tailwind",
+  "theme": {
+    "baseColor": "doks",
+    "accentColor": "doks",
+    "radius": "0.625rem"
+  },
+  "aliases": {
+    "partials": "partials/components",
+    "styles": "assets/css/components",
+    "js": "assets/js/components"
+  },
+  "cssFile": "assets/css/ghostcn.css"
+}

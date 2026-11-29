@@ -1,0 +1,15 @@
+@layer theme, base, components, utilities;
+@layer components {
+.ghcn-mobile-dock { box-sizing: border-box; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: center; gap: 4px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--border); background: color-mix(in srgb, var(--background) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-family: inherit; }
+.ghcn-mobile-dock *, .ghcn-mobile-dock *::before, .ghcn-mobile-dock *::after { box-sizing: border-box; }
+@media (min-width: 768px) { .ghcn-mobile-dock:not([data-always-visible="true"]) { display: none; } }
+.ghcn-mobile-dock[data-always-visible="true"] { position: relative; left: auto; right: auto; bottom: auto; z-index: auto; width: min(100%, 420px); margin-inline: auto; }
+.ghcn-mobile-dock:where([data-variant="floating"]) { left: 12px; right: 12px; bottom: 12px; max-width: 420px; margin-inline: auto; border: 1px solid var(--border); border-radius: 9999px; padding: 6px 10px; box-shadow: 0 12px 30px rgba(0, 0, 0, .14); }
+.ghcn-mobile-dock:where([data-variant="floating"][data-always-visible="true"]) { left: auto; right: auto; bottom: auto; }
+.ghcn-mobile-dock:where([data-variant="minimal"]) { background: var(--background); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.ghcn-mobile-dock__item { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 46px; padding: 4px 6px; border: 0; border-radius: var(--ghcn-control-radius, var(--radius, 8px)); background: transparent; color: var(--muted-foreground); font: inherit; font-size: 11px; font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer; transition: color 150ms ease, background-color 150ms ease; }
+.ghcn-mobile-dock:where([data-variant="floating"]) .ghcn-mobile-dock__item { border-radius: 9999px; }
+.ghcn-mobile-dock__item:hover { color: var(--foreground); background: var(--secondary); }
+.ghcn-mobile-dock__item--accent { color: var(--primary); }
+.ghcn-mobile-dock:focus-visible, :where(.ghcn-mobile-dock) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }
+}

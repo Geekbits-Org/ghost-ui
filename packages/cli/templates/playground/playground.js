@@ -5,7 +5,7 @@ const viewport = document.querySelector('#viewport');
 const frameStage = document.querySelector('#frame-stage');
 const copyUsage = document.querySelector('#copy-usage');
 const controls = new Map();
-const booleanParams = new Set(['disabled', 'required', 'invalid', 'urgent', 'decorative', 'open', 'hideDismiss', 'showPublic']);
+const booleanParams = new Set(['disabled', 'required', 'invalid', 'urgent', 'decorative', 'open', 'hideDismiss', 'showPublic', 'checked', 'showSubscribe', 'showImage', 'hideMeta', 'showLabel', 'alwaysVisible', 'hideShortcut', 'hideRss', 'hideAll', 'showCounts', 'hideSearch']);
 let catalog = [], revision, busy = false, debounceTimer;
 const current = () => catalog.find(item => item.name === component.value);
 function render() {

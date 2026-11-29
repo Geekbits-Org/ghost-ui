@@ -1,0 +1,30 @@
+{{!-- Styling parameters: class, titleClass, gridClass, cardClass, contentClass --}}
+{{#with this as |ghostcnStyles|}}
+{{!-- Component: Featured Posts | Usage: {{> "components/featured-posts"}} --}}
+{{#get "posts" filter="featured:true" limit="3" include="authors,tags"}}
+{{#if posts}}
+<section class="ghcn-featured{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}} ghcn-container" aria-label="Featured posts">
+    <div class="ghcn-featured__heading">
+        <div><span class="ghcn-badge">Featured</span><h2 class="ghcn-featured__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">Editor’s picks</h2></div>
+        <a href="{{@site.url}}">View all posts <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="ghcn-featured__grid{{#if ghostcnStyles.gridClass}} {{ghostcnStyles.gridClass}}{{/if}}">
+        {{#foreach posts}}
+        <article class="ghcn-featured__card{{#if ghostcnStyles.cardClass}} {{ghostcnStyles.cardClass}}{{/if}}{{#has index="0"}} ghcn-featured__card--lead{{/has}}">
+            {{#if feature_image}}
+                <a class="ghcn-featured__image" href="{{url}}" tabindex="-1" aria-hidden="true">
+                    <img src="{{img_url feature_image size="l"}}" alt="" loading="{{#has index="0"}}eager{{else}}lazy{{/has}}" />
+                </a>
+            {{/if}}
+            <div class="ghcn-featured__content{{#if ghostcnStyles.contentClass}} {{ghostcnStyles.contentClass}}{{/if}}">
+                <div class="ghcn-featured__meta">{{#if primary_tag}}<a href="{{primary_tag.url}}">{{primary_tag.name}}</a><span aria-hidden="true">&bull;</span>{{/if}}<span>{{reading_time}}</span></div>
+                <h3><a href="{{url}}">{{title}}</a></h3>
+                {{#has index="0"}}{{#if excerpt}}<p>{{excerpt words="30"}}</p>{{/if}}{{/has}}
+            </div>
+        </article>
+        {{/foreach}}
+    </div>
+</section>
+{{/if}}
+{{/get}}
+{{/with}}

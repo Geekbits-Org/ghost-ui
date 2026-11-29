@@ -226,11 +226,19 @@ const pagination = {
   files: [
     {
       name: 'pagination.hbs', type: 'partial', target: 'partials/pagination.hbs', placement: 'theme',
-      content: `<nav class="ghcn-pagination" aria-label="Pagination">
-    <div class="ghcn-pagination__side">{{#if prev}}<a class="ghcn-button ghcn-button--outline" href="{{page_url prev}}" rel="prev"><span aria-hidden="true">&larr;</span> Newer</a>{{/if}}</div>
+      content: `{{#if prev}}
+<nav class="ghcn-pagination" aria-label="Pagination">
+    <div class="ghcn-pagination__side"><a class="ghcn-button ghcn-button--outline" href="{{page_url prev}}" rel="prev"><span aria-hidden="true">&larr;</span> Newer</a></div>
     <span class="ghcn-pagination__status">Page <strong>{{page}}</strong> of <strong>{{pages}}</strong></span>
     <div class="ghcn-pagination__side ghcn-pagination__side--end">{{#if next}}<a class="ghcn-button ghcn-button--outline" href="{{page_url next}}" rel="next">Older <span aria-hidden="true">&rarr;</span></a>{{/if}}</div>
-</nav>`
+</nav>
+{{else}}{{#if next}}
+<nav class="ghcn-pagination" aria-label="Pagination">
+    <div class="ghcn-pagination__side"></div>
+    <span class="ghcn-pagination__status">Page <strong>{{page}}</strong> of <strong>{{pages}}</strong></span>
+    <div class="ghcn-pagination__side ghcn-pagination__side--end"><a class="ghcn-button ghcn-button--outline" href="{{page_url next}}" rel="next">Older <span aria-hidden="true">&rarr;</span></a></div>
+</nav>
+{{/if}}{{/if}}`
     },
     {
       name: 'pagination.css', type: 'style', target: 'assets/css/components/pagination.css',
@@ -283,17 +291,17 @@ const postHeader = {
     {
       name: 'post-header.css', type: 'style', target: 'assets/css/components/post-header.css',
       content: `/* ghostcn: Post Header */
-.ghcn-post-header { ${section} text-align: center; }
+.ghcn-post-header { ${section} width: min(100% - 32px, 1040px); margin: 20px auto 36px; text-align: center; }
 .ghcn-post-header *, .ghcn-post-header *::before, .ghcn-post-header *::after { box-sizing: border-box; }
-.ghcn-post-header__title { ${displayTitle} max-width: 24ch; margin: 12px auto; }
-.ghcn-post-header__excerpt { max-width: 60ch; margin: 12px auto; color: var(--muted-foreground); font-size: ${token('text-body')}; }
-.ghcn-post-header__meta, .ghcn-post-header__author { display: flex; align-items: center; justify-content: center; gap: 0.625rem; }
-.ghcn-post-header__meta { flex-wrap: wrap; color: var(--muted-foreground); font-size: ${token('text-meta')}; }
-.ghcn-post-header__author { color: var(--foreground); font-weight: 700; text-decoration: none; }
-.ghcn-post-header__author .ghcn-avatar { width: 2rem; height: 2rem; }
-.ghcn-post-header__media { margin: ${token('section-gap')} 0 0; }
-.ghcn-post-header__image { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 560px; border-radius: ${token('panel-radius')}; object-fit: cover; }
-.ghcn-post-header__media figcaption { margin-top: 0.75rem; color: var(--muted-foreground); font-size: 0.75rem; }
+.ghcn-post-header__title { ${displayTitle} font-size: clamp(32px, 4.6vw, 52px); max-width: 22ch; margin: 14px auto 14px; }
+.ghcn-post-header__excerpt { max-width: 58ch; margin: 0 auto 20px; color: var(--muted-foreground); font-size: clamp(17px, 2vw, 20px); line-height: 1.55; }
+.ghcn-post-header__meta, .ghcn-post-header__author { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.ghcn-post-header__meta { flex-wrap: wrap; color: var(--muted-foreground); font-size: 13.5px; }
+.ghcn-post-header__author { color: var(--foreground); font-weight: 600; text-decoration: none; }
+.ghcn-post-header__author .ghcn-avatar { width: 32px; height: 32px; border-radius: 9999px; object-fit: cover; }
+.ghcn-post-header__media { margin: 32px auto 0; max-width: 1040px; }
+.ghcn-post-header__image { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 580px; border-radius: calc(${token('panel-radius')} + 6px); border: 1px solid color-mix(in srgb, var(--border) 70%, transparent); object-fit: cover; }
+.ghcn-post-header__media figcaption { margin-top: 12px; color: var(--muted-foreground); font-size: 13px; }
 `
     }
   ],

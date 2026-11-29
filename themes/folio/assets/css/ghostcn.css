@@ -1,0 +1,223 @@
+@layer theme, base, components, utilities;
+@layer components {
+/*
+  ghostcn Design Tokens & Theming System
+  Base: doks | Accent: doks | Radius: 0.625rem | System: tailwind
+*/
+
+:root {
+  color-scheme: light;
+  --background: #f6f4f0;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #171717;
+  --muted: #f5f5f5;
+  --muted-foreground: #68645f;
+  --accent: #f5f5f5;
+  --accent-foreground: #171717;
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+  --success: #15803d;
+  --success-foreground: #ffffff;
+  --border: #e5e5e5;
+  --input: #aaa6a0;
+  --ring: #68645f;
+  --radius: 0.625rem;
+  --ghcn-section-space: clamp(24px, 4vw, 48px);
+  --ghcn-section-gap: 20px;
+  --ghcn-grid-gap: 16px;
+  --ghcn-panel-padding: clamp(16px, 3vw, 24px);
+  --ghcn-panel-radius: min(var(--radius, 8px), 24px);
+  --ghcn-title-display: clamp(32px, 5vw, 56px);
+  --ghcn-title-section: clamp(24px, 3vw, 32px);
+  --ghcn-title-card: 20px;
+  --ghcn-text-body: 16px;
+  --ghcn-text-small: 14px;
+  --ghcn-text-meta: 13px;
+  --ghcn-control-height: 40px;
+  --ghcn-control-padding: 8px 14px;
+  --ghcn-control-gap: 8px;
+  --ghcn-control-radius: var(--radius, 8px);
+
+  /* Ghost Native Compatibility Fallbacks */
+  --ghost-card-bg: var(--card);
+  --ghost-border: var(--border);
+  --ghost-heading-color: var(--foreground);
+  --ghost-text-muted: var(--muted-foreground);
+}
+
+.dark, .dark-mode, [data-theme="dark"] {
+  color-scheme: dark;
+  --background: #171614;
+  --foreground: #fafafa;
+  --card: #22211e;
+  --card-foreground: #fafafa;
+  --popover: #22211e;
+  --popover-foreground: #fafafa;
+  --primary: #ededed;
+  --primary-foreground: #171717;
+  --secondary: #333333;
+  --secondary-foreground: #fafafa;
+  --muted: #333333;
+  --muted-foreground: #b4afa8;
+  --accent: #333333;
+  --accent-foreground: #fafafa;
+  --destructive: #fca5a5;
+  --destructive-foreground: #450a0a;
+  --success: #4ade80;
+  --success-foreground: #052e16;
+  --border: #393835;
+  --input: #77736d;
+  --ring: #b4afa8;
+}
+
+/* Casper and other Ghost themes use .auto-color for OS-level dark mode. */
+@media (prefers-color-scheme: dark) {
+  .auto-color {
+  color-scheme: dark;
+  --background: #171614;
+  --foreground: #fafafa;
+  --card: #22211e;
+  --card-foreground: #fafafa;
+  --popover: #22211e;
+  --popover-foreground: #fafafa;
+  --primary: #ededed;
+  --primary-foreground: #171717;
+  --secondary: #333333;
+  --secondary-foreground: #fafafa;
+  --muted: #333333;
+  --muted-foreground: #b4afa8;
+  --accent: #333333;
+  --accent-foreground: #fafafa;
+  --destructive: #fca5a5;
+  --destructive-foreground: #450a0a;
+  --success: #4ade80;
+  --success-foreground: #052e16;
+  --border: #393835;
+  --input: #77736d;
+  --ring: #b4afa8;
+  }
+}
+
+/* Semantic fallbacks; Tailwind utilities can override these defaults. */
+.bg-background { background-color: var(--background); }
+.text-foreground { color: var(--foreground); }
+.bg-card { background-color: var(--card); }
+.text-card-foreground { color: var(--card-foreground); }
+.bg-popover { background-color: var(--popover); }
+.text-popover-foreground { color: var(--popover-foreground); }
+.bg-primary { background-color: var(--primary); }
+.text-primary-foreground { color: var(--primary-foreground); }
+.bg-secondary { background-color: var(--secondary); }
+.text-secondary-foreground { color: var(--secondary-foreground); }
+.bg-muted { background-color: var(--muted); }
+.text-muted-foreground { color: var(--muted-foreground); }
+.bg-accent { background-color: var(--accent); }
+.text-accent-foreground { color: var(--accent-foreground); }
+.border-border { border-color: var(--border); }
+.border-input { border-color: var(--input); }
+.rounded-ghostcn { border-radius: var(--radius); }
+
+/* Shared primitives used by ghostcn components. */
+.ghcn-container {
+  box-sizing: border-box;
+  width: min(100% - 32px, 1152px);
+  margin-inline: auto;
+}
+.ghcn-button,
+.ghcn-icon-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ghcn-control-gap);
+  min-height: var(--ghcn-control-height);
+  border: 1px solid transparent;
+  border-radius: var(--ghcn-control-radius);
+  padding: var(--ghcn-control-padding);
+  color: var(--primary-foreground);
+  background: var(--primary);
+  font: inherit;
+  font-size: var(--ghcn-text-small);
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+.ghcn-button:hover,
+.ghcn-icon-button:hover { opacity: 0.9; }
+.ghcn-button:focus-visible,
+.ghcn-icon-button:focus-visible,
+.ghcn-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.ghcn-button--outline {
+  border-color: var(--border);
+  color: var(--foreground);
+  background: transparent;
+}
+.ghcn-button--ghost {
+  color: var(--foreground);
+  background: transparent;
+}
+.ghcn-icon-button {
+  width: var(--ghcn-control-height);
+  padding: 0;
+}
+.ghcn-input {
+  box-sizing: border-box;
+  min-height: var(--ghcn-control-height);
+  width: 100%;
+  border: 1px solid var(--input);
+  border-radius: var(--ghcn-control-radius);
+  padding: var(--ghcn-control-padding);
+  color: var(--foreground);
+  background: var(--background);
+  font: inherit;
+  font-size: var(--ghcn-text-small);
+  line-height: 1.25;
+}
+.ghcn-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  padding: 3px 9px;
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.ghcn-avatar {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  object-fit: cover;
+}
+.ghcn-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ghcn-button, .ghcn-icon-button { transition: none; }
+}
+
+}

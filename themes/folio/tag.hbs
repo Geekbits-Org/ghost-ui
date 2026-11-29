@@ -1,0 +1,30 @@
+{{!< default}}
+
+{{#tag}}
+<div class="folio-container folio-archive-top">
+    {{> "components/breadcrumbs" variant="subtle"}}
+</div>
+
+{{> "components/archive-header"
+    eyebrow="Topic"
+    heading=name
+    description=description
+    archiveImage=feature_image
+    imageAlt=name
+}}
+{{/tag}}
+
+{{#if @custom.show_tag_bar}}
+    {{> "components/tag-bar" variant="outline" allLabel="All stories" showCounts=true}}
+{{/if}}
+
+{{#if posts}}
+    {{> "components/post-grid"}}
+    {{pagination}}
+{{else}}
+    <div class="folio-container">
+        {{> "components/empty-state" variant="dashed" heading="No stories in this topic yet" description="Explore all stories across the publication." actionText="Browse all stories" actionHref=@site.url}}
+    </div>
+{{/if}}
+
+{{> "components/newsletter-form" title="Never miss a story"}}

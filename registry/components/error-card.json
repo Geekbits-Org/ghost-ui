@@ -1,0 +1,74 @@
+{
+  "name": "error-card",
+  "type": "components:layout",
+  "description": "Drop-in 404/500 error page block for Ghost error.hbs with status code, native search trigger, and home CTA.",
+  "dependencies": [],
+  "ghost_version": ">=5.0.0",
+  "parameters": {
+    "variant": {
+      "description": "Card framing: default, minimal, or bordered.",
+      "options": [
+        "default",
+        "minimal",
+        "bordered"
+      ],
+      "default": "default"
+    },
+    "statusCode": {
+      "description": "HTTP error code (e.g. Ghost {{statusCode}}).",
+      "default": "404"
+    },
+    "heading": {
+      "description": "Main error heading.",
+      "default": "Page not found"
+    },
+    "description": {
+      "description": "Helpful recovery message."
+    },
+    "homeLabel": {
+      "description": "Homepage CTA button text.",
+      "default": "Back to homepage"
+    },
+    "searchLabel": {
+      "description": "Native search button text.",
+      "default": "Search stories"
+    },
+    "hideSearch": {
+      "description": "Hide the native Ghost search button when true."
+    }
+  },
+  "files": [
+    {
+      "name": "error-card.hbs",
+      "type": "partial",
+      "target": "partials/components/error-card.hbs",
+      "content": "{{!-- Styling parameters: class, codeClass, titleClass, buttonClass --}}\n{{#with this as |ghostcnStyles|}}\n<section class=\"ghcn-error-card{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-variant=\"{{#match variant \"minimal\"}}minimal{{else}}{{#match variant \"bordered\"}}bordered{{else}}default{{/match}}{{/match}}\" aria-labelledby=\"ghcn-error-heading\">\n  <p class=\"ghcn-error-card__code{{#if ghostcnStyles.codeClass}} {{ghostcnStyles.codeClass}}{{/if}}\">{{#if statusCode}}{{statusCode}}{{else}}404{{/if}}</p>\n  <h1 class=\"ghcn-error-card__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}\" id=\"ghcn-error-heading\">{{#if heading}}{{heading}}{{else}}Page not found{{/if}}</h1>\n  <p class=\"ghcn-error-card__desc\">{{#if description}}{{description}}{{else}}The page you are looking for may have been moved, renamed, or unpublished.{{/if}}</p>\n  <div class=\"ghcn-error-card__actions\">\n    <a class=\"ghcn-error-card__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-error-card__btn--primary\" href=\"{{@site.url}}\">{{#if homeLabel}}{{homeLabel}}{{else}}Back to homepage{{/if}}</a>\n    {{#unless hideSearch}}\n    <button type=\"button\" class=\"ghcn-error-card__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-error-card__btn--outline\" data-ghost-search>\n      <svg aria-hidden=\"true\" viewBox=\"0 0 20 20\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><circle cx=\"9\" cy=\"9\" r=\"5.5\"/><path d=\"m13.5 13.5 3.5 3.5\"/></svg>\n      <span>{{#if searchLabel}}{{searchLabel}}{{else}}Search stories{{/if}}</span>\n    </button>\n    {{/unless}}\n  </div>\n</section>\n{{/with}}"
+    },
+    {
+      "name": "error-card.css",
+      "type": "style",
+      "target": "assets/css/components/error-card.css",
+      "content": ".ghcn-error-card { box-sizing: border-box; min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--border, #e4e4e7); border-radius: var(--ghcn-panel-radius, min(var(--radius, 8px), 24px)); background: var(--card, #fff); color: var(--card-foreground, #09090b); margin: clamp(32px, 6vw, 72px) auto; width: min(100% - 32px, 560px); padding: clamp(28px, 5vw, 48px) clamp(20px, 4vw, 40px); text-align: center; display: grid; justify-items: center; gap: 12px; font-family: inherit; box-shadow: 0 1px 3px rgba(0, 0, 0, .04); }\n.ghcn-error-card *, .ghcn-error-card *::before, .ghcn-error-card *::after { box-sizing: border-box; }\n.ghcn-error-card:where([data-variant=\"minimal\"]) { background: transparent; border: 0; box-shadow: none; }\n.ghcn-error-card:where([data-variant=\"bordered\"]) { background: transparent; border-style: dashed; box-shadow: none; }\n.ghcn-error-card__code { margin: 0; font-size: clamp(44px, 7vw, 68px); font-weight: 800; line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; color: var(--primary); }\n.ghcn-error-card__title { font-size: var(--ghcn-title-section, clamp(24px, 3vw, 32px)); font-weight: 700; line-height: 1.18; letter-spacing: -.035em; text-wrap: balance; margin: 4px 0 0; }\n.ghcn-error-card__desc { margin: 0; max-width: 44ch; color: var(--muted-foreground); font-size: 15px; line-height: 1.6; }\n.ghcn-error-card__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; }\n.ghcn-error-card__btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 0 18px; border: 1px solid transparent; border-radius: var(--ghcn-control-radius, var(--radius, 8px)); font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; transition: opacity 150ms ease, background-color 150ms ease; }\n.ghcn-error-card__btn--primary { background: var(--primary); color: var(--primary-foreground); }\n.ghcn-error-card__btn--primary:hover { opacity: .9; }\n.ghcn-error-card__btn--outline { background: var(--background); color: var(--foreground); border-color: var(--border); }\n.ghcn-error-card__btn--outline:hover { background: var(--secondary); }\n.ghcn-error-card:focus-visible, :where(.ghcn-error-card) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }"
+    }
+  ],
+  "gscan": {
+    "rules_satisfied": [
+      "GS010-PJ-VALID"
+    ],
+    "notes": "Designed for Ghost error.hbs with native @site.url and data-ghost-search."
+  },
+  "styleSlots": {
+    "class": [
+      ".ghcn-error-card"
+    ],
+    "codeClass": [
+      ".ghcn-error-card__code"
+    ],
+    "titleClass": [
+      ".ghcn-error-card__title"
+    ],
+    "buttonClass": [
+      ".ghcn-error-card__btn"
+    ]
+  }
+}

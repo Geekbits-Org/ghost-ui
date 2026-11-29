@@ -1,0 +1,43 @@
+{{!-- Styling parameters: class, imageClass, contentClass, titleClass, descriptionClass, metaClass, footerClass --}}
+{{#with this as |ghostcnStyles|}}
+{{!--
+  Component: Post Card
+  Usage: Inside {{#foreach posts}} ... {{> "components/post-card"}} ... {{/foreach}}
+--}}
+<article class="gh-post-card{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}} group">
+    {{#if feature_image}}
+    <a href="{{url}}" class="gh-post-card-image" tabindex="-1" aria-hidden="true">
+        <img src="{{img_url feature_image size="m"}}" alt="" class="gh-post-card-img{{#if ghostcnStyles.imageClass}} {{ghostcnStyles.imageClass}}{{/if}}" loading="lazy" />
+    </a>
+    {{/if}}
+
+    <div class="gh-post-card-content{{#if ghostcnStyles.contentClass}} {{ghostcnStyles.contentClass}}{{/if}}">
+        <div>
+            <div class="gh-post-card-meta{{#if ghostcnStyles.metaClass}} {{ghostcnStyles.metaClass}}{{/if}}">
+                {{#if primary_tag}}
+                <a href="{{primary_tag.url}}" class="gh-post-card-tag">{{primary_tag.name}}</a>
+                <span class="gh-post-card-separator" aria-hidden="true">&bull;</span>
+                {{/if}}
+                <span class="gh-post-card-reading-time">{{reading_time}}</span>
+            </div>
+
+            <h3 class="gh-post-card-title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}">
+                <a href="{{url}}">{{title}}</a>
+            </h3>
+
+            {{#if excerpt}}
+            <p class="gh-post-card-excerpt{{#if ghostcnStyles.descriptionClass}} {{ghostcnStyles.descriptionClass}}{{/if}}">{{excerpt words="25"}}</p>
+            {{/if}}
+        </div>
+
+        <div class="gh-post-card-footer{{#if ghostcnStyles.footerClass}} {{ghostcnStyles.footerClass}}{{/if}}">
+            <div class="gh-post-card-author">
+                {{#primary_author}}
+                <span>{{name}}</span>
+                {{/primary_author}}
+            </div>
+            <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMM YYYY"}}</time>
+        </div>
+    </div>
+</article>
+{{/with}}

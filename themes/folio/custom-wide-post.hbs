@@ -1,0 +1,59 @@
+{{!< default}}
+
+{{#post}}
+{{#if @custom.show_reading_progress}}
+    {{> "components/reading-progress" variant="default" size="sm"}}
+{{/if}}
+
+<article class="folio-post folio-post--wide {{post_class}}">
+    <header class="folio-wide-header">
+        {{> "components/breadcrumbs" variant="subtle"}}
+        <div class="folio-wide-header__badges">
+            {{> "components/visibility-badge" variant="soft" size="sm"}}
+        </div>
+        <h1 class="folio-wide-header__title">{{title}}</h1>
+        {{#if custom_excerpt}}
+            <p class="folio-wide-header__excerpt">{{custom_excerpt}}</p>
+        {{/if}}
+        <div class="folio-wide-header__meta">
+            {{> "components/reading-meta" variant="pill"}}
+        </div>
+    </header>
+
+    {{#if feature_image}}
+        <figure class="folio-wide-cover">
+            <img src="{{img_url feature_image size="xl"}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" />
+            {{#if feature_image_caption}}
+                <figcaption>{{{feature_image_caption}}}</figcaption>
+            {{/if}}
+        </figure>
+    {{/if}}
+
+    <div class="folio-post__shell folio-post__shell--wide">
+        <div class="ghcn-article-content folio-prose">
+            {{content}}
+        </div>
+    </div>
+
+    {{> "components/code-copy" variant="minimal"}}
+    {{> "components/image-lightbox"}}
+
+    <footer class="folio-post__footer">
+        <div class="folio-post__footer-bar">
+            {{> "components/tag-list"}}
+            {{> "components/share-buttons" variant="pill" size="sm" heading="Share"}}
+        </div>
+        {{> "components/member-cta"}}
+        {{#primary_author}}
+            {{> "components/author-card"}}
+        {{/primary_author}}
+        {{> "components/post-navigation"}}
+    </footer>
+</article>
+
+{{> "components/comments-section" variant="minimal" heading="Discussion"}}
+
+<div class="folio-container">
+    {{> "components/related-posts" heading="More visual stories"}}
+</div>
+{{/post}}

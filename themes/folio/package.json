@@ -1,0 +1,125 @@
+{
+  "name": "folio",
+  "description": "Folio — a premium editorial, magazine, and newsletter Ghost theme powered by Ghostcn.",
+  "version": "1.0.0",
+  "private": true,
+  "author": {
+    "name": "Geekbits",
+    "email": "hello@geekbits.dev",
+    "url": "https://ghostcn.geekbits.dev"
+  },
+  "engines": {
+    "ghost": ">=5.54.1",
+    "node": ">=20.0.0"
+  },
+  "license": "MIT",
+  "keywords": [
+    "ghost-theme",
+    "ghost",
+    "ghostcn",
+    "editorial",
+    "magazine",
+    "newsletter",
+    "membership"
+  ],
+  "scripts": {
+    "dev": "tailwindcss -i ./assets/css/source.css -o ./assets/built/screen.css --watch",
+    "build": "tailwindcss -i ./assets/css/source.css -o ./assets/built/screen.css --minify",
+    "test": "node ./scripts/check.mjs",
+    "zip": "npm run build && node ./scripts/zip.mjs",
+    "validate": "npx --yes gscan@6.4.2 ."
+  },
+  "devDependencies": {
+    "tailwindcss": "^4.1.0",
+    "@tailwindcss/cli": "^4.1.0"
+  },
+  "config": {
+    "posts_per_page": 9,
+    "card_assets": true,
+    "image_sizes": {
+      "xs": { "width": 160 },
+      "s": { "width": 400 },
+      "m": { "width": 750 },
+      "l": { "width": 1200 },
+      "xl": { "width": 2000 }
+    },
+    "custom": {
+      "color_scheme": {
+        "type": "select",
+        "options": ["Auto", "Light", "Dark"],
+        "default": "Auto",
+        "description": "Default site color scheme (Auto follows the reader's OS preference)."
+      },
+      "announcement_text": {
+        "type": "text",
+        "default": "",
+        "description": "Optional top announcement banner text. Leave empty to hide."
+      },
+      "announcement_link": {
+        "type": "text",
+        "default": "",
+        "description": "Optional URL for the announcement banner CTA."
+      },
+      "show_theme_toggle": {
+        "type": "boolean",
+        "default": true,
+        "description": "Display a light/dark theme switcher in the site header."
+      },
+      "show_mobile_dock": {
+        "type": "boolean",
+        "default": true,
+        "description": "Display a sticky bottom navigation bar on mobile screens."
+      },
+      "homepage_layout": {
+        "type": "select",
+        "options": ["Magazine", "Editorial", "Newsletter"],
+        "default": "Magazine",
+        "group": "homepage",
+        "description": "Choose between a newsroom Magazine grid, clean Editorial feed, or Newsletter-first homepage."
+      },
+      "hero_eyebrow": {
+        "type": "text",
+        "default": "Independent Publication",
+        "group": "homepage",
+        "description": "Short label displayed above the homepage headline."
+      },
+      "show_tag_bar": {
+        "type": "boolean",
+        "default": true,
+        "group": "homepage",
+        "description": "Show a horizontal topic bar of public tags above the homepage feed."
+      },
+      "show_homepage_pricing": {
+        "type": "boolean",
+        "default": true,
+        "group": "homepage",
+        "description": "Display the membership pricing section on the homepage when memberships are enabled."
+      },
+      "post_layout": {
+        "type": "select",
+        "options": ["Sidebar TOC", "Classic"],
+        "default": "Sidebar TOC",
+        "group": "post",
+        "description": "Show a sticky Table of Contents rail on desktop or a classic single-column layout."
+      },
+      "show_reading_progress": {
+        "type": "boolean",
+        "default": true,
+        "group": "post",
+        "description": "Show a thin reading progress bar pinned to the top of articles."
+      },
+      "show_reader_controls": {
+        "type": "boolean",
+        "default": true,
+        "group": "post",
+        "description": "Let readers customize article font size (A-/A/A+) and Sans/Serif typography."
+      },
+      "show_sticky_subscribe": {
+        "type": "boolean",
+        "default": false,
+        "group": "post",
+        "description": "Show a dismissible scroll-triggered subscribe prompt to non-members."
+      }
+    }
+  }
+}

@@ -11,9 +11,9 @@ import { installComponent } from '../utils/component-installer';
 import { componentPlan } from '../utils/component-plan';
 
 const author = { name: 'Jamie', url: '/author/jamie/', profile_image: '/author.jpg', bio: 'Author bio', location: 'Nairobi', website: 'https://example.com', count: { posts: 2 } };
-const post = { title: 'A real post', url: '/story/', feature_image: '/story.jpg', custom_excerpt: 'Intro', excerpt: 'Post excerpt', primary_author: author, primary_tag: { name: 'Design', url: '/tag/design/' }, tags: [{ name: 'Design', url: '/tag/design/', visibility: 'public' }], access: true };
+const post = { title: 'A real post', url: '/story/', feature_image: '/story.jpg', custom_excerpt: 'Intro', excerpt: 'Post excerpt', primary_author: author, authors: [author], primary_tag: { name: 'Design', url: '/tag/design/' }, tags: [{ name: 'Design', url: '/tag/design/', visibility: 'public' }], access: true, comments: true };
 const tiers = [{ id: 'free', name: 'Reader', type: 'free', description: 'Read free stories', benefits: ['Weekly posts'], cardClass: 'untrusted-tier-class' }, { id: 'paid', name: 'Supporter', type: 'paid', currency: 'USD', monthly_price: 1000, yearly_price: 10000 }];
-const data = { site: { title: 'Publication', url: '/', members_enabled: true, allow_self_signup: true, paid_members_enabled: true } };
+const data = { site: { title: 'Publication', url: '/', twitter: '@pub', facebook: 'pub', comments_enabled: true, members_enabled: true, allow_self_signup: true, paid_members_enabled: true } };
 const roots: string[] = [];
 afterEach(() => { for (const root of roots.splice(0)) fs.rmSync(root, { recursive: true, force: true }); });
 
@@ -43,11 +43,13 @@ async function renderer(name: string) {
   hbs.registerHelper('excerpt', function (this: { excerpt: string }) { return this.excerpt; });
   hbs.registerHelper('price', amount => `$${amount / 100}`);
   hbs.registerHelper('reading_time', () => '1 min read');
+  hbs.registerHelper('comment_count', () => '3 comments');
+  hbs.registerHelper('comments', () => new hbs.SafeString('<div class="ghcn-comments-preview">Comments</div>'));
   hbs.registerHelper('date', () => '2026');
   hbs.registerHelper('page_url', page => `/page/${page}/`);
   hbs.registerHelper('plural', () => '2 posts');
   hbs.registerHelper('social_url', () => '#');
-  const context = { ...(name === 'author-card' ? author : name === 'pagination' ? { page: 2, pages: 3, prev: 1, next: 3 } : post), heading: 'Heading', description: 'Description', body: 'Body', footer: 'Footer', hint: 'Hint', eyebrow: 'Archive', archiveImage: '/archive.jpg', href: '/archive/', visibility: 'members', posts: [post] };
+  const context = { ...(name === 'author-card' ? author : name === 'pagination' ? { page: 2, pages: 3, prev: 1, next: 3 } : post), heading: 'Heading', description: 'Description', body: 'Body', footer: 'Footer', hint: 'Hint', eyebrow: 'Archive', archiveImage: '/archive.jpg', coverImage: '/cover.jpg', primaryText: 'Subscribe', actionText: 'Explore', label: 'Label', href: '/archive/', visibility: 'members', posts: [post] };
   return { manifest, hbs, context };
 }
 

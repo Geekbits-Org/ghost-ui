@@ -1,0 +1,54 @@
+{{!< default}}
+
+{{#post}}
+{{#if @custom.show_reading_progress}}
+    {{> "components/reading-progress" variant="default" size="sm"}}
+{{/if}}
+
+<article class="folio-post {{post_class}}">
+    <div class="folio-post__top">
+        {{> "components/breadcrumbs" variant="subtle"}}
+        {{> "components/visibility-badge" variant="soft" size="sm"}}
+    </div>
+
+    {{> "components/post-header"}}
+
+    <div class="folio-post__toolbar">
+        {{> "components/reading-meta" variant="default"}}
+        {{#if @custom.show_reader_controls}}
+            {{> "components/reader-controls" variant="outline"}}
+        {{/if}}
+    </div>
+
+    <div class="folio-post__series-wrap">
+        {{> "components/series-nav" variant="default" eyebrow="Part of this series"}}
+    </div>
+
+    <div class="folio-post__shell">
+        <div class="ghcn-article-content folio-prose">
+            {{content}}
+        </div>
+    </div>
+
+    {{> "components/code-copy" variant="default"}}
+    {{> "components/image-lightbox"}}
+
+    <footer class="folio-post__footer">
+        {{> "components/series-nav" variant="outline" eyebrow="Continue the series"}}
+
+        <div class="folio-post__footer-bar">
+            {{> "components/tag-list"}}
+            {{> "components/share-buttons" variant="outline" size="sm" heading="Share"}}
+        </div>
+
+        {{> "components/member-cta"}}
+        {{> "components/post-navigation"}}
+    </footer>
+</article>
+
+{{> "components/comments-section" variant="default" heading="Discussion"}}
+
+{{#if @custom.show_sticky_subscribe}}
+    {{> "components/sticky-subscribe" variant="default" heading="Don't miss the next part" description="Subscribe to get future installments by email." threshold="40"}}
+{{/if}}
+{{/post}}

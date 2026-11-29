@@ -1,0 +1,4 @@
+{{!-- Styling parameters: class --}}
+{{#with this as |ghostcnStyles|}}
+<span class="ghcn-ui-badge{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}" data-variant="{{#match variant "secondary"}}secondary{{else}}{{#match variant "outline"}}outline{{else}}{{#match variant "destructive"}}destructive{{else}}default{{/match}}{{/match}}{{/match}}" data-size="{{#match size "sm"}}sm{{else}}{{#match size "lg"}}lg{{else}}default{{/match}}{{/match}}">{{#if text}}{{text}}{{else}}Label{{/if}}</span>
+{{/with}}
