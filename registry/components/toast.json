@@ -1,0 +1,59 @@
+{
+  "name": "toast",
+  "type": "components:ui",
+  "description": "Accessible aria-live toast notification component exposing window.ghcnToast(message, variant) for site feedback.",
+  "dependencies": [],
+  "ghost_version": ">=5.0.0",
+  "parameters": {
+    "variant": {
+      "description": "Tone: default, success, warning, or error.",
+      "options": [
+        "default",
+        "success",
+        "warning",
+        "error"
+      ],
+      "default": "default"
+    },
+    "message": {
+      "description": "Optional initial notification. Omit for an empty live region."
+    },
+    "inline": {
+      "description": "Boolean. Render inline instead of fixed bottom-right (ideal for previews)."
+    }
+  },
+  "files": [
+    {
+      "name": "toast.hbs",
+      "type": "partial",
+      "target": "partials/components/toast.hbs",
+      "content": "{{!-- Styling parameters: class, toastClass --}}\n{{#with this as |ghostcnStyles|}}\n<div class=\"ghcn-toast-region{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-ghcn-toast-region data-inline=\"{{#if inline}}true{{else}}false{{/if}}\" aria-live=\"polite\" aria-atomic=\"false\">\n  {{#if message}}<div class=\"ghcn-toast{{#if ghostcnStyles.toastClass}} {{ghostcnStyles.toastClass}}{{/if}}\" data-variant=\"{{#match variant \"success\"}}success{{else}}{{#match variant \"warning\"}}warning{{else}}{{#match variant \"error\"}}error{{else}}default{{/match}}{{/match}}{{/match}}\" role=\"status\">\n    <span class=\"ghcn-toast__dot\" aria-hidden=\"true\"></span>\n    <span class=\"ghcn-toast__text\">{{message}}</span>\n    <button type=\"button\" class=\"ghcn-toast__close\" data-toast-dismiss aria-label=\"Dismiss notification\">×</button>\n  </div>{{/if}}\n</div>\n{{/with}}"
+    },
+    {
+      "name": "toast.css",
+      "type": "style",
+      "target": "assets/css/components/toast.css",
+      "content": ".ghcn-toast-region { box-sizing: border-box; position: fixed; right: 20px; bottom: 20px; z-index: 60; display: grid; gap: 10px; width: min(calc(100vw - 32px), 360px); font-family: inherit; pointer-events: none; }\n.ghcn-toast-region *, .ghcn-toast-region *::before, .ghcn-toast-region *::after { box-sizing: border-box; }\n.ghcn-toast-region[data-inline=\"true\"] { position: relative; right: auto; bottom: auto; z-index: auto; width: min(100%, 380px); }\n.ghcn-toast { box-sizing: border-box; min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--border, #e4e4e7); border-radius: var(--ghcn-panel-radius, min(var(--radius, 8px), 24px)); background: var(--card, #fff); color: var(--card-foreground, #09090b); pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 13.5px; font-weight: 500; line-height: 1.4; box-shadow: 0 12px 30px rgba(0, 0, 0, .14), 0 2px 6px rgba(0, 0, 0, .06); }\n.ghcn-toast__dot { flex: 0 0 8px; width: 8px; height: 8px; border-radius: 9999px; background: var(--foreground); }\n.ghcn-toast:where([data-variant=\"success\"]) .ghcn-toast__dot { background: var(--success, #15803d); }\n.ghcn-toast:where([data-variant=\"warning\"]) .ghcn-toast__dot { background: #d97706; }\n.ghcn-toast:where([data-variant=\"error\"]) .ghcn-toast__dot { background: var(--destructive, #dc2626); }\n.ghcn-toast__text { flex: 1 1 auto; min-width: 0; color: var(--foreground); }\n.ghcn-toast__close { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 0; border-radius: 9999px; background: transparent; color: var(--muted-foreground); font-size: 18px; line-height: 1; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; }\n.ghcn-toast__close:hover { background: var(--secondary); color: var(--foreground); }\n.ghcn-toast-region:focus-visible, :where(.ghcn-toast-region) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }\n.ghcn-toast-region { min-inline-size: 0; overflow-wrap: break-word; }\n\n.ghcn-toast-region :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"]):where(:not(:disabled,[aria-disabled=\"true\"])) {\n  touch-action: manipulation;\n  transition: background-color var(--ghcn-release, 140ms), color var(--ghcn-release, 140ms), border-color var(--ghcn-release, 140ms), box-shadow var(--ghcn-release, 140ms), opacity var(--ghcn-release, 140ms), transform var(--ghcn-release, 140ms) var(--ghcn-ease-out, cubic-bezier(.2,.75,.22,1)), translate var(--ghcn-release, 140ms) var(--ghcn-ease-out, cubic-bezier(.2,.75,.22,1));\n}\n.ghcn-toast-region :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"]):active:where(:not(:disabled,[aria-disabled=\"true\"])) {\n  translate: 0 1px;\n  box-shadow: inset 0 1px 3px rgb(0 0 0 / .16);\n  transition-duration: var(--ghcn-press, 80ms);\n}\n.ghcn-toast-region :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"]):is(:disabled,[aria-disabled=\"true\"]) { cursor: not-allowed; translate: none; }\n@media (pointer: coarse) {\n  .ghcn-toast-region :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"]) { min-block-size: var(--ghcn-touch-size, 44px); min-inline-size: var(--ghcn-touch-size, 44px); }\n}\n@media (forced-colors: active) {\n  .ghcn-toast-region :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"]):focus-visible { outline: 2px solid Highlight; }\n  .ghcn-toast-region :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"])[aria-pressed=\"true\"], .ghcn-toast-region :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"])[aria-selected=\"true\"] { outline: 2px solid Highlight; outline-offset: -3px; }\n}\n\n.ghcn-toast-region[data-inline=\"false\"] { top:calc(16px + env(safe-area-inset-top)); right:16px; bottom:auto; max-height:35dvh; overflow:auto; }\n.ghcn-toast { animation:ghcn-toast-in var(--ghcn-enter, 180ms) var(--ghcn-ease-out, cubic-bezier(.2,.75,.22,1)); }\n.ghcn-toast__close { margin-inline-start:auto; }\n@keyframes ghcn-toast-in { from { opacity:0; translate:0 -6px; } }\n\n@media (prefers-reduced-motion: reduce) {\n  .ghcn-toast-region, .ghcn-toast-region *, .ghcn-toast-region *::before, .ghcn-toast-region *::after, .ghcn-toast-region::before, .ghcn-toast-region::after {\n    transition-duration: 0s !important; animation: none !important; scroll-behavior: auto !important; translate: none !important;\n  }\n  .ghcn-toast-region :is(img,svg):not([aria-checked]), .ghcn-toast-region:hover img { scale: none; }\n}"
+    },
+    {
+      "name": "toast.js",
+      "type": "js",
+      "target": "assets/js/components/toast.js",
+      "content": "(() => {\n  function init() {\n    const region = document.querySelector('[data-ghcn-toast-region]');\n    if (!region || window.ghcnToast) return;\n    function wire(item, auto) {\n      let timer;\n      const stop = () => clearTimeout(timer);\n      const dismiss = () => {\n        stop();\n        item.remove();\n      };\n      function resume() {\n        stop();\n        if (auto && item.dataset.variant !== 'error' && !item.matches(':hover,:focus-within')) timer = setTimeout(dismiss, 5000);\n      }\n      item.querySelector('button')?.addEventListener('click', dismiss);\n      item.addEventListener('mouseenter', stop);\n      item.addEventListener('mouseleave', resume);\n      item.addEventListener('focusin', stop);\n      item.addEventListener('focusout', () => requestAnimationFrame(resume));\n      item.addEventListener('ghcn:repeat', resume);\n      resume();\n    }\n    document.querySelectorAll('[data-ghcn-toast-region] .ghcn-toast').forEach(item => wire(item, false));\n    function show(root, message, variant) {\n      if (!message?.trim()) return;\n      const type = ['success','warning','error'].includes(variant) ? variant : 'default';\n      const same = [...root.children].find(item => item.dataset.variant === type && item.querySelector('.ghcn-toast__text')?.textContent === message);\n      if (same) { same.dispatchEvent(new Event('ghcn:repeat')); return; }\n      const item = document.createElement('div');\n      item.className = 'ghcn-toast';\n      item.dataset.variant = type;\n      const dot = document.createElement('span');\n      dot.className = 'ghcn-toast__dot';\n      dot.setAttribute('aria-hidden', 'true');\n      const text = document.createElement('span');\n      text.className = 'ghcn-toast__text';\n      text.textContent = message;\n      const close = document.createElement('button');\n      close.type = 'button';\n      close.className = 'ghcn-toast__close';\n      close.setAttribute('aria-label', root.dataset.labelDismiss || 'Dismiss notification');\n      close.textContent = '×';\n      item.append(dot,text,close);\n      root.append(item);\n      wire(item,true);\n    }\n    window.ghcnToast = (message, variant) => show(region, String(message || ''), variant);\n    document.addEventListener('click', event => {\n      const btn = event.target.closest('[data-ghcn-toast-trigger]');\n      if (btn) show(btn.closest('[data-ghcn-toast-region]') || region, btn.dataset.toastMessage, btn.dataset.toastVariant);\n    });\n  }\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });\n  else init();\n})();"
+    }
+  ],
+  "gscan": {
+    "rules_satisfied": [
+      "GS010-PJ-VALID"
+    ],
+    "notes": "CSP-safe aria-live region with window.ghcnToast(message, variant) helper."
+  },
+  "styleSlots": {
+    "class": [
+      ".ghcn-toast-region"
+    ],
+    "toastClass": [
+      ".ghcn-toast"
+    ]
+  }
+}

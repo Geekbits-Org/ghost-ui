@@ -4,3 +4,7 @@ body { margin: 0; background: var(--background); color: var(--foreground); font:
 .playground-preview { padding: 24px; overflow-wrap: anywhere; }
 #preview-feedback { font-size: 14px; color: var(--muted-foreground); margin-top: 16px; }
 #preview-feedback:empty { display: none; }
+
+.ghcn-article-content img { max-width:100%; }
+.ghcn-article-content pre { overflow:auto; }
+.ghcn-article-content figure { margin:0; }

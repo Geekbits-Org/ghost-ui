@@ -20,6 +20,7 @@ async function render(name: string, site: Record<string, unknown>, member?: Reco
   hbs.registerHelper('price', (amount, options) => new Intl.NumberFormat('en', { style: 'currency', currency: options.hash.currency }).format(amount / 100));
   hbs.registerHelper('navigation', () => new hbs.SafeString('<ul class="nav"><li><a href="/">Home</a></li></ul>'));
   hbs.registerHelper('search', () => new hbs.SafeString('<button aria-label="Search">Search</button>'));
+  hbs.registerHelper('t', (key: string) => String(key ?? ''));
   const manifest = await getComponent(name);
   const source = manifest!.files.find(file => file.type === 'partial')!.content;
   return hbs.compile(source)(context, { data: { site: { title: 'Test publication', url: '/', allow_self_signup: site.members_enabled && !site.members_invite_only, ...site }, member } });

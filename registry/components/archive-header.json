@@ -21,6 +21,12 @@
     },
     "imageAlt": {
       "description": "Alternative text for the image (empty for decorative images)."
+    },
+    "compact": {
+      "description": "compact"
+    },
+    "showCount": {
+      "description": "show Count"
     }
   },
   "files": [
@@ -28,13 +34,13 @@
       "name": "archive-header.hbs",
       "type": "partial",
       "target": "partials/components/archive-header.hbs",
-      "content": "{{!-- Styling parameters: class, titleClass, descriptionClass, imageClass, badgeClass --}}\n{{#with this as |ghostcnStyles|}}\n<header class=\"ghcn-archive-header{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\">\n  {{#if eyebrow}}{{> \"components/badge\" text=eyebrow variant=\"secondary\" class=ghostcnStyles.badgeClass}}{{/if}}\n  <h1 class=\"ghcn-archive-header__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}\">{{#if heading}}{{heading}}{{else}}{{#if name}}{{name}}{{else}}{{@site.title}}{{/if}}{{/if}}</h1>\n  {{#if description}}<p class=\"ghcn-archive-header__description{{#if ghostcnStyles.descriptionClass}} {{ghostcnStyles.descriptionClass}}{{/if}}\">{{description}}</p>{{else}}{{#if bio}}<p class=\"ghcn-archive-header__description{{#if ghostcnStyles.descriptionClass}} {{ghostcnStyles.descriptionClass}}{{/if}}\">{{bio}}</p>{{/if}}{{/if}}\n  {{#if archiveImage}}<img class=\"ghcn-archive-header__image{{#if ghostcnStyles.imageClass}} {{ghostcnStyles.imageClass}}{{/if}}\" src=\"{{img_url archiveImage size=\"l\"}}\" alt=\"{{imageAlt}}\" />{{/if}}\n</header>\n{{/with}}"
+      "content": "{{!-- Styling parameters: class, titleClass, descriptionClass, imageClass, badgeClass --}}\n{{#with this as |ghostcnStyles|}}\n<header class=\"ghcn-archive-header{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\">\n  {{#unless compact}}{{#if profile_image}}<img class=\"ghcn-archive-header__portrait\" width=\"88\" height=\"88\" src=\"{{img_url profile_image size=\"s\"}}\" alt=\"\" />{{/if}}{{/unless}}\n  {{#if eyebrow}}{{> \"components/badge\" text=eyebrow variant=\"secondary\" class=ghostcnStyles.badgeClass}}{{/if}}\n  <h1 class=\"ghcn-archive-header__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}\">{{#if heading}}{{heading}}{{else}}{{#if name}}{{name}}{{else}}{{@site.title}}{{/if}}{{/if}}</h1>\n  {{#if description}}<p class=\"ghcn-archive-header__description{{#if ghostcnStyles.descriptionClass}} {{ghostcnStyles.descriptionClass}}{{/if}}\">{{description}}</p>{{else}}{{#if bio}}<p class=\"ghcn-archive-header__description{{#if ghostcnStyles.descriptionClass}} {{ghostcnStyles.descriptionClass}}{{/if}}\">{{bio}}</p>{{/if}}{{/if}}\n  {{#if showCount}}{{#if count}}<p>{{plural count.posts empty=\"No stories\" singular=\"1 story\" plural=\"% stories\"}}</p>{{/if}}{{/if}}\n  {{#unless compact}}{{#if archiveImage}}<img sizes=\"(min-width: 1160px) 1152px, 94vw\" srcset=\"{{img_url archiveImage size=\"s\"}} 400w, {{img_url archiveImage size=\"m\"}} 750w, {{img_url archiveImage size=\"l\"}} 1200w\" class=\"ghcn-archive-header__image{{#if ghostcnStyles.imageClass}} {{ghostcnStyles.imageClass}}{{/if}}\" src=\"{{img_url archiveImage size=\"l\"}}\" alt=\"{{imageAlt}}\" />{{/if}}{{/unless}}\n</header>\n{{/with}}"
     },
     {
       "name": "archive-header.css",
       "type": "style",
       "target": "assets/css/components/archive-header.css",
-      "content": ".ghcn-archive-header { box-sizing: border-box; min-width: 0; margin-block: var(--ghcn-section-space, clamp(24px, 4vw, 48px)); font-family: inherit; font-size: var(--ghcn-text-body, 16px); line-height: 1.5; color: var(--foreground); width: min(100% - 32px, 1152px); margin-inline: auto; text-align: center; }\n.ghcn-archive-header__title { font-size: var(--ghcn-title-display, clamp(32px, 5vw, 56px)); font-weight: 700; line-height: 1.08; letter-spacing: -.045em; text-wrap: balance; overflow-wrap: anywhere; max-width: 24ch; margin: 12px auto; }\n.ghcn-archive-header__description { max-width: 60ch; margin: 12px auto; color: var(--muted-foreground); }\n.ghcn-archive-header__image { display: block; width: 100%; max-height: 440px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--ghcn-panel-radius, min(var(--radius, 8px), 24px)); margin-top: var(--ghcn-section-gap, 20px); }\n"
+      "content": ".ghcn-archive-header { box-sizing: border-box; min-width: 0; margin-block: var(--ghcn-section-space, clamp(24px, 4vw, 48px)); font-family: inherit; font-size: var(--ghcn-text-body, 16px); line-height: 1.5; color: var(--foreground); width: min(100% - 32px, 1152px); margin-inline: auto; text-align: center; }\n.ghcn-archive-header__title { font-size: var(--ghcn-title-display, clamp(32px, 5vw, 56px)); font-weight: 700; line-height: 1.08; letter-spacing: -.045em; text-wrap: balance; overflow-wrap: anywhere; max-width: 24ch; margin: 12px auto; }\n.ghcn-archive-header__description { max-width: 60ch; margin: 12px auto; color: var(--muted-foreground); }\n.ghcn-archive-header__image { display: block; width: 100%; max-height: 440px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--ghcn-panel-radius, min(var(--radius, 8px), 24px)); margin-top: var(--ghcn-section-gap, 20px); }\n.ghcn-archive-header { min-inline-size: 0; overflow-wrap: break-word; }\n.ghcn-archive-header__portrait { object-fit:cover; border-radius:50%; margin-inline:auto; } .ghcn-archive-header__description { max-inline-size:62ch; margin-inline:auto; }"
     }
   ],
   "styleSlots": {

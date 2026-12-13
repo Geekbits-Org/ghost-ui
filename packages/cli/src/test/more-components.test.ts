@@ -62,7 +62,7 @@ describe('20 new Ghostcn components', () => {
     assert.ok(dialogSheet.includes('data-variant="sheet"') && dialogSheet.includes('<dialog'));
 
     const dropdownEnd = await renderComponent('dropdown', { variant: 'outline', align: 'end', label: 'Menu', item1Label: 'Home', item1Href: '/' });
-    assert.ok(dropdownEnd.includes('data-variant="outline"') && dropdownEnd.includes('data-align="end"') && dropdownEnd.includes('role="menu"'));
+    assert.ok(dropdownEnd.includes('data-variant="outline"') && dropdownEnd.includes('data-align="end"') && dropdownEnd.includes('<summary') && !dropdownEnd.includes('role="menu"'));
 
     const sepOrnament = await renderComponent('separator', { variant: 'ornament' });
     assert.ok(sepOrnament.includes('<hr') && sepOrnament.includes('data-variant="ornament"'));
@@ -118,7 +118,7 @@ describe('20 new Ghostcn components', () => {
     assert.ok(search.includes('data-ghost-search') && search.includes('⌘K'));
 
     const compare = await renderComponent('tier-comparison', { variant: 'striped', heading: 'Plans' }, 'visitor');
-    assert.ok(compare.includes('data-variant="striped"') && compare.includes('data-portal="signup"') && compare.includes('$5.00'));
+    assert.ok(compare.includes('data-variant="striped"') && compare.includes('data-portal="signup/free"') && compare.includes('$5.00'));
     const compareDisabled = await renderComponent('tier-comparison', {}, 'disabled');
     assert.equal(compareDisabled.trim(), '');
 

@@ -6,7 +6,8 @@
     "ghost_version": ">=5.0.0",
     "files": [
       "newsletter-form.hbs",
-      "newsletter-form.css"
+      "newsletter-form.css",
+      "newsletter-form.js"
     ]
   },
   {
@@ -27,7 +28,8 @@
     "ghost_version": ">=5.0.0",
     "files": [
       "author-card.hbs",
-      "author-card.css"
+      "author-card.css",
+      "author-card.js"
     ]
   },
   {
@@ -47,7 +49,8 @@
     "ghost_version": ">=5.0.0",
     "files": [
       "site-header.hbs",
-      "site-header.css"
+      "site-header.css",
+      "site-header.js"
     ]
   },
   {
@@ -138,7 +141,8 @@
     "ghost_version": ">=5.0.0",
     "files": [
       "tag-list.hbs",
-      "tag-list.css"
+      "tag-list.css",
+      "tag-list.js"
     ]
   },
   {
@@ -148,7 +152,8 @@
     "ghost_version": ">=5.0.0",
     "files": [
       "button.hbs",
-      "button.css"
+      "button.css",
+      "button.js"
     ]
   },
   {
@@ -178,7 +183,8 @@
     "ghost_version": ">=5.0.0",
     "files": [
       "input.hbs",
-      "input.css"
+      "input.css",
+      "input.js"
     ]
   },
   {
@@ -198,7 +204,8 @@
     "ghost_version": ">=5.0.0",
     "files": [
       "avatar.hbs",
-      "avatar.css"
+      "avatar.css",
+      "avatar.js"
     ]
   },
   {
@@ -223,7 +230,7 @@
   },
   {
     "name": "author-list",
-    "description": "Publication authors rendered with reusable author cards.",
+    "description": "Publication authors rendered with reusable author cards. Shows up to 100 authors. Use directoryHref for a full directory.",
     "category": "components:content",
     "ghost_version": ">=5.0.0",
     "files": [
@@ -302,7 +309,8 @@
     "ghost_version": ">=5.0.0",
     "files": [
       "breadcrumbs.hbs",
-      "breadcrumbs.css"
+      "breadcrumbs.css",
+      "breadcrumbs.js"
     ]
   },
   {
@@ -385,7 +393,8 @@
     "ghost_version": ">=5.0.0",
     "files": [
       "textarea.hbs",
-      "textarea.css"
+      "textarea.css",
+      "textarea.js"
     ]
   },
   {
@@ -395,7 +404,8 @@
     "ghost_version": ">=5.0.0",
     "files": [
       "select.hbs",
-      "select.css"
+      "select.css",
+      "select.js"
     ]
   },
   {
@@ -415,7 +425,8 @@
     "ghost_version": ">=5.0.0",
     "files": [
       "hero.hbs",
-      "hero.css"
+      "hero.css",
+      "hero.js"
     ]
   },
   {
@@ -435,7 +446,8 @@
     "ghost_version": ">=5.0.0",
     "files": [
       "author-stack.hbs",
-      "author-stack.css"
+      "author-stack.css",
+      "author-stack.js"
     ]
   },
   {
@@ -488,7 +500,8 @@
     "ghost_version": ">=5.0.0",
     "files": [
       "subscribe-bar.hbs",
-      "subscribe-bar.css"
+      "subscribe-bar.css",
+      "subscribe-bar.js"
     ]
   },
   {
@@ -529,7 +542,8 @@
     "ghost_version": ">=5.0.0",
     "files": [
       "tag-bar.hbs",
-      "tag-bar.css"
+      "tag-bar.css",
+      "tag-bar.js"
     ]
   },
   {
@@ -539,7 +553,8 @@
     "ghost_version": ">=5.0.0",
     "files": [
       "series-nav.hbs",
-      "series-nav.css"
+      "series-nav.css",
+      "series-nav.js"
     ]
   },
   {
@@ -590,7 +605,8 @@
     "ghost_version": ">=5.0.0",
     "files": [
       "account-card.hbs",
-      "account-card.css"
+      "account-card.css",
+      "account-card.js"
     ]
   },
   {
@@ -606,12 +622,13 @@
   },
   {
     "name": "faq-section",
-    "description": "Zero-JS membership FAQ block with native details disclosures and Schema.org FAQPage microdata.",
+    "description": "Membership FAQ with native disclosure, shareable question links and Schema.org FAQPage microdata.",
     "category": "components:members",
     "ghost_version": ">=5.0.0",
     "files": [
       "faq-section.hbs",
-      "faq-section.css"
+      "faq-section.css",
+      "faq-section.js"
     ]
   },
   {
@@ -631,7 +648,8 @@
     "ghost_version": ">=5.0.0",
     "files": [
       "switch.hbs",
-      "switch.css"
+      "switch.css",
+      "switch.js"
     ]
   },
   {
@@ -651,7 +669,8 @@
     "ghost_version": ">=5.0.0",
     "files": [
       "tooltip.hbs",
-      "tooltip.css"
+      "tooltip.css",
+      "tooltip.js"
     ]
   },
   {
@@ -701,7 +720,166 @@
     "ghost_version": ">=5.0.0",
     "files": [
       "mobile-dock.hbs",
-      "mobile-dock.css"
+      "mobile-dock.css",
+      "mobile-dock.js"
+    ]
+  },
+  {
+    "name": "load-more",
+    "description": "Progressive Load More pagination button that fetches the next Ghost archive page and appends post cards with zero-JS fallback.",
+    "category": "components:content",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "load-more.hbs",
+      "load-more.css",
+      "load-more.js"
+    ]
+  },
+  {
+    "name": "category-section",
+    "description": "One-line Ghost magazine topic section rendering a header, View All link, and 3-column post grid filtered by tag slug.",
+    "category": "components:content",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "category-section.hbs",
+      "category-section.css"
+    ]
+  },
+  {
+    "name": "post-carousel",
+    "description": "Smooth CSS scroll-snap horizontal showcase of Ghost posts with previous/next arrow controls and overlay/wide layouts.",
+    "category": "components:content",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "post-carousel.hbs",
+      "post-carousel.css",
+      "post-carousel.js"
+    ]
+  },
+  {
+    "name": "recommendations",
+    "description": "Styled editorial wrapper around Ghost native {{recommendations}} for cross-publication discovery.",
+    "category": "components:content",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "recommendations.hbs",
+      "recommendations.css"
+    ]
+  },
+  {
+    "name": "issue-archive",
+    "description": "Ultra-scannable newsletter archive index with tabular dates, titles, topic pills, and access badges.",
+    "category": "components:content",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "issue-archive.hbs",
+      "issue-archive.css",
+      "issue-archive.js"
+    ]
+  },
+  {
+    "name": "feature-grid",
+    "description": "3-column editorial value-proposition grid highlighting membership perks and publication benefits.",
+    "category": "components:members",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "feature-grid.hbs",
+      "feature-grid.css"
+    ]
+  },
+  {
+    "name": "testimonial-grid",
+    "description": "3-column reader testimonial and social-proof grid for membership and homepage landing sections.",
+    "category": "components:members",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "testimonial-grid.hbs",
+      "testimonial-grid.css"
+    ]
+  },
+  {
+    "name": "banner-cta",
+    "description": "High-contrast full-width promotional call-to-action banner for membership launches, books, podcasts, or events.",
+    "category": "components:members",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "banner-cta.hbs",
+      "banner-cta.css"
+    ]
+  },
+  {
+    "name": "contact-form",
+    "description": "Accessible drop-in Ghost contact form wired for Formspree, Web3Forms, or any custom POST endpoint.",
+    "category": "components:members",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "contact-form.hbs",
+      "contact-form.css",
+      "contact-form.js"
+    ]
+  },
+  {
+    "name": "logo-cloud",
+    "description": "Minimal monochrome press and reader-organization strip for creator and newsletter landing pages.",
+    "category": "components:members",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "logo-cloud.hbs",
+      "logo-cloud.css"
+    ]
+  },
+  {
+    "name": "drawer",
+    "description": "Accessible slide-over side panel built on native HTML <dialog> with left/right placement and backdrop blur.",
+    "category": "components:ui",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "drawer.hbs",
+      "drawer.css",
+      "drawer.js"
+    ]
+  },
+  {
+    "name": "cookie-banner",
+    "description": "Quiet GDPR-friendly cookie consent banner with localStorage persistence and a ghcn:consent custom event.",
+    "category": "components:layout",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "cookie-banner.hbs",
+      "cookie-banner.css",
+      "cookie-banner.js"
+    ]
+  },
+  {
+    "name": "copy-field",
+    "description": "Read-only copyable field with one-click clipboard button for RSS URLs, private podcast feeds, or share links.",
+    "category": "components:ui",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "copy-field.hbs",
+      "copy-field.css",
+      "copy-field.js"
+    ]
+  },
+  {
+    "name": "toast",
+    "description": "Accessible aria-live toast notification component exposing window.ghcnToast(message, variant) for site feedback.",
+    "category": "components:ui",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "toast.hbs",
+      "toast.css",
+      "toast.js"
+    ]
+  },
+  {
+    "name": "koenig-cards",
+    "description": "Token-aligned theme stylesheet and prose wrapper for all native Ghost Koenig editor cards (bookmark, callout, toggle, gallery, button, file, audio, product, signup, header, blockquote).",
+    "category": "components:content",
+    "ghost_version": ">=5.0.0",
+    "files": [
+      "koenig-cards.hbs",
+      "koenig-cards.css"
     ]
   }
 ]

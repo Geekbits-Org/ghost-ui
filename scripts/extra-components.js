@@ -36,8 +36,8 @@ const themeToggleScript = `/* ghostcn theme toggle: persists light/dark/system p
       const saved = localStorage.getItem(KEY);
       if (saved === 'light' || saved === 'dark' || saved === 'system') return saved;
     } catch {}
-    if (root.classList.contains('dark-mode') || root.classList.contains('dark')) return 'dark';
     if (root.classList.contains('auto-color')) return 'system';
+    if (root.classList.contains('dark-mode') || root.classList.contains('dark')) return 'dark';
     return 'light';
   }
 
@@ -83,12 +83,18 @@ const themeToggleScript = `/* ghostcn theme toggle: persists light/dark/system p
         });
       }
     });
+    window.addEventListener('storage', event => {
+      if (event.key === KEY) applyTheme(readPreference(), false);
+    });
     media.addEventListener?.('change', () => {
       if (readPreference() === 'system') applyTheme('system', false);
     });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  if (document.readyState === 'loading') {
+    applyTheme(readPreference(), false);
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  }
   else init();
 })();`;
 
@@ -147,7 +153,7 @@ const announcementScript = `/* ghostcn announcement bar: dismisses with sessionS
     document.querySelectorAll('[data-ghcn-announcement]').forEach(bar => {
       if (bar.dataset.ghcnAnnouncementReady) return;
       bar.dataset.ghcnAnnouncementReady = 'true';
-      const key = 'ghcn-announcement:' + (bar.dataset.storageKey || 'default');
+      const key = 'ghcn-announcement:' + (bar.dataset.storageKey || bar.textContent.trim());
       try {
         if (sessionStorage.getItem(key) === 'dismissed') { bar.hidden = true; return; }
       } catch {}
@@ -167,7 +173,7 @@ const announcementBar = extraComponent({
   name: 'announcement-bar',
   type: 'components:layout',
   description: 'Dismissible top publication announcement bar with optional link and session persistence.',
-  markup: `<div class="ghcn-announcement" data-ghcn-announcement data-variant="${choice('variant', ['default', 'secondary', 'outline'])}" data-storage-key="{{#if storageKey}}{{storageKey}}{{else}}default{{/if}}" role="region" aria-label="Announcement">
+  markup: `<div class="ghcn-announcement" data-ghcn-announcement data-variant="${choice('variant', ['default', 'secondary', 'outline'])}" data-storage-key="{{storageKey}}" role="region" aria-label="Announcement">
   <div class="ghcn-announcement__inner ghcn-container">
     <p class="ghcn-announcement__content">
       <span>{{#if text}}{{text}}{{else}}New issue out now — explore the latest stories.{{/if}}</span>
@@ -231,11 +237,13 @@ const readingProgressScript = `/* ghostcn reading progress: scroll-linked articl
         let ratio = 0;
         if (target) {
           const rect = target.getBoundingClientRect();
-          if (rect.height <= vh) continue;
+          bar.hidden = rect.height <= vh;
+          if (bar.hidden) continue;
           ratio = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height - vh)));
         } else {
           const doc = document.scrollingElement || document.documentElement;
-          if (doc.scrollHeight <= doc.clientHeight + 4) continue;
+          bar.hidden = doc.scrollHeight <= doc.clientHeight + 4;
+          if (bar.hidden) continue;
           ratio = Math.min(1, Math.max(0, doc.scrollTop / Math.max(1, doc.scrollHeight - doc.clientHeight)));
         }
         const percent = Math.round(ratio * 100);
@@ -245,6 +253,10 @@ const readingProgressScript = `/* ghostcn reading progress: scroll-linked articl
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(schedule);
+      entries.forEach(({target}) => observer.observe(target || document.body));
+    }
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
   }
@@ -299,7 +311,11 @@ const shareButtonsScript = `/* ghostcn share buttons: copy-link feedback and nat
       const shareTitle = root.dataset.shareTitle || document.title;
 
       if (copyBtn) {
+        const idleText = copyBtn.querySelector('[data-copy-label]')?.textContent;
+        let timer;
         copyBtn.addEventListener('click', async () => {
+          clearTimeout(timer);
+          root.querySelector('.ghcn-share__manual')?.remove();
           const label = copyBtn.querySelector('[data-copy-label]');
           try {
             if (navigator.clipboard?.writeText) {
@@ -309,17 +325,24 @@ const shareButtonsScript = `/* ghostcn share buttons: copy-link feedback and nat
               input.value = shareUrl;
               document.body.append(input);
               input.select();
-              document.execCommand('copy');
-              input.remove();
+              try { if (!document.execCommand('copy')) throw Error(); } finally { input.remove(); }
             }
             if (label) label.textContent = 'Copied';
             if (status) status.textContent = 'Link copied to clipboard.';
-            setTimeout(() => {
-              if (label) label.textContent = 'Copy link';
+            timer = setTimeout(() => {
+              if (label) label.textContent = idleText;
               if (status) status.textContent = '';
             }, 2000);
           } catch {
-            if (status) status.textContent = 'Could not copy link automatically.';
+            if (label) label.textContent = idleText;
+            if (status) status.textContent = 'Select Copy on your device.';
+            const manual = document.createElement('input');
+            manual.className = 'ghcn-share__manual';
+            manual.setAttribute('aria-label','Story link');
+            manual.readOnly = true;
+            manual.value = shareUrl;
+            root.append(manual);
+            manual.select();
           }
         });
       }
@@ -327,7 +350,9 @@ const shareButtonsScript = `/* ghostcn share buttons: copy-link feedback and nat
       if (nativeBtn && typeof navigator.share === 'function') {
         nativeBtn.hidden = false;
         nativeBtn.addEventListener('click', () => {
-          navigator.share({ title: shareTitle, url: shareUrl }).catch(() => {});
+          navigator.share({ title: shareTitle, url: shareUrl }).catch(error => {
+            if (error.name !== 'AbortError' && status) status.textContent = 'Sharing failed. Try Copy link.';
+          });
         });
       }
     });
@@ -413,15 +438,26 @@ const breadcrumbs = extraComponent({
       <a class="ghcn-breadcrumbs__link" href="{{@site.url}}" itemprop="item"><span itemprop="name">{{#if homeLabel}}{{homeLabel}}{{else}}Home{{/if}}</span></a>
       <meta itemprop="position" content="1" />
     </li>
+    {{#if sectionHref}}
+    <li class="ghcn-breadcrumbs__item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <a class="ghcn-breadcrumbs__link" href="{{sectionHref}}" itemprop="item"><span itemprop="name">{{#if sectionLabel}}{{sectionLabel}}{{else}}Archive{{/if}}</span></a>
+      <meta itemprop="position" content="2" />
+    </li>
+    {{#if collectionHref}}
+    <li class="ghcn-breadcrumbs__item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <a class="ghcn-breadcrumbs__link" href="{{collectionHref}}" itemprop="item"><span itemprop="name">{{#if collectionLabel}}{{collectionLabel}}{{else}}Collection{{/if}}</span></a>
+      <meta itemprop="position" content="3" />
+    </li>
+    {{/if}}{{/if}}
     {{#if primary_tag}}
     <li class="ghcn-breadcrumbs__item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
       <a class="ghcn-breadcrumbs__link" href="{{primary_tag.url}}" itemprop="item"><span itemprop="name">{{primary_tag.name}}</span></a>
-      <meta itemprop="position" content="2" />
+      <meta itemprop="position" content="{{#if sectionHref}}{{#if collectionHref}}4{{else}}3{{/if}}{{else}}2{{/if}}" />
     </li>
     {{/if}}
     <li class="ghcn-breadcrumbs__item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
       <span class="ghcn-breadcrumbs__current" aria-current="page" itemprop="name">{{#if current}}{{current}}{{else}}{{#if title}}{{title}}{{else}}{{#if name}}{{name}}{{else}}{{@site.title}}{{/if}}{{/if}}{{/if}}</span>
-      <meta itemprop="position" content="{{#if primary_tag}}3{{else}}2{{/if}}" />
+      <meta itemprop="position" content="{{#if sectionHref}}{{#if collectionHref}}{{#if primary_tag}}5{{else}}4{{/if}}{{else}}{{#if primary_tag}}4{{else}}3{{/if}}{{/if}}{{else}}{{#if primary_tag}}3{{else}}2{{/if}}{{/if}}" />
     </li>
   </ol>
 </nav>`,

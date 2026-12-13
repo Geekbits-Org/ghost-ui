@@ -120,6 +120,7 @@ const searchTriggerScript = `/* ghostcn search trigger: opens Ghost native searc
     if (document.documentElement.dataset.ghcnSearchShortcutReady) return;
     document.documentElement.dataset.ghcnSearchShortcutReady = 'true';
     document.addEventListener('keydown', event => {
+      if (event.defaultPrevented || event.isComposing || event.repeat || isEditable(event.target) || document.querySelector('dialog[open]')) return;
       const trigger = document.querySelector('[data-ghcn-search-trigger][data-ghost-search]');
       if (!trigger) return;
       const isCmdK = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
@@ -192,6 +193,59 @@ ${focusWithin('.ghcn-search-trigger')}`,
 // 3. tier-comparison
 const checkSvg = '<svg class="ghcn-tier-compare__check" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg>';
 
+const tierRow = `        <tr class="ghcn-tier-compare__row{{#match type "paid"}} is-paid{{/match}}">
+          <th scope="row" class="ghcn-tier-compare__plan">
+            <div class="ghcn-tier-compare__plan-head">
+              <span class="ghcn-tier-compare__name">{{name}}</span>
+              <span class="ghcn-tier-compare__badge">{{#match type "free"}}Free{{else}}Paid{{/match}}</span>
+            </div>
+            {{#if description}}<p class="ghcn-tier-compare__plan-desc">{{description}}</p>{{/if}}
+          </th>
+          <td class="ghcn-tier-compare__price" data-label="Monthly">
+            {{#match type "free"}}
+              <span class="ghcn-tier-compare__amount">Free</span>
+            {{else}}
+              {{#if monthly_price}}
+                <span class="ghcn-tier-compare__amount">{{price monthly_price currency=currency}}</span><span class="ghcn-tier-compare__period">/mo</span>
+              {{else}}—{{/if}}
+            {{/match}}
+          </td>
+          <td class="ghcn-tier-compare__price" data-label="Yearly">
+            {{#match type "free"}}
+              <span class="ghcn-tier-compare__amount">Free</span>
+            {{else}}
+              {{#if yearly_price}}
+                <span class="ghcn-tier-compare__amount">{{price yearly_price currency=currency}}</span><span class="ghcn-tier-compare__period">/yr</span>
+              {{else}}—{{/if}}
+            {{/match}}
+          </td>
+          <td class="ghcn-tier-compare__benefits" data-label="Included">
+            {{#if benefits}}
+            <ul class="ghcn-tier-compare__list">
+              {{#foreach benefits}}
+              <li>${checkSvg}<span>{{this}}</span></li>
+              {{/foreach}}
+            </ul>
+            {{else}}—{{/if}}
+          </td>
+          <td class="ghcn-tier-compare__action">
+            {{#match type "free"}}
+              {{#if @member}}
+                <a class="ghcn-tier-compare__cta ghcn-tier-compare__cta--secondary" href="#/portal/account" data-portal="account">Manage</a>
+              {{else}}
+                <a class="ghcn-tier-compare__cta ghcn-tier-compare__cta--secondary" href="#/portal/signup/free" data-portal="signup/free">Join free</a>
+              {{/if}}
+            {{else}}
+              {{#if @member}}
+                <a class="ghcn-tier-compare__cta" href="#/portal/account/plans" data-portal="account/plans">{{#if @member.paid}}Manage plan{{else}}Upgrade membership{{/if}}</a>
+              {{else}}
+                {{#if monthly_price}}<a class="ghcn-tier-compare__cta" href="#/portal/signup/{{id}}/monthly" data-portal="signup/{{id}}/monthly" aria-label="Choose {{name}} monthly">Monthly</a>{{/if}}
+                {{#if yearly_price}}<a class="ghcn-tier-compare__cta" href="#/portal/signup/{{id}}/yearly" data-portal="signup/{{id}}/yearly" aria-label="Choose {{name}} yearly">Yearly</a>{{/if}}
+              {{/if}}
+            {{/match}}
+          </td>
+        </tr>`;
+
 const tierComparison = growthComponent({
   name: 'tier-comparison',
   type: 'components:members',
@@ -219,57 +273,13 @@ const tierComparison = growthComponent({
       </thead>
       <tbody>
         {{#foreach tiers}}
-        <tr class="ghcn-tier-compare__row{{#match type "paid"}} is-paid{{/match}}">
-          <th scope="row" class="ghcn-tier-compare__plan">
-            <div class="ghcn-tier-compare__plan-head">
-              <span class="ghcn-tier-compare__name">{{name}}</span>
-              <span class="ghcn-tier-compare__badge">{{#match type "free"}}Free{{else}}Paid{{/match}}</span>
-            </div>
-            {{#if description}}<p class="ghcn-tier-compare__plan-desc">{{description}}</p>{{/if}}
-          </th>
-          <td class="ghcn-tier-compare__price" data-label="Monthly">
-            {{#match type "free"}}
-              <span class="ghcn-tier-compare__amount">$0</span><span class="ghcn-tier-compare__period">/mo</span>
-            {{else}}
-              {{#if monthly_price}}
-                <span class="ghcn-tier-compare__amount">{{price monthly_price currency=currency}}</span><span class="ghcn-tier-compare__period">/mo</span>
-              {{else}}—{{/if}}
-            {{/match}}
-          </td>
-          <td class="ghcn-tier-compare__price" data-label="Yearly">
-            {{#match type "free"}}
-              <span class="ghcn-tier-compare__amount">$0</span><span class="ghcn-tier-compare__period">/yr</span>
-            {{else}}
-              {{#if yearly_price}}
-                <span class="ghcn-tier-compare__amount">{{price yearly_price currency=currency}}</span><span class="ghcn-tier-compare__period">/yr</span>
-              {{else}}—{{/if}}
-            {{/match}}
-          </td>
-          <td class="ghcn-tier-compare__benefits" data-label="Included">
-            {{#if benefits}}
-            <ul class="ghcn-tier-compare__list">
-              {{#foreach benefits}}
-              <li>${checkSvg}<span>{{this}}</span></li>
-              {{/foreach}}
-            </ul>
-            {{else}}—{{/if}}
-          </td>
-          <td class="ghcn-tier-compare__action">
-            {{#match type "free"}}
-              {{#if @member}}
-                <a class="ghcn-tier-compare__cta ghcn-tier-compare__cta--secondary" href="#/portal/account" data-portal="account">Manage</a>
-              {{else}}
-                <a class="ghcn-tier-compare__cta ghcn-tier-compare__cta--secondary" href="#/portal/signup" data-portal="signup">Join free</a>
-              {{/if}}
-            {{else}}
-              {{#if @member.paid}}
-                <a class="ghcn-tier-compare__cta" href="#/portal/account/plans" data-portal="account/plans">Manage plan</a>
-              {{else}}
-                <a class="ghcn-tier-compare__cta" href="#/portal/signup/{{id}}/monthly" data-portal="signup/{{id}}/monthly">Choose {{name}}</a>
-              {{/if}}
-            {{/match}}
-          </td>
-        </tr>
+        {{#match type "free"}}
+          ${tierRow}
+        {{else}}
+          {{#if @site.paid_members_enabled}}
+            {{#if monthly_price}}${tierRow}{{else if yearly_price}}${tierRow}{{/if}}
+          {{/if}}
+        {{/match}}
         {{/foreach}}
       </tbody>
     </table>
@@ -349,7 +359,7 @@ const socialLinks = growthComponent({
   name: 'social-links',
   type: 'components:layout',
   description: 'Accessible social channel icon bar reading Ghost site accounts with optional Bluesky, GitHub, LinkedIn, YouTube, Instagram, email, and RSS.',
-  markup: `<nav class="ghcn-social-links" data-variant="${choice('variant', ['default', 'outline', 'ghost', 'pill'])}" data-size="${choice('size', sizes)}" aria-label="{{#if ariaLabel}}{{ariaLabel}}{{else}}Social links{{/if}}">
+  markup: `<nav class="ghcn-social-links"{{#if showLabels}} data-labels{{/if}} data-variant="${choice('variant', ['default', 'outline', 'ghost', 'pill'])}" data-size="${choice('size', sizes)}" aria-label="{{#if ariaLabel}}{{ariaLabel}}{{else}}Social links{{/if}}">
   {{#if @site.twitter}}
   <a class="ghcn-social-links__link" href="{{social_url type="twitter"}}" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter">${icons.x}<span class="ghcn-social-links__label">X</span></a>
   {{/if}}

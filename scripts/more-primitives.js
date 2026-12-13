@@ -80,8 +80,26 @@ const tabsScript = `/* ghostcn tabs: accessible WAI-ARIA tablist with arrow-key 
       const panels = [...root.querySelectorAll('[data-tab-panel]')];
       if (!buttons.length || !panels.length) return;
       root.dataset.ghcnTabsReady = 'true';
+      const uid = 'ghcn-tabs-' + [...document.querySelectorAll('[data-ghcn-tabs]')].indexOf(root);
+      buttons.forEach((btn, index) => {
+        const panel = panels[index];
+        btn.id = uid + '-tab-' + index;
+        panel.id = uid + '-panel-' + index;
+        btn.setAttribute('aria-controls', panel.id);
+        panel.setAttribute('aria-labelledby', btn.id);
+        panel.tabIndex = 0;
+      });
       const activate = (index, focus) => {
         const idx = ((index % buttons.length) + buttons.length) % buttons.length;
+        const last = buttons.find(btn => btn.getAttribute('aria-selected') === 'true');
+        const active = buttons[idx];
+        if (last && active !== last && root.dataset.variant === 'default' && active.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const from = last.getBoundingClientRect(), to = active.getBoundingClientRect();
+          if (from.top === to.top && to.width) {
+            active.animate([{ transform: 'translateX(' + (from.left - to.left + (from.width - to.width) / 2) + 'px) scaleX(' + from.width / to.width + ')' }, { transform: 'none' }],
+              { pseudoElement: '::after', duration: 160, easing: 'cubic-bezier(.2,.75,.22,1)' });
+          }
+        }
         buttons.forEach((btn, i) => {
           const active = i === idx;
           btn.setAttribute('aria-selected', String(active));
@@ -93,8 +111,8 @@ const tabsScript = `/* ghostcn tabs: accessible WAI-ARIA tablist with arrow-key 
       buttons.forEach((btn, index) => {
         btn.addEventListener('click', () => activate(index, false));
         btn.addEventListener('keydown', event => {
-          if (event.key === 'ArrowRight') { event.preventDefault(); activate(index + 1, true); }
-          else if (event.key === 'ArrowLeft') { event.preventDefault(); activate(index - 1, true); }
+          if (event.key === 'ArrowRight') { event.preventDefault(); activate(index + (getComputedStyle(root).direction === 'rtl' ? -1 : 1), true); }
+          else if (event.key === 'ArrowLeft') { event.preventDefault(); activate(index + (getComputedStyle(root).direction === 'rtl' ? 1 : -1), true); }
           else if (event.key === 'Home') { event.preventDefault(); activate(0, true); }
           else if (event.key === 'End') { event.preventDefault(); activate(buttons.length - 1, true); }
         });
@@ -112,19 +130,19 @@ const tabs = uiComponent({
   markup: `<div class="ghcn-tabs" data-ghcn-tabs data-variant="${choice('variant', ['default', 'pills', 'boxed'])}">
   <div class="ghcn-tabs__list" role="tablist" aria-label="{{#if ariaLabel}}{{ariaLabel}}{{else}}Content tabs{{/if}}">
     <button type="button" class="ghcn-tabs__trigger" role="tab" data-tab-trigger aria-selected="true" tabindex="0">{{#if tab1Label}}{{tab1Label}}{{else}}Overview{{/if}}</button>
-    {{#if tab2Label}}<button type="button" class="ghcn-tabs__trigger" role="tab" data-tab-trigger aria-selected="false" tabindex="-1">{{tab2Label}}</button>{{/if}}
-    {{#if tab3Label}}<button type="button" class="ghcn-tabs__trigger" role="tab" data-tab-trigger aria-selected="false" tabindex="-1">{{tab3Label}}</button>{{/if}}
+    {{#if tab2Label}}<button type="button" class="ghcn-tabs__trigger" role="tab" data-tab-trigger aria-selected="false">{{tab2Label}}</button>{{/if}}
+    {{#if tab3Label}}<button type="button" class="ghcn-tabs__trigger" role="tab" data-tab-trigger aria-selected="false">{{tab3Label}}</button>{{/if}}
   </div>
   <div class="ghcn-tabs__panel" role="tabpanel" data-tab-panel>
     {{#> @partial-block}}{{#if tab1Body}}<p>{{tab1Body}}</p>{{else}}<p>Use tabs to organize related content without cluttering the page.</p>{{/if}}{{/@partial-block}}
   </div>
   {{#if tab2Label}}
-  <div class="ghcn-tabs__panel" role="tabpanel" data-tab-panel hidden>
+  <div class="ghcn-tabs__panel" role="tabpanel" data-tab-panel>
     {{#if tab2Body}}<p>{{tab2Body}}</p>{{/if}}
   </div>
   {{/if}}
   {{#if tab3Label}}
-  <div class="ghcn-tabs__panel" role="tabpanel" data-tab-panel hidden>
+  <div class="ghcn-tabs__panel" role="tabpanel" data-tab-panel>
     {{#if tab3Body}}<p>{{tab3Body}}</p>{{/if}}
   </div>
   {{/if}}
@@ -277,11 +295,11 @@ const dropdown = uiComponent({
     <span>{{#if label}}{{label}}{{else}}Menu{{/if}}</span>
     <svg class="ghcn-dropdown__chevron" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>
   </summary>
-  <div class="ghcn-dropdown__menu" role="menu">
+  <div class="ghcn-dropdown__menu">
     {{#> @partial-block}}
-      {{#if item1Label}}<a class="ghcn-dropdown__item" role="menuitem" href="{{#if item1Href}}{{item1Href}}{{else}}#{{/if}}">{{item1Label}}</a>{{/if}}
-      {{#if item2Label}}<a class="ghcn-dropdown__item" role="menuitem" href="{{#if item2Href}}{{item2Href}}{{else}}#{{/if}}">{{item2Label}}</a>{{/if}}
-      {{#if item3Label}}<a class="ghcn-dropdown__item" role="menuitem" href="{{#if item3Href}}{{item3Href}}{{else}}#{{/if}}">{{item3Label}}</a>{{/if}}
+      {{#if item1Label}}<a class="ghcn-dropdown__item" href="{{#if item1Href}}{{item1Href}}{{else}}#{{/if}}">{{item1Label}}</a>{{/if}}
+      {{#if item2Label}}<a class="ghcn-dropdown__item" href="{{#if item2Href}}{{item2Href}}{{else}}#{{/if}}">{{item2Label}}</a>{{/if}}
+      {{#if item3Label}}<a class="ghcn-dropdown__item" href="{{#if item3Href}}{{item3Href}}{{else}}#{{/if}}">{{item3Label}}</a>{{/if}}
     {{/@partial-block}}
   </div>
 </details>`,
@@ -327,7 +345,7 @@ const separator = uiComponent({
   <span class="ghcn-separator__line" aria-hidden="true"></span>
 </div>
 {{else}}
-<hr class="ghcn-separator" data-variant="${choice('variant', ['default', 'dashed', 'ornament'])}" />
+<hr class="ghcn-separator"{{#if decorative}} aria-hidden="true"{{/if}} data-variant="${choice('variant', ['default', 'dashed', 'ornament'])}" />
 {{/if}}`,
   css: `${base('.ghcn-separator')}
 .ghcn-separator { margin-block: 28px; width: 100%; }
@@ -354,8 +372,8 @@ const emptyState = uiComponent({
   <span class="ghcn-empty-state__icon" aria-hidden="true">
     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg>
   </span>
-  <h3 class="ghcn-empty-state__title">{{#if heading}}{{heading}}{{else}}Nothing here yet{{/if}}</h3>
-  <p class="ghcn-empty-state__description">{{#if description}}{{description}}{{else}}New stories will appear here as soon as they are published.{{/if}}</p>
+  <h3 class="ghcn-empty-state__title">{{#if heading}}{{heading}}{{else}}{{#match reason "search"}}No matching stories{{else match reason "filtered"}}No stories match these filters{{else}}Nothing here yet{{/match}}{{/if}}</h3>
+  <p class="ghcn-empty-state__description">{{#if description}}{{description}}{{else}}{{#match reason "search"}}Try a shorter search or check your spelling.{{else match reason "filtered"}}Remove a filter to see more stories.{{else}}New stories will appear here as soon as they are published.{{/match}}{{/if}}</p>
   {{#if actionText}}<div class="ghcn-empty-state__actions"><a class="ghcn-button ghcn-button--outline" href="{{#if actionHref}}{{actionHref}}{{else}}{{@site.url}}{{/if}}">{{actionText}}</a></div>{{/if}}
 </div>`,
   css: `${base('.ghcn-empty-state')}
@@ -384,7 +402,7 @@ const textarea = uiComponent({
   markup: `<div class="ghcn-ui-textarea" data-variant="${choice('variant', ['default', 'filled'])}" data-size="${choice('size', sizes)}">
   <label class="ghcn-ui-textarea__label">
     <span class="ghcn-ui-textarea__label-text">{{#if label}}{{label}}{{else}}Message{{/if}}{{#if required}} (required){{/if}}</span>
-    <textarea class="ghcn-ui-textarea__control" rows="{{#if rows}}{{rows}}{{else}}4{{/if}}"{{#if id}} id="{{id}}"{{/if}}{{#if name}} name="{{name}}"{{/if}}{{#if placeholder}} placeholder="{{placeholder}}"{{/if}}{{#if required}} required{{/if}}{{#if disabled}} disabled{{/if}}{{#if invalid}} aria-invalid="true"{{/if}}{{#if hint}}{{#if hintId}} aria-describedby="{{hintId}}"{{/if}}{{/if}}>{{value}}</textarea>
+    <textarea class="ghcn-ui-textarea__control"{{#if autoGrow}} data-grow{{/if}}{{#if maxLength}} maxlength="{{maxLength}}"{{/if}} rows="{{#if rows}}{{rows}}{{else}}4{{/if}}"{{#if id}} id="{{id}}"{{/if}}{{#if name}} name="{{name}}"{{/if}}{{#if placeholder}} placeholder="{{placeholder}}"{{/if}}{{#if required}} required{{/if}}{{#if disabled}} disabled{{/if}}{{#if errorText}} data-error="{{errorText}}"{{/if}}{{#if invalid}} aria-invalid="true"{{/if}}{{#if hint}}{{#if hintId}} aria-describedby="{{hintId}}"{{/if}}{{/if}}>{{value}}</textarea>
   </label>
   {{#if hint}}<p class="ghcn-ui-textarea__hint"{{#if hintId}} id="{{hintId}}"{{/if}}>{{hint}}</p>{{/if}}
 </div>`,
@@ -427,12 +445,12 @@ const select = uiComponent({
   <label class="ghcn-ui-select__label">
     <span class="ghcn-ui-select__label-text">{{#if label}}{{label}}{{else}}Topic{{/if}}{{#if required}} (required){{/if}}</span>
     <span class="ghcn-ui-select__wrap">
-      <select class="ghcn-ui-select__control"{{#if id}} id="{{id}}"{{/if}}{{#if name}} name="{{name}}"{{/if}}{{#if required}} required{{/if}}{{#if disabled}} disabled{{/if}}{{#if invalid}} aria-invalid="true"{{/if}}{{#if hint}}{{#if hintId}} aria-describedby="{{hintId}}"{{/if}}{{/if}}>
+      <select class="ghcn-ui-select__control"{{#if id}} id="{{id}}"{{/if}}{{#if name}} name="{{name}}"{{/if}}{{#if required}} required{{/if}}{{#if disabled}} disabled{{/if}}{{#if errorText}} data-error="{{errorText}}"{{/if}}{{#if invalid}} aria-invalid="true"{{/if}}{{#if hint}}{{#if hintId}} aria-describedby="{{hintId}}"{{/if}}{{/if}}>
         {{#> @partial-block}}
-          {{#if placeholder}}<option value="" disabled selected>{{placeholder}}</option>{{/if}}
-          {{#if option1}}<option value="{{option1}}">{{option1}}</option>{{/if}}
-          {{#if option2}}<option value="{{option2}}">{{option2}}</option>{{/if}}
-          {{#if option3}}<option value="{{option3}}">{{option3}}</option>{{/if}}
+          {{#if placeholder}}<option value=""{{#if required}} disabled{{/if}}{{#unless selected}} selected{{/unless}}>{{placeholder}}</option>{{/if}}
+          {{#if option1}}<option value="{{#if option1Value}}{{option1Value}}{{else}}{{option1}}{{/if}}"{{#match selected "1"}} selected{{/match}}>{{option1}}</option>{{/if}}
+          {{#if option2}}<option value="{{#if option2Value}}{{option2Value}}{{else}}{{option2}}{{/if}}"{{#match selected "2"}} selected{{/match}}>{{option2}}</option>{{/if}}
+          {{#if option3}}<option value="{{#if option3Value}}{{option3Value}}{{else}}{{option3}}{{/if}}"{{#match selected "3"}} selected{{/match}}>{{option3}}</option>{{/if}}
         {{/@partial-block}}
       </select>
       <svg class="ghcn-ui-select__chevron" aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>

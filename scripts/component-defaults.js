@@ -1,3 +1,9 @@
+const fs = require('fs');
+const path = require('path');
+function behavior(name) {
+  return fs.readFileSync(path.join(__dirname, 'behaviors', name + '.js'), 'utf8').trim();
+}
+
 const defaults = require('../packages/cli/src/utils/design-defaults.json');
 
 // Keep copied component CSS self-contained: older themes can use the new
@@ -17,4 +23,4 @@ const focus = 'outline: 2px solid var(--ring, currentColor); outline-offset: 2px
 const focusWithin = selector => `${selector}:focus-visible, :where(${selector}) :focus-visible { ${focus} }`;
 const grid = (minimum = 280) => `display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, ${minimum}px), 1fr)); gap: ${token('grid-gap')};`;
 
-module.exports = { token, section, wideSection, sectionTitle, displayTitle, surface, cardTitle, focus, focusWithin, grid };
+module.exports = { behavior, token, section, wideSection, sectionTitle, displayTitle, surface, cardTitle, focus, focusWithin, grid };

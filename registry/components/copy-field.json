@@ -1,0 +1,77 @@
+{
+  "name": "copy-field",
+  "type": "components:ui",
+  "description": "Read-only copyable field with one-click clipboard button for RSS URLs, private podcast feeds, or share links.",
+  "dependencies": [],
+  "ghost_version": ">=5.0.0",
+  "parameters": {
+    "variant": {
+      "description": "Surface style: default or filled.",
+      "options": [
+        "default",
+        "filled"
+      ],
+      "default": "default"
+    },
+    "size": {
+      "description": "Control scale: sm, default, or lg.",
+      "options": [
+        "sm",
+        "default",
+        "lg"
+      ],
+      "default": "default"
+    },
+    "label": {
+      "description": "Optional field label."
+    },
+    "value": {
+      "description": "Read-only text to copy.",
+      "default": "https://example.com/rss/"
+    },
+    "buttonText": {
+      "description": "Copy button label.",
+      "default": "Copy"
+    },
+    "hint": {
+      "description": "Optional helper text below the field."
+    }
+  },
+  "files": [
+    {
+      "name": "copy-field.hbs",
+      "type": "partial",
+      "target": "partials/components/copy-field.hbs",
+      "content": "{{!-- Styling parameters: class, inputClass, buttonClass --}}\n{{#with this as |ghostcnStyles|}}\n<div class=\"ghcn-copy-field{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-ghcn-copy-field data-variant=\"{{#match variant \"filled\"}}filled{{else}}default{{/match}}\" data-size=\"{{#match size \"sm\"}}sm{{else}}{{#match size \"lg\"}}lg{{else}}default{{/match}}{{/match}}\">\n  {{#if label}}<label class=\"ghcn-copy-field__label\">{{label}}</label>{{/if}}\n  <div class=\"ghcn-copy-field__row\">\n    <input class=\"ghcn-copy-field__input{{#if ghostcnStyles.inputClass}} {{ghostcnStyles.inputClass}}{{/if}}\" data-copy-input type=\"text\" readonly value=\"{{#if value}}{{value}}{{else}}https://example.com/rss/{{/if}}\" aria-label=\"{{#if label}}{{label}}{{else}}Copyable value{{/if}}\" />\n    <button type=\"button\" class=\"ghcn-copy-field__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}}\" data-copy-btn>\n      <svg class=\"ghcn-copy-field__icon-copy\" aria-hidden=\"true\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"5\" width=\"8.5\" height=\"8.5\" rx=\"1.5\"/><path d=\"M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5\"/></svg>\n      <svg class=\"ghcn-copy-field__icon-check\" aria-hidden=\"true\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 8.5 6.5 12 13 4\"/></svg>\n      <span data-copy-label>{{#if buttonText}}{{buttonText}}{{else}}Copy{{/if}}</span>\n    </button>\n  </div>\n  {{#if hint}}<p class=\"ghcn-copy-field__hint\">{{hint}}</p>{{/if}}\n</div>\n{{/with}}"
+    },
+    {
+      "name": "copy-field.css",
+      "type": "style",
+      "target": "assets/css/components/copy-field.css",
+      "content": ".ghcn-copy-field { box-sizing: border-box; display: grid; gap: 6px; width: 100%; max-width: 480px; font-family: inherit; }\n.ghcn-copy-field *, .ghcn-copy-field *::before, .ghcn-copy-field *::after { box-sizing: border-box; }\n.ghcn-copy-field__label { font-size: 13px; font-weight: 600; color: var(--foreground); }\n.ghcn-copy-field__row { display: flex; align-items: stretch; gap: 6px; padding: 4px; border: 1px solid var(--input, var(--border)); border-radius: calc(var(--ghcn-control-radius, var(--radius, 8px)) + 2px); background: var(--card, var(--background)); }\n.ghcn-copy-field:where([data-variant=\"filled\"]) .ghcn-copy-field__row { background: var(--secondary); border-color: transparent; }\n.ghcn-copy-field__input { flex: 1 1 auto; min-width: 0; min-height: 34px; padding: 0 10px; border: 0; background: transparent; color: var(--foreground); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; outline: none; }\n.ghcn-copy-field__btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--ghcn-control-radius, var(--radius, 8px)); background: var(--background); color: var(--foreground); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; }\n.ghcn-copy-field__btn:hover { background: var(--secondary); }\n.ghcn-copy-field__icon-check { display: none; }\n.ghcn-copy-field__btn[data-copied=\"true\"] { border-color: var(--primary); color: var(--primary); }\n.ghcn-copy-field__btn[data-copied=\"true\"] .ghcn-copy-field__icon-copy { display: none; }\n.ghcn-copy-field__btn[data-copied=\"true\"] .ghcn-copy-field__icon-check { display: inline-block; }\n.ghcn-copy-field:where([data-size=\"sm\"]) .ghcn-copy-field__input, .ghcn-copy-field:where([data-size=\"sm\"]) .ghcn-copy-field__btn { min-height: 28px; font-size: 12px; }\n.ghcn-copy-field:where([data-size=\"lg\"]) .ghcn-copy-field__input, .ghcn-copy-field:where([data-size=\"lg\"]) .ghcn-copy-field__btn { min-height: 42px; font-size: 14px; }\n.ghcn-copy-field__hint { margin: 0; font-size: 12.5px; color: var(--muted-foreground); }\n.ghcn-copy-field:focus-visible, :where(.ghcn-copy-field) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }\n.ghcn-copy-field { min-inline-size: 0; overflow-wrap: break-word; }\n\n.ghcn-copy-field :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"]):where(:not(:disabled,[aria-disabled=\"true\"])) {\n  touch-action: manipulation;\n  transition: background-color var(--ghcn-release, 140ms), color var(--ghcn-release, 140ms), border-color var(--ghcn-release, 140ms), box-shadow var(--ghcn-release, 140ms), opacity var(--ghcn-release, 140ms), transform var(--ghcn-release, 140ms) var(--ghcn-ease-out, cubic-bezier(.2,.75,.22,1)), translate var(--ghcn-release, 140ms) var(--ghcn-ease-out, cubic-bezier(.2,.75,.22,1));\n}\n.ghcn-copy-field :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"]):active:where(:not(:disabled,[aria-disabled=\"true\"])) {\n  translate: 0 1px;\n  box-shadow: inset 0 1px 3px rgb(0 0 0 / .16);\n  transition-duration: var(--ghcn-press, 80ms);\n}\n.ghcn-copy-field :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"]):is(:disabled,[aria-disabled=\"true\"]) { cursor: not-allowed; translate: none; }\n@media (pointer: coarse) {\n  .ghcn-copy-field :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"]) { min-block-size: var(--ghcn-touch-size, 44px); min-inline-size: var(--ghcn-touch-size, 44px); }\n}\n@media (forced-colors: active) {\n  .ghcn-copy-field :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"]):focus-visible { outline: 2px solid Highlight; }\n  .ghcn-copy-field :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"])[aria-pressed=\"true\"], .ghcn-copy-field :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"])[aria-selected=\"true\"] { outline: 2px solid Highlight; outline-offset: -3px; }\n}\n\n@media (pointer: coarse) {\n  .ghcn-copy-field :is(input:not([type=\"radio\"],[type=\"checkbox\"],[aria-hidden]),textarea,select) { font-size: 16px; min-height: var(--ghcn-touch-size, 44px); }\n}\n\n.ghcn-copy-field__btn { justify-content: center; min-width: 98px; }\n.ghcn-copy-field__row:focus-within { outline: 2px solid var(--ring); outline-offset: 2px; }\n.ghcn-copy-field__btn[data-copied] .ghcn-copy-field__icon-check { animation: ghcn-check var(--ghcn-indicator, 160ms) var(--ghcn-ease-out, cubic-bezier(.2,.75,.22,1)); }\n@keyframes ghcn-check { from { opacity:0; scale:.75; } }\n\n@media (prefers-reduced-motion: reduce) {\n  .ghcn-copy-field, .ghcn-copy-field *, .ghcn-copy-field *::before, .ghcn-copy-field *::after, .ghcn-copy-field::before, .ghcn-copy-field::after {\n    transition-duration: 0s !important; animation: none !important; scroll-behavior: auto !important; translate: none !important;\n  }\n  .ghcn-copy-field :is(img,svg):not([aria-checked]), .ghcn-copy-field:hover img { scale: none; }\n}"
+    },
+    {
+      "name": "copy-field.js",
+      "type": "js",
+      "target": "assets/js/components/copy-field.js",
+      "content": "/* ghostcn copy-field: one-click clipboard copy with accessible status confirmation, CSP-safe. */\n(() => {\n  function init() {\n    document.querySelectorAll('[data-ghcn-copy-field]').forEach(root => {\n      if (root.dataset.ghcnCopyFieldReady) return;\n      const input = root.querySelector('[data-copy-input]');\n      const btn = root.querySelector('[data-copy-btn]');\n      const label = root.querySelector('[data-copy-label]');\n      if (!input || !btn) return;\n      root.dataset.ghcnCopyFieldReady = 'true';\n      const defaultText = label ? label.textContent : 'Copy';\n      const uid = 'ghcn-copy-' + [...document.querySelectorAll('[data-ghcn-copy-field]')].indexOf(root);\n      input.id = uid;\n      root.querySelector('label')?.setAttribute('for',uid);\n      const hint = root.querySelector('.ghcn-copy-field__hint');\n      if (hint) { hint.id = uid + '-hint'; input.setAttribute('aria-describedby', hint.id); }\n      const status = document.createElement('span');\n      status.setAttribute('role','status');\n      root.append(status);\n      let timer;\n\n      btn.addEventListener('click', async () => {\n        try {\n          clearTimeout(timer);\n          await navigator.clipboard.writeText(input.value);\n          status.className = 'ghcn-sr-only';\n          status.textContent = 'Copied to clipboard.';\n          btn.dataset.copied = 'true';\n          if (label) label.textContent = 'Copied';\n          timer = setTimeout(() => {\n            status.textContent = \"\"; delete btn.dataset.copied; if (label) label.textContent = defaultText; }, 1800);\n        } catch {\n          delete btn.dataset.copied;\n          if (label) label.textContent = defaultText;\n          input.select();\n          status.className = 'ghcn-copy-field__hint';\n          status.textContent = 'Text selected. Use your device’s Copy command.';\n        }\n      });\n    });\n  }\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });\n  else init();\n})();"
+    }
+  ],
+  "gscan": {
+    "rules_satisfied": [
+      "GS010-PJ-VALID"
+    ],
+    "notes": "Uses navigator.clipboard with graceful select() fallback."
+  },
+  "styleSlots": {
+    "class": [
+      ".ghcn-copy-field"
+    ],
+    "inputClass": [
+      ".ghcn-copy-field__input"
+    ],
+    "buttonClass": [
+      ".ghcn-copy-field__btn"
+    ]
+  }
+}

@@ -41,7 +41,7 @@ const siteHeader = {
         </div>
 
         <details class="ghcn-header__mobile">
-            <summary class="ghcn-icon-button ghcn-button--outline" aria-label="Open navigation">
+            <summary class="ghcn-icon-button ghcn-button--outline" aria-label="Menu">
                 <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             </summary>
             <div class="ghcn-header__panel">
@@ -114,7 +114,7 @@ const siteFooter = {
             <a href="{{@site.url}}">{{@site.title}}</a>
             {{#if @site.description}}<p>{{@site.description}}</p>{{/if}}
         </div>
-        <nav class="ghcn-footer__nav" aria-label="Footer navigation">{{navigation type="secondary"}}</nav>
+        <nav class="ghcn-footer__nav" aria-label="{{t "Footer navigation"}}">{{navigation type="secondary"}}</nav>
         <div class="ghcn-footer__social">
             {{#if @site.facebook}}<a href="{{social_url type="facebook"}}" target="_blank" rel="noopener">Facebook</a>{{/if}}
             {{#if @site.twitter}}<a href="{{social_url type="twitter"}}" target="_blank" rel="noopener">X</a>{{/if}}
@@ -122,7 +122,8 @@ const siteFooter = {
         </div>
     </div>
     <div class="ghcn-footer__legal ghcn-container">
-        <span>&copy; {{date format="YYYY"}} {{@site.title}}</span>
+        {{#if cookiePreferences}}<button type="button" data-ghcn-cookie-open>{{t "Cookie preferences"}}</button>{{/if}}
+        <span>{{#if copyright}}{{copyright}}{{else if @custom.footer_copyright}}{{@custom.footer_copyright}}{{else}}&copy; {{date format="YYYY"}} {{@site.title}}{{/if}}</span>
         <span>Published with <a href="https://ghost.org" target="_blank" rel="noopener">Ghost</a></span>
     </div>
 </footer>`
@@ -162,7 +163,7 @@ const featuredPosts = {
 <section class="ghcn-featured ghcn-container" aria-label="Featured posts">
     <div class="ghcn-featured__heading">
         <div><span class="ghcn-badge">Featured</span><h2 class="ghcn-featured__title">Editor’s picks</h2></div>
-        <a href="{{@site.url}}">View all posts <span aria-hidden="true">&rarr;</span></a>
+        {{#if ghostcnStyles.archiveHref}}<a href="{{ghostcnStyles.archiveHref}}">View all posts <span aria-hidden="true">&rarr;</span></a>{{/if}}
     </div>
     <div class="ghcn-featured__grid">
         {{#foreach posts}}
@@ -228,15 +229,15 @@ const pagination = {
       name: 'pagination.hbs', type: 'partial', target: 'partials/pagination.hbs', placement: 'theme',
       content: `{{#if prev}}
 <nav class="ghcn-pagination" aria-label="Pagination">
-    <div class="ghcn-pagination__side"><a class="ghcn-button ghcn-button--outline" href="{{page_url prev}}" rel="prev"><span aria-hidden="true">&larr;</span> Newer</a></div>
+    <div class="ghcn-pagination__side"><a class="ghcn-button ghcn-button--outline" href="{{page_url prev}}" rel="prev" aria-label="Newer stories"><span aria-hidden="true">&larr;</span> Newer</a></div>
     <span class="ghcn-pagination__status">Page <strong>{{page}}</strong> of <strong>{{pages}}</strong></span>
-    <div class="ghcn-pagination__side ghcn-pagination__side--end">{{#if next}}<a class="ghcn-button ghcn-button--outline" href="{{page_url next}}" rel="next">Older <span aria-hidden="true">&rarr;</span></a>{{/if}}</div>
+    <div class="ghcn-pagination__side ghcn-pagination__side--end">{{#if next}}<a class="ghcn-button ghcn-button--outline" href="{{page_url next}}" rel="next" aria-label="Older stories">Older <span aria-hidden="true">&rarr;</span></a>{{/if}}</div>
 </nav>
 {{else}}{{#if next}}
 <nav class="ghcn-pagination" aria-label="Pagination">
     <div class="ghcn-pagination__side"></div>
     <span class="ghcn-pagination__status">Page <strong>{{page}}</strong> of <strong>{{pages}}</strong></span>
-    <div class="ghcn-pagination__side ghcn-pagination__side--end"><a class="ghcn-button ghcn-button--outline" href="{{page_url next}}" rel="next">Older <span aria-hidden="true">&rarr;</span></a></div>
+    <div class="ghcn-pagination__side ghcn-pagination__side--end"><a class="ghcn-button ghcn-button--outline" href="{{page_url next}}" rel="next" aria-label="Older stories">Older <span aria-hidden="true">&rarr;</span></a></div>
 </nav>
 {{/if}}{{/if}}`
     },
@@ -247,7 +248,7 @@ const pagination = {
 .ghcn-pagination *, .ghcn-pagination *::before, .ghcn-pagination *::after { box-sizing: border-box; }
 .ghcn-pagination__side { display: flex; }
 .ghcn-pagination__side--end { justify-content: flex-end; }
-.ghcn-pagination__status { color: var(--muted-foreground); font-size: 0.8125rem; }
+.ghcn-pagination__status { font-variant-numeric: tabular-nums; color: var(--muted-foreground); font-size: 0.8125rem; }
 @media (max-width: 480px) { .ghcn-pagination { grid-template-columns: 1fr 1fr; } .ghcn-pagination__status { grid-column: 1 / -1; grid-row: 1; text-align: center; } }
 `
     }
@@ -283,7 +284,8 @@ const postHeader = {
     {{#if feature_image}}
         <figure class="ghcn-post-header__media">
             <img class="ghcn-post-header__image" srcset="{{img_url feature_image size="s"}} 400w, {{img_url feature_image size="m"}} 750w, {{img_url feature_image size="l"}} 1200w, {{img_url feature_image size="xl"}} 2000w" sizes="(min-width: 1200px) 1120px, 92vw" src="{{img_url feature_image size="xl"}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" />
-            {{#if feature_image_caption}}<figcaption>{{feature_image_caption}}</figcaption>{{/if}}
+            {{#if feature_image_caption}}<figcaption>{{feature_image_caption}}{{#if credit}} · {{credit}}{{/if}}</figcaption>{{else if credit}}<figcaption>{{credit}}</figcaption>{{/if}}
+            {{#if feature_image_caption}}<figcaption>{{feature_image_caption}}{{#if credit}} · {{credit}}{{/if}}</figcaption>{{else if credit}}<figcaption>{{credit}}</figcaption>{{/if}}
         </figure>
     {{/if}}
 </header>`
@@ -323,6 +325,7 @@ const memberCta = {
         {{#if @member}}
             <span class="ghcn-badge">Member access</span>
             <h2 class="ghcn-member-cta__title">You’re all caught up</h2>
+            {{#if readingHref}}<a class="ghcn-button" href="{{readingHref}}">Continue reading</a>{{/if}}
             <p class="ghcn-member-cta__description">Manage your subscription, email preferences, and account details in Portal.</p>
             <a class="ghcn-button ghcn-button--outline" href="#/portal/account" data-portal="account">Manage account</a>
         {{else}}

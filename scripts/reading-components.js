@@ -60,7 +60,7 @@ const navigation = component('post-navigation', 'Accessible chronological previo
 `, { class: ['ghcn-post-navigation'], cardClass: ['ghcn-post-navigation__link'], titleClass: ['ghcn-post-navigation__title'], labelClass: ['ghcn-post-navigation__label'] });
 
 const tags = component('tag-list', 'Linked public tags for the current post, omitting internal tags and empty tag lists.', `{{!-- Use inside {{#post}}; Ghost foreach filters internal tags. --}}
-{{#foreach tags visibility="public"}}{{#if @first}}<nav class="ghcn-tag-list" aria-label="Post tags"><ul class="ghcn-tag-list__items">{{/if}}<li><a class="ghcn-tag-list__link" href="{{url}}">{{name}}</a></li>{{#if @last}}</ul></nav>{{/if}}{{/foreach}}`, `
+{{#foreach tags visibility="public"}}{{#if @first}}<nav class="ghcn-tag-list" aria-label="Post tags"{{#if ghostcnStyles.limit}} data-limit="{{ghostcnStyles.limit}}"{{/if}}><ul class="ghcn-tag-list__items">{{/if}}<li><a class="ghcn-tag-list__link" href="{{url}}">{{name}}</a></li>{{#if @last}}</ul></nav>{{/if}}{{/foreach}}`, `
 .ghcn-tag-list { ${section} }
 .ghcn-tag-list__items { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 0; }
 .ghcn-tag-list__link { display: block; padding: 5px 10px; background: var(--secondary); color: var(--secondary-foreground); border: 1px solid var(--border); border-radius: 999px; font-size: ${token('text-meta')}; font-weight: 600; text-decoration: none; }
@@ -116,7 +116,7 @@ const tocScript = `/* ghostcn table of contents: no dependencies, no HTML inject
         if (headings.length < 2) return;
         headings.forEach((heading, index) => {
           if (!heading.id) {
-            const slug = heading.textContent.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+            const slug = heading.textContent.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\\p{L}\\p{N}]+/gu, '-').replace(/^-|-$/g, '');
             const base = 'ghcn-' + (slug || 'section-' + (index + 1));
             let id = base, suffix = 2;
             while (used.has(id)) id = base + '-' + suffix++;

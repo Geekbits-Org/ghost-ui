@@ -11,6 +11,10 @@ const growthComponents = require('./growth-components');
 const publishingPro = require('./publishing-pro');
 const conversionComponents = require('./conversion-components');
 const utilityComponents = require('./utility-components');
+const magazineComponents = require('./magazine-components');
+const landingComponents = require('./landing-components');
+const polishComponents = require('./polish-components');
+const koenigComponents = require('./koenig-cards');
 const { applyStyleSlots } = require('./component-styling');
 const { token, section, sectionTitle, surface, cardTitle, focusWithin } = require('./component-defaults');
 
@@ -264,7 +268,7 @@ const authorCard = {
 --}}
 <section class="gh-author-card bg-card text-card-foreground border border-border rounded-ghostcn p-6 my-8 max-w-2xl mx-auto flex flex-col sm:flex-row items-center sm:items-start gap-5 shadow-sm">
     {{#if profile_image}}
-    <img src="{{img_url profile_image size="m"}}" alt="{{name}}" class="gh-author-avatar w-20 h-20 rounded-full object-cover border-2 border-border shadow-sm" />
+    <img src="{{img_url profile_image size="m"}}" alt="" width="64" height="64" class="gh-author-avatar w-20 h-20 rounded-full object-cover border-2 border-border shadow-sm" />
     {{else}}
     <div class="gh-author-avatar-fallback w-20 h-20 rounded-full bg-muted text-foreground flex items-center justify-center font-bold text-2xl border-2 border-border shadow-sm" aria-hidden="true">
         {{name.[0]}}
@@ -635,7 +639,7 @@ function makeCssHostIndependent(component) {
   }
 }
 
-const allComponents = [newsletterForm, pricingTable, authorCard, postCard, ...coreComponents, ...readingComponents, ...primitives, ...composedComponents, ...extraComponents, ...morePrimitives, ...editorialComponents, ...growthComponents, ...publishingPro, ...conversionComponents, ...utilityComponents];
+const allComponents = [newsletterForm, pricingTable, authorCard, postCard, ...coreComponents, ...readingComponents, ...primitives, ...composedComponents, ...extraComponents, ...morePrimitives, ...editorialComponents, ...growthComponents, ...publishingPro, ...conversionComponents, ...utilityComponents, ...magazineComponents, ...landingComponents, ...polishComponents, ...koenigComponents];
 applyStyleSlots(pricingTable, {
   class: ['gh-pricing'], titleClass: ['gh-pricing-title'], gridClass: ['gh-pricing-grid'],
   cardClass: ['gh-pricing-card'], buttonClass: ['ghcn-button'], cardTitleClass: ['gh-pricing-card-title'],
@@ -662,6 +666,7 @@ const coreStyleSlots = {
   'member-cta': { class: ['ghcn-member-cta'], titleClass: ['ghcn-member-cta__title'], descriptionClass: ['ghcn-member-cta__description'], buttonClass: ['ghcn-button'] }
 };
 for (const component of coreComponents) applyStyleSlots(component, coreStyleSlots[component.name]);
+allComponents.forEach(require('./component-interactions').enhance);
 allComponents.forEach(makeCssHostIndependent);
 
 fs.writeFileSync(path.join(componentsDir, 'newsletter-form.json'), JSON.stringify(newsletterForm, null, 2), 'utf8');
@@ -680,7 +685,7 @@ for (const component of coreComponents) {
   fs.writeFileSync(path.join(componentsDir, `${component.name}.json`), JSON.stringify(component, null, 2), 'utf8');
   console.log(`Created ${component.name}.json`);
 }
-for (const component of [...readingComponents, ...primitives, ...composedComponents, ...extraComponents, ...morePrimitives, ...editorialComponents, ...growthComponents, ...publishingPro, ...conversionComponents, ...utilityComponents]) {
+for (const component of [...readingComponents, ...primitives, ...composedComponents, ...extraComponents, ...morePrimitives, ...editorialComponents, ...growthComponents, ...publishingPro, ...conversionComponents, ...utilityComponents, ...magazineComponents, ...landingComponents, ...polishComponents, ...koenigComponents]) {
   fs.writeFileSync(path.join(componentsDir, `${component.name}.json`), JSON.stringify(component, null, 2), 'utf8');
   console.log(`Created ${component.name}.json`);
 }
@@ -696,3 +701,4 @@ const index = allComponents.map(component => ({
 
 fs.writeFileSync(path.join(__dirname, '..', 'registry', 'index.json'), JSON.stringify(index, null, 2), 'utf8');
 console.log('Created registry/index.json');
+require('./generate-catalog')(allComponents);

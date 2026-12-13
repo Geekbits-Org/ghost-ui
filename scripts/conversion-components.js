@@ -42,7 +42,7 @@ const accountCard = memberComponent({
         <h3 class="ghcn-account-card__name">{{#if @member.name}}{{@member.name}}{{else}}Member{{/if}}</h3>
         <span class="ghcn-account-card__badge{{#if @member.paid}} is-paid{{/if}}">{{#if @member.paid}}Paid member{{else}}Free member{{/if}}</span>
       </div>
-      {{#if @member.email}}<p class="ghcn-account-card__email">{{@member.email}}</p>{{/if}}
+      {{#unless hideEmail}}{{#if @member.email}}<p class="ghcn-account-card__email">{{@member.email}}</p>{{/if}}{{/unless}}
     </div>
   </div>
   <div class="ghcn-account-card__actions">
@@ -140,24 +140,40 @@ const stickySubscribeScript = `/* ghostcn sticky-subscribe: scroll-triggered dis
         return;
       }
       const pct = Math.min(95, Math.max(5, Number(el.dataset.threshold) || 35));
-      let footerInView = false;
+      const blockers = new Set();
       const update = () => {
         if (el.hidden) return;
         const doc = document.documentElement;
         const max = doc.scrollHeight - window.innerHeight;
         const ratio = max > 40 ? (window.scrollY / max) * 100 : 0;
-        el.dataset.visible = (!footerInView && ratio >= pct) ? 'true' : 'false';
+        const busy = document.querySelector('[data-ghcn-cookie][data-always-visible="false"]:not([hidden]), dialog[open]');
+        const editing = document.activeElement?.matches('input,textarea,select,[contenteditable]');
+        const visible = !busy && (el.matches(':focus-within') || (!editing && !blockers.size && ratio >= pct));
+        el.inert = !visible;
+        el.dataset.visible = String(visible);
       };
       const footers = document.querySelectorAll('body > footer, .folio-footer, .ghcn-footer');
       const footer = footers[footers.length - 1] || document.querySelector('footer');
-      if (footer && typeof IntersectionObserver !== 'undefined') {
+      if (typeof IntersectionObserver !== 'undefined') {
         const io = new IntersectionObserver(entries => {
-          footerInView = entries.some(entry => entry.isIntersecting);
+          for (const entry of entries) {
+            if (entry.isIntersecting) blockers.add(entry.target);
+            else blockers.delete(entry.target);
+          }
           update();
         }, { threshold: 0.05 });
-        io.observe(footer);
+        if (footer) io.observe(footer);
+        document.querySelectorAll('[data-members-form="subscribe"]').forEach(form => {
+          if (!form.closest('[data-ghcn-sticky-sub]')) io.observe(form);
+        });
       }
       update();
+      window.addEventListener('ghcn:consent', update);
+      window.addEventListener('ghcn:preferences-open', update);
+      document.addEventListener('toggle', update, true);
+      document.addEventListener('close', update, true);
+      document.addEventListener('focusin', update);
+      document.addEventListener('focusout', () => requestAnimationFrame(update));
       window.addEventListener('scroll', update, { passive: true });
       window.addEventListener('resize', update, { passive: true });
     });
@@ -176,7 +192,7 @@ const stickySubscribe = memberComponent({
 {{#unless @member}}
 <aside
   class="ghcn-sticky-sub"
-  data-ghcn-sticky-sub
+  data-ghcn-sticky-sub{{#unless alwaysVisible}} inert{{/unless}}
   data-variant="${choice('variant', ['default', 'bar', 'minimal'])}"
   data-threshold="{{#if threshold}}{{threshold}}{{else}}35{{/if}}"
   data-always-visible="{{#if alwaysVisible}}true{{else}}false{{/if}}"
@@ -255,7 +271,7 @@ const faqChevron = '<svg class="ghcn-faq__chevron" aria-hidden="true" viewBox="0
 
 const faqSection = memberComponent({
   name: 'faq-section',
-  description: 'Zero-JS membership FAQ block with native details disclosures and Schema.org FAQPage microdata.',
+  description: 'Membership FAQ with native disclosure, shareable question links and Schema.org FAQPage microdata.',
   markup: `<section class="ghcn-faq" data-variant="${choice('variant', ['default', 'bordered', 'split'])}" itemscope itemtype="https://schema.org/FAQPage">
   <header class="ghcn-faq__header">
     {{#if eyebrow}}<span class="ghcn-faq__eyebrow">{{eyebrow}}</span>{{/if}}
@@ -263,38 +279,12 @@ const faqSection = memberComponent({
     {{#if description}}<p class="ghcn-faq__desc">{{description}}</p>{{/if}}
   </header>
   <div class="ghcn-faq__list">
-    <details class="ghcn-faq__item" open itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-      <summary class="ghcn-faq__q" itemprop="name"><span>{{#if q1}}{{q1}}{{else}}How does paid membership work?{{/if}}</span>${faqChevron}</summary>
-      <div class="ghcn-faq__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">{{#if a1}}{{a1}}{{else}}Choose a monthly or annual tier in Ghost Portal for instant access to member-only stories, full archives, and community discussions.{{/if}}</p></div>
-    </details>
-    {{#if q2}}
-    <details class="ghcn-faq__item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-      <summary class="ghcn-faq__q" itemprop="name"><span>{{q2}}</span>${faqChevron}</summary>
-      <div class="ghcn-faq__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">{{a2}}</p></div>
-    </details>
-    {{else}}
-    <details class="ghcn-faq__item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-      <summary class="ghcn-faq__q" itemprop="name"><span>Can I cancel or switch plans anytime?</span>${faqChevron}</summary>
-      <div class="ghcn-faq__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Yes. Open your Ghost Portal account menu at any time to switch between monthly and yearly billing or cancel with one click.</p></div>
-    </details>
-    {{/if}}
-    {{#if q3}}
-    <details class="ghcn-faq__item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-      <summary class="ghcn-faq__q" itemprop="name"><span>{{q3}}</span>${faqChevron}</summary>
-      <div class="ghcn-faq__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">{{a3}}</p></div>
-    </details>
-    {{else}}
-    <details class="ghcn-faq__item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-      <summary class="ghcn-faq__q" itemprop="name"><span>Will I receive new posts by email?</span>${faqChevron}</summary>
-      <div class="ghcn-faq__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Every new issue is delivered straight to your inbox, and you can toggle individual newsletters on or off in your account settings.</p></div>
-    </details>
-    {{/if}}
-    {{#if q4}}
-    <details class="ghcn-faq__item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-      <summary class="ghcn-faq__q" itemprop="name"><span>{{q4}}</span>${faqChevron}</summary>
-      <div class="ghcn-faq__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">{{a4}}</p></div>
-    </details>
-    {{/if}}
+${[1,2,3,4].map(i => `    {{#if q${i}}}{{#if a${i}}}
+    <details class="ghcn-faq__item"{{#if anchor${i}}} id="{{anchor${i}}}"{{/if}} itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="ghcn-faq__q" itemprop="name"><span>{{q${i}}}</span>${faqChevron}</summary>
+      <div class="ghcn-faq__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">{{a${i}}}</p></div>
+    </details>{{/if}}{{/if}}`).join('\n')}
+    {{#> @partial-block}}{{/@partial-block}}
   </div>
 </section>`,
   css: `.ghcn-faq { ${section} ${wideSection} display: grid; gap: 24px; }
@@ -350,25 +340,13 @@ const statStrip = memberComponent({
   markup: `<section class="ghcn-stat-strip" data-variant="${choice('variant', ['default', 'cards', 'minimal'])}" aria-label="{{#if heading}}{{heading}}{{else}}Publication metrics{{/if}}">
   {{#if heading}}<h2 class="ghcn-stat-strip__heading">{{heading}}</h2>{{/if}}
   <dl class="ghcn-stat-strip__grid">
+${[1,2,3,4].map(i => `    {{#if stat${i}Value includeZero=true}}
     <div class="ghcn-stat-strip__item">
-      <dt class="ghcn-stat-strip__label">{{#if stat1Label}}{{stat1Label}}{{else}}Active readers{{/if}}</dt>
-      <dd class="ghcn-stat-strip__value">{{#if stat1Value}}{{stat1Value}}{{else}}14,200+{{/if}}</dd>
-    </div>
-    <div class="ghcn-stat-strip__item">
-      <dt class="ghcn-stat-strip__label">{{#if stat2Label}}{{stat2Label}}{{else}}Published issues{{/if}}</dt>
-      <dd class="ghcn-stat-strip__value">{{#if stat2Value}}{{stat2Value}}{{else}}180+{{/if}}</dd>
-    </div>
-    <div class="ghcn-stat-strip__item">
-      <dt class="ghcn-stat-strip__label">{{#if stat3Label}}{{stat3Label}}{{else}}Open rate{{/if}}</dt>
-      <dd class="ghcn-stat-strip__value">{{#if stat3Value}}{{stat3Value}}{{else}}54%{{/if}}</dd>
-    </div>
-    {{#if stat4Value}}
-    <div class="ghcn-stat-strip__item">
-      <dt class="ghcn-stat-strip__label">{{stat4Label}}</dt>
-      <dd class="ghcn-stat-strip__value">{{stat4Value}}</dd>
-    </div>
-    {{/if}}
+      <dt class="ghcn-stat-strip__label">{{stat${i}Label}}</dt>
+      <dd class="ghcn-stat-strip__value">{{stat${i}Value}}</dd>
+    </div>{{/if}}`).join('\n')}
   </dl>
+  {{#if source}}<small>{{source}}{{#if asOf}} · {{asOf}}{{/if}}</small>{{/if}}
 </section>`,
   css: `.ghcn-stat-strip { ${section} ${wideSection} }
 .ghcn-stat-strip *, .ghcn-stat-strip *::before, .ghcn-stat-strip *::after { box-sizing: border-box; }
@@ -395,12 +373,12 @@ const statStrip = memberComponent({
   parameters: {
     variant: { description: 'Presentation: default (unified panel), cards, or minimal.', options: ['default', 'cards', 'minimal'], default: 'default' },
     heading: { description: 'Optional heading above the stats.' },
-    stat1Value: { description: 'First metric value.', default: '14,200+' },
-    stat1Label: { description: 'First metric label.', default: 'Active readers' },
-    stat2Value: { description: 'Second metric value.', default: '180+' },
-    stat2Label: { description: 'Second metric label.', default: 'Published issues' },
-    stat3Value: { description: 'Third metric value.', default: '54%' },
-    stat3Label: { description: 'Third metric label.', default: 'Open rate' },
+    stat1Value: { description: 'First metric value.' },
+    stat1Label: { description: 'First metric label.' },
+    stat2Value: { description: 'Second metric value.' },
+    stat2Label: { description: 'Second metric label.' },
+    stat3Value: { description: 'Third metric value.' },
+    stat3Label: { description: 'Third metric label.' },
     stat4Value: { description: 'Optional fourth metric value.' },
     stat4Label: { description: 'Optional fourth metric label.' }
   },

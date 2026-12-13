@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.8.0 — 2026-12-13
+
+- Added **15 new Ghost-native components** (bringing the registry from 69 to **84 components**):
+  - **Publishing & Editorial (6):** `load-more`, `category-section`, `post-carousel`, `recommendations`, `issue-archive`, and `koenig-cards` (token-aligned stylesheet and prose wrapper for all native Ghost Koenig editor cards).
+  - **Membership & Landing (5):** `feature-grid`, `testimonial-grid`, `banner-cta`, `contact-form`, `logo-cloud`.
+  - **Primitives & Layout Polish (4):** `drawer`, `copy-field`, `toast`, `cookie-banner`.
+- **Whole-library interaction, accessibility, and mobile upgrade:**
+  - Coordinated fixed mobile overlays (`mobile-dock`, `cookie-banner`, `sticky-subscribe`, `toast`, `back-to-top`) via `--ghcn-dock-space` and `inert` so controls never overlap or trap keyboard focus.
+  - Added safe, honest empty defaults across promotional and form components, restricted-signup protection (`allow_self_signup` / `members_invite_only`), `srcset` responsive images on editorial covers, container-query responsiveness (`tier-comparison`, `post-grid`, `subscribe-bar`, `newsletter-form`), `forced-colors` support, RTL flips, tactile `:active` feedback, and consolidated single `@media (prefers-reduced-motion: reduce)` rules.
+  - Extracted 21 `DOMContentLoaded`-guarded, CSP-safe behavior scripts with localized `data-label-*` hooks and Ghost `{{t "..."}}` i18n support plus starter `locales/en.json` scaffolding.
+- **Ghost Admin custom settings & asset bundling:**
+  - Expanded starter `config.custom` with `color_scheme`, `typography`, `content_width`, `show_publication_cover`, `show_post_author`, and `footer_copyright` wired into templates and CSS.
+  - Added reversible `bundle` / `unbundle` commands in `theme-tools.mjs` (collapsing component CSS/JS into `assets/built/ghostcn.bundle.{css,js}` while keeping `theme-toggle.js` early in `<head>`), `ghostcn add --dry-run`, `ghostcn diff --summary / --json / --patch`, and expanded `doctor` template checks.
+
 ## 1.7.0 — 2026-11-29
 
 - Added **38 new Ghost-native components** (bringing the registry from 31 to **69 components**):

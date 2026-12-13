@@ -56,7 +56,7 @@ const pricingToggleScript = `/* ghostcn pricing billing toggle: progressive enha
       }
       const savingsBadge = toggle.querySelector('[data-billing-savings]');
       if (savingsBadge && bestSavings >= 5) {
-        savingsBadge.textContent = 'Save ' + bestSavings + '%';
+        savingsBadge.textContent = (dualCards.length > 1 ? 'Save up to ' : 'Save ') + bestSavings + '%';
         savingsBadge.hidden = false;
       }
 

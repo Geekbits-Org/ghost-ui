@@ -7,7 +7,7 @@ import { ComponentManifest, getComponent, getRegistryIndex } from './registry';
 import { componentPlan } from './component-plan';
 import { componentPartialName, componentFiles } from './component-files';
 import { safeThemePath } from './theme-files';
-import { demoAuthor, demoImage, demoParameters, previewDemoContext, previewInvocation, previewStates, renderPreviewTemplate } from './preview-renderer';
+import { demoAuthor, previewHost, demoParameters, previewDemoContext, previewInvocation, previewStates, renderPreviewTemplate } from './preview-renderer';
 
 const escape = (value: string) => value.replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]!));
 const mime: Record<string, string> = { '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.avif': 'image/avif', '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf' };
@@ -119,7 +119,7 @@ export async function startPlayground(options: { themeRoot: string; port?: numbe
         for (const file of collectThemeFiles(themeRoot, 'partials', '.hbs')) partials[path.relative(path.join(themeRoot, 'partials'), file).replace(/\\/g, '/').replace(/\.hbs$/, '')] = fs.readFileSync(file, 'utf8');
         const parameters: Record<string, unknown> = { ...(demoParameters[name] || {}) };
         const keys = new Set([...Object.keys(manifest.parameters || {}), ...Object.keys(manifest.styleSlots || {})]);
-        const boolKeys = new Set(['disabled', 'required', 'invalid', 'urgent', 'decorative', 'open', 'hideDismiss', 'showPublic', 'checked', 'showSubscribe', 'showImage', 'hideMeta', 'showLabel', 'alwaysVisible', 'hideShortcut', 'hideRss', 'hideAll', 'showCounts', 'hideSearch']);
+        const boolKeys = new Set(['disabled', 'required', 'invalid', 'urgent', 'decorative', 'open', 'hideDismiss', 'showPublic', 'checked', 'showSubscribe', 'showImage', 'hideMeta', 'showLabel', 'alwaysVisible', 'hideShortcut', 'hideRss', 'hideAll', 'showCounts', 'hideSearch', 'hideTopic', 'inline', 'asyncSubmit', 'autoGrow', 'cookiePreferences']);
         for (const key of keys) if (url.searchParams.has(key)) parameters[key] = boolKeys.has(key) ? url.searchParams.get(key) === 'true' : url.searchParams.get(key)!;
         const allowedStates = [...previewStates, 'free-only'];
         const state = allowedStates.includes(url.searchParams.get('state') || '') ? url.searchParams.get('state')! : 'visitor';
@@ -135,14 +135,11 @@ export async function startPlayground(options: { themeRoot: string; port?: numbe
         let source = previewInvocation(nameInTheme, parameters);
         if (name === 'pagination') source = `{{> "pagination" pagination ${Object.keys(parameters).map(key => `${key}=${key}`).join(' ')}}}`;
         let html = renderPreviewTemplate(partials, source, { state, context, access });
-        if (name === 'table-of-contents') html += '<article class="ghcn-article-content"><h2>Start with your story</h2><p>Demo article.</p><h3>Make room for readers</h3><p>A subsection.</p><h2>Keep it yours</h2><p>Your theme, your style.</p></article>';
-        if (name === 'code-copy') html += '<article class="ghcn-article-content"><pre><code class="language-handlebars">{{&gt; &quot;components/callout&quot;\n  variant=&quot;tip&quot;\n  heading=&quot;Pro tip&quot;\n  body=&quot;Click Copy to grab this snippet.&quot;\n}}</code></pre></article>';
-        if (name === 'image-lightbox') html += `<article class="ghcn-article-content"><figure class="kg-card kg-image-card"><img src="${escape(demoImage)}" alt="Folded paper editorial illustration" /><figcaption>Click the image to open the native lightbox viewer.</figcaption></figure></article>`;
-        if (name === 'reader-controls') html += '<article class="ghcn-article-content"><p>Good stories deserve comfortable typography. Use the controls above to switch between compact, default, and large text sizes or toggle between Sans and Serif.</p></article>';
+        html = previewHost(name, html);
         const scripts = manifest.files.filter(file => file.type === 'js').map(file => componentFiles(themeRoot, config, manifest).find(target => target.relative.endsWith(`/${file.name}`))!).filter(Boolean);
         const styles = themeStyles(themeRoot, config).map(asset => `<link rel="stylesheet" href="/theme-assets/${escape(asset)}">`).join('');
         const scriptTags = scripts.map(file => `<script defer src="/theme-assets/${escape(file.relative.replace(/^assets\//, ''))}"></script>`).join('');
-        send(200, `<!doctype html><html lang="en" class="${scheme === 'dark' ? 'dark-mode dark' : scheme === 'auto' ? 'auto-color' : ''}" data-theme="${scheme === 'dark' ? 'dark' : 'light'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(name)} preview</title>${styles}<link rel="stylesheet" href="/preview.css"></head><body><main class="playground-preview">${html.trim() || '<p>This component is hidden for the selected settings.</p>'}<p id="preview-feedback" role="status"></p></main>${scriptTags}<script defer src="/preview.js"></script></body></html>`); return;
+        send(200, `<!doctype html><html lang="en" class="${scheme === 'dark' ? 'dark-mode dark' : scheme === 'auto' ? 'auto-color' : ''}" data-theme="${scheme === 'dark' ? 'dark' : 'light'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(name)} preview</title>${styles}<link rel="stylesheet" href="/preview.css"></head><body><main class="playground-preview">${html.trim() || '<p>This component is hidden for the selected settings.</p>'}<p id="preview-feedback" role="status"></p></main><script defer src="/preview.js"></script>${scriptTags}</body></html>`); return;
       }
       send(404, 'Not found.', 'text/plain');
     } catch (error) { send(400, `<!doctype html><html lang="en"><head><title>Preview error</title></head><body><h1>Cannot render preview</h1><p>${escape((error as Error).message)}</p><p>Check missing partials, run your theme build, or use Ghost to test helpers not supported by this synthetic preview.</p></body></html>`); }

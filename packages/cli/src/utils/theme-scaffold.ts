@@ -27,6 +27,7 @@ export interface ScaffoldThemeResult {
 }
 
 export const REQUIRED_STARTER_COMPONENTS = [
+  'skip-link',
   'site-header',
   'site-footer',
   'featured-posts',
@@ -64,11 +65,15 @@ img { max-width: 100%; }
 iframe[title="comments-frame"] { color-scheme: normal; }
 h1, h2, h3, h4, h5, h6 { font-family: var(--gh-font-heading, inherit); }
 .ghcn-main { min-height: 65vh; overflow-x: clip; }
-.ghcn-page-heading { width: min(100% - 32px, 1152px); margin: var(--ghcn-section-space) auto var(--ghcn-section-gap); }
+.ghcn-page-heading { width: min(100% - 32px, var(--ghcn-container-width, 1152px)); margin: var(--ghcn-section-space) auto var(--ghcn-section-gap); }
 .ghcn-page-heading h1 { margin: 0; font-size: var(--ghcn-title-display); line-height: 1.08; letter-spacing: -.045em; overflow-wrap: anywhere; text-wrap: balance; }
 .ghcn-page-heading p { max-width: 42rem; margin: 1rem 0 0; color: var(--muted-foreground); font-size: 1.125rem; }
-.ghcn-starter-posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--ghcn-grid-gap); width: min(100% - 32px, 1152px); margin: var(--ghcn-section-space) auto; }
-.ghcn-article { width: min(100% - 2rem, 46rem); margin: 0 auto 4rem; }
+.ghcn-starter-posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--ghcn-grid-gap); width: min(100% - 32px, var(--ghcn-container-width, 1152px)); margin: var(--ghcn-section-space) auto; }
+.ghcn-article { width: min(100% - 2rem, var(--ghcn-article-width, 46rem)); margin: 0 auto 4rem; }
+html[data-ghcn-font="serif"] body { --gh-font-heading: Georgia, Cambria, "Times New Roman", Times, serif; --gh-font-body: Georgia, Cambria, "Times New Roman", Times, serif; }
+html[data-ghcn-font="mono"] body { --gh-font-heading: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; --gh-font-body: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+html[data-ghcn-width="focused"] { --ghcn-article-width: 40rem; --ghcn-container-width: 960px; }
+html[data-ghcn-width="wide"] { --ghcn-article-width: 54rem; --ghcn-container-width: 1280px; }
 .ghcn-article-content { color: var(--foreground); font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif; font-size: clamp(1.0625rem, 2vw, 1.1875rem); }
 .ghcn-article-content > * { margin-block: 0 1.5em; }
 .ghcn-article-content h2, .ghcn-article-content h3 { margin-top: 2em; line-height: 1.15; letter-spacing: -0.025em; }
@@ -86,7 +91,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--gh-font-heading, inherit); }
 
 function defaultTemplate(): string {
   return `<!DOCTYPE html>
-<html lang="{{@site.locale}}"{{#match @custom.color_scheme "Dark"}} class="dark-mode"{{else match @custom.color_scheme "Auto"}} class="auto-color"{{/match}}>
+<html lang="{{@site.locale}}"{{#match @custom.color_scheme "Dark"}} class="dark-mode"{{else match @custom.color_scheme "Auto"}} class="auto-color"{{/match}}{{#match @custom.typography "Editorial serif"}} data-ghcn-font="serif"{{else match @custom.typography "Classic mono"}} data-ghcn-font="mono"{{/match}}{{#match @custom.content_width "Focused"}} data-ghcn-width="focused"{{else match @custom.content_width "Wide"}} data-ghcn-width="wide"{{/match}}>
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -96,8 +101,9 @@ function defaultTemplate(): string {
     {{ghost_head}}
 </head>
 <body class="{{body_class}}">
+    {{> "components/skip-link"}}
     {{> "components/site-header"}}
-    <main class="ghcn-main">{{{body}}}</main>
+    <main class="ghcn-main" id="main-content" tabindex="-1">{{{body}}}</main>
     {{> "components/site-footer"}}
     {{ghost_foot}}
 </body>
@@ -112,7 +118,7 @@ function indexTemplate(options: ScaffoldThemeOptions): string {
   ].filter(Boolean).join('\n\n');
   return `{{!< default}}
 
-{{#is "home"}}{{> "components/featured-posts"}}{{/is}}
+{{#is "home"}}{{#if @custom.show_publication_cover}}{{> "components/featured-posts"}}{{/if}}{{/is}}
 
 <header class="ghcn-page-heading">
     <h1>{{@site.title}}</h1>
@@ -120,11 +126,11 @@ function indexTemplate(options: ScaffoldThemeOptions): string {
 </header>
 
 {{#if posts}}
-<section class="ghcn-starter-posts" aria-label="Latest posts">
+<section class="ghcn-starter-posts" aria-label="{{t "Latest posts"}}">
     {{#foreach posts}}{{> "components/post-card"}}{{/foreach}}
 </section>
 {{else}}
-<div class="ghcn-empty">Publish your first post in Ghost Admin to see it here.</div>
+<div class="ghcn-empty">{{t "Publish your first post in Ghost Admin to see it here."}}</div>
 {{/if}}
 
 {{pagination}}
@@ -133,7 +139,7 @@ ${extras ? `\n${extras}\n` : ''}`;
 
 function postTemplate(options: ScaffoldThemeOptions): string {
   const author = options.includeAuthorCard
-    ? '\n    {{#primary_author}}{{> "components/author-card"}}{{/primary_author}}\n'
+    ? '\n    {{#if @custom.show_post_author}}{{#primary_author}}{{> "components/author-card"}}{{/primary_author}}{{/if}}\n'
     : '';
   return `{{!< default}}
 
@@ -169,7 +175,7 @@ function archiveTemplate(kind: 'tag' | 'author'): string {
   return `{{!< default}}
 
 ${header}
-<section class="ghcn-starter-posts" aria-label="Posts">
+<section class="ghcn-starter-posts" aria-label="{{t "Posts"}}">
     {{#foreach posts}}{{> "components/post-card"}}{{/foreach}}
 </section>
 {{pagination}}
@@ -182,8 +188,8 @@ function errorTemplate(): string {
 <section class="ghcn-error">
     <p class="ghcn-error__code">{{statusCode}}</p>
     <h1 class="ghcn-error__title">{{message}}</h1>
-    <p class="ghcn-error__message">The page you are looking for may have moved or no longer exists.</p>
-    <a class="ghcn-button" href="{{@site.url}}">Back to {{@site.title}}</a>
+    <p class="ghcn-error__message">{{t "The page you are looking for may have moved or no longer exists."}}</p>
+    <a class="ghcn-button" href="{{@site.url}}">{{t "Back to"}} {{@site.title}}</a>
 </section>
 `;
 }
@@ -200,6 +206,8 @@ function packageJson(options: ScaffoldThemeOptions): string {
     ? {
         dev: 'tailwindcss -i ./assets/css/source.css -o ./assets/built/screen.css --watch',
         build: 'tailwindcss -i ./assets/css/source.css -o ./assets/built/screen.css --minify',
+        bundle: 'node ./scripts/theme-tools.mjs bundle',
+        unbundle: 'node ./scripts/theme-tools.mjs unbundle',
         test: 'node ./scripts/check.mjs',
         zip: zipScript,
         validate: gscanCommand[options.packageManager]
@@ -207,6 +215,8 @@ function packageJson(options: ScaffoldThemeOptions): string {
     : {
         dev: 'node ./scripts/dev.mjs',
         build: 'node ./scripts/build.mjs',
+        bundle: 'node ./scripts/theme-tools.mjs bundle',
+        unbundle: 'node ./scripts/theme-tools.mjs unbundle',
         test: 'node ./scripts/check.mjs',
         zip: zipScript,
         validate: gscanCommand[options.packageManager]
@@ -235,7 +245,12 @@ function packageJson(options: ScaffoldThemeOptions): string {
       card_assets: true,
       image_sizes: { xs: { width: 160 }, s: { width: 400 }, m: { width: 750 }, l: { width: 1200 }, xl: { width: 2000 } },
       custom: {
-        color_scheme: { type: 'select', options: ['Light', 'Dark', 'Auto'], default: options.colorScheme }
+        color_scheme: { type: 'select', options: ['Light', 'Dark', 'Auto'], default: options.colorScheme, description: 'Choose the default publication appearance.' },
+        typography: { type: 'select', options: ['Modern sans', 'Editorial serif', 'Classic mono'], default: 'Modern sans', description: 'Set the primary heading and body font pairing.' },
+        content_width: { type: 'select', options: ['Standard', 'Focused', 'Wide'], default: 'Standard', description: 'Adjust article reading measure and layout width.' },
+        show_publication_cover: { type: 'boolean', default: true, group: 'homepage', description: 'Display the featured stories section on the homepage.' },
+        show_post_author: { type: 'boolean', default: true, group: 'post', description: 'Show the author profile card beneath published articles.' },
+        footer_copyright: { type: 'text', description: 'Optional custom copyright line shown in the site footer.' }
       }
     }
   }, null, 2) + '\n';
@@ -347,6 +362,32 @@ export function scaffoldTheme(options: ScaffoldThemeOptions): ScaffoldThemeResul
     'error.hbs': errorTemplate(),
     'assets/css/source.css': sourceCss,
     'assets/built/screen.css': css,
+    'locales/en.json': JSON.stringify({
+      'Latest posts': 'Latest posts',
+      'Posts': 'Posts',
+      'Publish your first post in Ghost Admin to see it here.': 'Publish your first post in Ghost Admin to see it here.',
+      'The page you are looking for may have moved or no longer exists.': 'The page you are looking for may have moved or no longer exists.',
+      'Back to': 'Back to',
+      'Footer navigation': 'Footer navigation',
+      'Cookie preferences': 'Cookie preferences',
+      'Sending…': 'Sending…',
+      'Change email': 'Change email',
+      'Check your inbox to confirm your subscription.': 'Check your inbox to confirm your subscription.',
+      'Could not send the email. Please try again.': 'Could not send the email. Please try again.',
+      'Signing out…': 'Signing out…',
+      'Show fewer': 'Show fewer',
+      'Fewer topics': 'Fewer topics',
+      'Full path': 'Full path',
+      'Open next page': 'Open next page',
+      'All stories loaded.': 'All stories loaded.',
+      'Could not load stories. Try again or use the next page.': 'Could not load stories. Try again or use the next page.',
+      'Saving…': 'Saving…',
+      'Saved': 'Saved',
+      'Could not save. Toggle to retry.': 'Could not save. Toggle to retry.',
+      'Thank you. Your message was submitted.': 'Thank you. Your message was submitted.',
+      'Could not confirm delivery. Your draft is still here. Please try again.': 'Could not confirm delivery. Your draft is still here. Please try again.',
+      'Dismiss notification': 'Dismiss notification'
+    }, null, 2) + '\n',
     'scripts/check.mjs': "import { fileURLToPath } from 'node:url';\nimport { reportTheme } from './theme-tools.mjs';\nif (!reportTheme(fileURLToPath(new URL('../', import.meta.url)))) process.exitCode = 1;\n",
     'scripts/zip.mjs': "import { fileURLToPath } from 'node:url';\nimport { packageTheme } from './theme-tools.mjs';\nconsole.log('Created ' + packageTheme(fileURLToPath(new URL('../', import.meta.url))).output);\n",
     'scripts/theme-tools.mjs': fs.readFileSync(themeToolPath(), 'utf8'),

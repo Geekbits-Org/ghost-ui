@@ -42,6 +42,7 @@ function main() {
     .argument('[components...]', 'Component names to add (leave blank for interactive selection)')
     .option('-y, --yes', 'Overwrite existing files without prompting')
     .option('--skip-existing', 'Keep existing files and install missing files without prompting')
+    .option('--dry-run', 'Preview dependency files, sizes and conflicts without writing')
     .action(add);
 
   program.command('doctor').description('Check theme configuration, local assets, partials and build readiness').action(doctor);
@@ -50,6 +51,8 @@ function main() {
     .option('--latest', 'Compare with the latest remote registry (main); fail if unavailable')
     .option('--summary', 'Show file statuses without full diffs')
     .option('--json', 'Return machine-readable comparisons with baseline, local and registry content')
+    .option('--ref <tag>', 'Compare with a registry at a Git version tag or full commit SHA')
+    .option('--patch', 'Print a reversible unified patch for review')
     .action(diff);
   program.command('pack').description('Package built theme runtime files as a Ghost-uploadable ZIP').action(pack);
   program.command('playground').description('Preview installed components locally with synthetic content (read-only)')

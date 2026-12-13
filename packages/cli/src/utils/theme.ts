@@ -443,11 +443,25 @@ ${Object.entries(designDefaults).map(([name, value]) => `  --ghcn-${name}: ${val
   font-weight: 600;
   line-height: 1.25;
   text-decoration: none;
+  font-variant-numeric: tabular-nums;
+  touch-action: manipulation;
   cursor: pointer;
-  transition: opacity 150ms ease, background-color 150ms ease, border-color 150ms ease;
+  transition: opacity var(--ghcn-release), background-color var(--ghcn-release), border-color var(--ghcn-release), box-shadow var(--ghcn-release), translate var(--ghcn-release) var(--ghcn-ease-out);
 }
-.ghcn-button:hover,
-.ghcn-icon-button:hover { opacity: 0.9; }
+@media (hover:hover) and (pointer:fine) {
+  :is(.ghcn-button,.ghcn-icon-button):hover:not(:disabled,[aria-disabled="true"]) { opacity:.9; }
+}
+:is(.ghcn-button,.ghcn-icon-button):is(:disabled,[aria-disabled="true"]) { opacity:.6; cursor:not-allowed; }
+@media (prefers-reduced-motion:no-preference) {
+  :is(.ghcn-button,.ghcn-icon-button):active:not(:disabled,[aria-disabled="true"]) { translate:0 1px; box-shadow:inset 0 1px 3px rgb(0 0 0 / .16); transition-duration:var(--ghcn-press); }
+}
+@media (pointer:coarse) {
+  :is(.ghcn-button,.ghcn-icon-button) { min-height:var(--ghcn-touch-size); min-width:var(--ghcn-touch-size); }
+}
+@media (forced-colors:active) {
+  :is(.ghcn-button,.ghcn-icon-button):focus-visible { outline:2px solid Highlight; }
+  :is(.ghcn-button,.ghcn-icon-button)[aria-pressed="true"] { outline:2px solid Highlight; outline-offset:-3px; }
+}
 .ghcn-button:focus-visible,
 .ghcn-icon-button:focus-visible,
 .ghcn-input:focus-visible {

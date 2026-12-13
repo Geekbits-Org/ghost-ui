@@ -1,0 +1,72 @@
+{
+  "name": "cookie-banner",
+  "type": "components:layout",
+  "description": "Quiet GDPR-friendly cookie consent banner with localStorage persistence and a ghcn:consent custom event.",
+  "dependencies": [],
+  "ghost_version": ">=5.0.0",
+  "parameters": {
+    "variant": {
+      "description": "Layout: default (floating card) or bar (bottom banner).",
+      "options": [
+        "default",
+        "bar"
+      ],
+      "default": "default"
+    },
+    "text": {
+      "description": "Consent explanation copy."
+    },
+    "policyLabel": {
+      "description": "Optional privacy link label.",
+      "default": "Privacy policy"
+    },
+    "policyHref": {
+      "description": "Optional privacy policy URL."
+    },
+    "acceptLabel": {
+      "description": "Accept button text.",
+      "default": "Accept all"
+    },
+    "declineLabel": {
+      "description": "Decline button text.",
+      "default": "Essential only"
+    },
+    "alwaysVisible": {
+      "description": "Boolean. Keep visible inline for previews."
+    }
+  },
+  "files": [
+    {
+      "name": "cookie-banner.hbs",
+      "type": "partial",
+      "target": "partials/components/cookie-banner.hbs",
+      "content": "{{!-- Styling parameters: class, buttonClass --}}\n{{#with this as |ghostcnStyles|}}\n<aside class=\"ghcn-cookie{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-ghcn-cookie data-variant=\"{{#match variant \"bar\"}}bar{{else}}default{{/match}}\" data-always-visible=\"{{#if alwaysVisible}}true{{else}}false{{/if}}\" role=\"region\" aria-label=\"Cookie preferences\">\n  <div class=\"ghcn-cookie__copy\">\n    <p class=\"ghcn-cookie__text\">\n      {{#if text}}{{text}}{{else}}We use privacy-friendly cookies to keep membership sign-in working and measure readership.{{/if}}\n      {{#if policyHref}} <a class=\"ghcn-cookie__link\" href=\"{{policyHref}}\">{{#if policyLabel}}{{policyLabel}}{{else}}Privacy policy{{/if}}</a>{{/if}}\n    </p>\n    <p class=\"ghcn-cookie__status\" data-cookie-status role=\"status\" aria-live=\"polite\"></p>\n  </div>\n  <div class=\"ghcn-cookie__actions\">\n    <button type=\"button\" class=\"ghcn-cookie__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-cookie__btn--outline\" data-cookie-choice=\"declined\">{{#if declineLabel}}{{declineLabel}}{{else}}Essential only{{/if}}</button>\n    <button type=\"button\" class=\"ghcn-cookie__btn{{#if ghostcnStyles.buttonClass}} {{ghostcnStyles.buttonClass}}{{/if}} ghcn-cookie__btn--primary\" data-cookie-choice=\"accepted\">{{#if acceptLabel}}{{acceptLabel}}{{else}}Accept all{{/if}}</button>\n  </div>\n</aside>\n{{/with}}"
+    },
+    {
+      "name": "cookie-banner.css",
+      "type": "style",
+      "target": "assets/css/components/cookie-banner.css",
+      "content": ".ghcn-cookie { box-sizing: border-box; min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--border, #e4e4e7); border-radius: var(--ghcn-panel-radius, min(var(--radius, 8px), 24px)); background: var(--card, #fff); color: var(--card-foreground, #09090b); position: fixed; left: 20px; bottom: 20px; z-index: 50; width: min(calc(100vw - 32px), 440px); padding: 18px 20px; display: grid; gap: 14px; font-family: inherit; box-shadow: 0 14px 36px rgba(0, 0, 0, .14), 0 2px 6px rgba(0, 0, 0, .06); }\n.ghcn-cookie *, .ghcn-cookie *::before, .ghcn-cookie *::after { box-sizing: border-box; }\n.ghcn-cookie[hidden] { display: none; }\n.ghcn-cookie[data-always-visible=\"true\"] { position: relative; left: auto; right: auto; bottom: auto; z-index: auto; width: 100%; max-width: 520px; }\n.ghcn-cookie:where([data-variant=\"bar\"]) { left: 16px; right: 16px; bottom: 16px; width: auto; max-width: 1080px; margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }\n.ghcn-cookie:where([data-variant=\"bar\"][data-always-visible=\"true\"]) { left: auto; right: auto; bottom: auto; width: 100%; }\n.ghcn-cookie__copy { display: grid; gap: 4px; flex: 1 1 280px; }\n.ghcn-cookie__text { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--muted-foreground); }\n.ghcn-cookie__link { color: var(--foreground); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }\n.ghcn-cookie__status { margin: 0; font-size: 12px; font-weight: 600; color: var(--primary); }\n.ghcn-cookie__status:empty { display: none; }\n.ghcn-cookie__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex-shrink: 0; }\n.ghcn-cookie__btn { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 14px; border: 1px solid transparent; border-radius: var(--ghcn-control-radius, var(--radius, 8px)); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: opacity 150ms ease, background-color 150ms ease; }\n.ghcn-cookie__btn--primary { background: var(--primary); color: var(--primary-foreground); }\n.ghcn-cookie__btn--primary:hover { opacity: .9; }\n.ghcn-cookie__btn--outline { background: transparent; color: var(--foreground); border-color: var(--border); }\n.ghcn-cookie__btn--outline:hover { background: var(--secondary); }\n.ghcn-cookie:focus-visible, :where(.ghcn-cookie) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }\n.ghcn-cookie { min-inline-size: 0; overflow-wrap: break-word; }\n\n.ghcn-cookie :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"]):where(:not(:disabled,[aria-disabled=\"true\"])) {\n  touch-action: manipulation;\n  transition: background-color var(--ghcn-release, 140ms), color var(--ghcn-release, 140ms), border-color var(--ghcn-release, 140ms), box-shadow var(--ghcn-release, 140ms), opacity var(--ghcn-release, 140ms), transform var(--ghcn-release, 140ms) var(--ghcn-ease-out, cubic-bezier(.2,.75,.22,1)), translate var(--ghcn-release, 140ms) var(--ghcn-ease-out, cubic-bezier(.2,.75,.22,1));\n}\n.ghcn-cookie :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"]):active:where(:not(:disabled,[aria-disabled=\"true\"])) {\n  translate: 0 1px;\n  box-shadow: inset 0 1px 3px rgb(0 0 0 / .16);\n  transition-duration: var(--ghcn-press, 80ms);\n}\n.ghcn-cookie :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"]):is(:disabled,[aria-disabled=\"true\"]) { cursor: not-allowed; translate: none; }\n@media (pointer: coarse) {\n  .ghcn-cookie :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"]) { min-block-size: var(--ghcn-touch-size, 44px); min-inline-size: var(--ghcn-touch-size, 44px); }\n}\n@media (forced-colors: active) {\n  .ghcn-cookie :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"]):focus-visible { outline: 2px solid Highlight; }\n  .ghcn-cookie :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"])[aria-pressed=\"true\"], .ghcn-cookie :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"])[aria-selected=\"true\"] { outline: 2px solid Highlight; outline-offset: -3px; }\n}\n\n.ghcn-cookie[data-always-visible=\"false\"] { bottom:calc(12px + var(--ghcn-dock-space, env(safe-area-inset-bottom, 0px))); max-height:calc(100dvh - 32px - var(--ghcn-dock-space, env(safe-area-inset-bottom, 0px))); overflow:auto; left:16px; }\n.ghcn-cookie__actions { flex-wrap:wrap; }\nbody:has(.ghcn-cookie[data-always-visible=\"false\"]:not([hidden])) :is(.ghcn-sticky-sub,.ghcn-back-to-top) { visibility:hidden; }\n.ghcn-cookie__btn { white-space:normal; }\n\n@media (prefers-reduced-motion: reduce) {\n  .ghcn-cookie, .ghcn-cookie *, .ghcn-cookie *::before, .ghcn-cookie *::after, .ghcn-cookie::before, .ghcn-cookie::after {\n    transition-duration: 0s !important; animation: none !important; scroll-behavior: auto !important; translate: none !important;\n  }\n  .ghcn-cookie :is(img,svg):not([aria-checked]), .ghcn-cookie:hover img { scale: none; }\n}"
+    },
+    {
+      "name": "cookie-banner.js",
+      "type": "js",
+      "target": "assets/js/components/cookie-banner.js",
+      "content": "(() => {\n  function init() {\n    const key = 'ghcn-cookie-consent';\n    const banners = [...document.querySelectorAll('[data-ghcn-cookie]')];\n    if (!banners.length || window.ghcnCookiePreferences) return;\n    const read = () => {\n      try { return localStorage.getItem(key); } catch { return null; }\n    };\n    let choice = read();\n    let opener;\n    const announce = () => window.dispatchEvent(new CustomEvent('ghcn:consent', {\n      detail: { accepted: choice === 'accepted', choice }\n    }));\n    window.ghcnCookiePreferences = {\n      get choice() { return choice; },\n      open() {\n        opener = document.activeElement;\n        const banner = banners[0];\n        banner.hidden = false;\n        window.dispatchEvent(new Event('ghcn:preferences-open'));\n        banner.querySelector('[data-cookie-choice=\"' + (choice === 'accepted' ? 'accepted' : 'declined') + '\"]')?.focus();\n      }\n    };\n    document.addEventListener('click', event => {\n      if (event.target.closest('[data-ghcn-cookie-open]')) {\n        event.preventDefault();\n        window.ghcnCookiePreferences.open();\n      }\n    });\n    banners.forEach(banner => {\n      const demo = banner.dataset.alwaysVisible === 'true';\n      banner.hidden = !demo && ['accepted','declined'].includes(choice);\n      banner.querySelectorAll('[data-cookie-choice]').forEach(btn => btn.addEventListener('click', () => {\n        if (demo) {\n          const tpl = banner.dataset.labelPreview || 'Preview only. Choice: {choice}';\n          banner.querySelector('[data-cookie-status]').textContent = tpl.replace('{choice}', btn.dataset.cookieChoice);\n          return;\n        }\n        choice = btn.dataset.cookieChoice;\n        try { localStorage.setItem(key, choice); } catch {}\n        banners.forEach(item => { if (item.dataset.alwaysVisible !== 'true') item.hidden = true; });\n        opener?.focus();\n        announce();\n      }));\n    });\n    if (banners.some(b => b.dataset.alwaysVisible !== 'true')) announce();\n  }\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });\n  else init();\n})();"
+    }
+  ],
+  "gscan": {
+    "rules_satisfied": [
+      "GS010-PJ-VALID"
+    ],
+    "notes": "Dispatches window CustomEvent(\"ghcn:consent\", { detail: { accepted } }) and persists in localStorage."
+  },
+  "styleSlots": {
+    "class": [
+      ".ghcn-cookie"
+    ],
+    "buttonClass": [
+      ".ghcn-cookie__btn"
+    ]
+  }
+}

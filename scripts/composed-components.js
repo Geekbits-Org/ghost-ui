@@ -1,7 +1,7 @@
 const { applyStyleSlots } = require('./component-styling');
 const { token, section, wideSection, sectionTitle, displayTitle, grid } = require('./component-defaults');
 function block(name, description, dependencies, markup, css, slots, forwarded = {}, parameters = {}) {
-  return applyStyleSlots({ name, type: 'components:content', description, dependencies, ghost_version: '>=5.0.0', parameters,
+  return applyStyleSlots({ name, type: 'components:content', description, dependencies, ghost_version: '>=5.0.0', parameters: { ...parameters },
     files: [
       { name: `${name}.hbs`, type: 'partial', target: `partials/components/${name}.hbs`, content: markup },
       { name: `${name}.css`, type: 'style', target: `assets/css/components/${name}.css`, content: css }
@@ -26,7 +26,7 @@ const postGridCss = `.ghcn-post-grid { ${section} ${wideSection} }
 const postGrid = block('post-grid', 'A responsive grid using post-card; pass posts from a loop, archive or get query.', ['post-card'], `{{#if posts}}
 <section class="ghcn-post-grid" aria-label="Posts">
   {{#if heading}}<h2 class="ghcn-post-grid__title">{{heading}}</h2>{{/if}}
-  <div class="ghcn-post-grid__grid">{{#foreach posts}}
+  <div class="ghcn-post-grid__grid" data-ghcn-feed>{{#foreach posts}}
     {{> "components/post-card" class=ghostcnStyles.cardClass titleClass=ghostcnStyles.cardTitleClass imageClass=ghostcnStyles.imageClass descriptionClass=ghostcnStyles.descriptionClass}}
   {{/foreach}}</div>
 </section>
@@ -35,11 +35,12 @@ const postGrid = block('post-grid', 'A responsive grid using post-card; pass pos
 }, headingParam);
 
 const authorList = block('author-list', 'Publication authors rendered with reusable author cards.', ['author-card'], `{{#get "authors" limit="100" include="count.posts"}}
-{{#if authors}}<section class="ghcn-author-list" aria-label="Authors">
+{{#if authors}}<section class="ghcn-author-list" aria-label="Authors"{{#if ghostcnStyles.compact}} data-compact{{/if}}>
   {{#if ghostcnStyles.heading}}<h2 class="ghcn-author-list__title">{{ghostcnStyles.heading}}</h2>{{/if}}
   <div class="ghcn-author-list__grid">{{#foreach authors}}
     {{> "components/author-card" class=ghostcnStyles.cardClass titleClass=ghostcnStyles.cardTitleClass avatarClass=ghostcnStyles.avatarClass descriptionClass=ghostcnStyles.descriptionClass}}
   {{/foreach}}</div>
+  {{#if ghostcnStyles.directoryHref}}<a href="{{ghostcnStyles.directoryHref}}">All contributors</a>{{/if}}
 </section>{{else}}{{#if ghostcnStyles.emptyText}}<section class="ghcn-author-list"><p class="ghcn-author-list__empty">{{ghostcnStyles.emptyText}}</p></section>{{/if}}{{/if}}
 {{/get}}`, `${gridCss('.ghcn-author-list', 280)}
 :where(.ghcn-author-list__grid) > .gh-author-card { width: 100%; margin: 0; }
@@ -52,6 +53,7 @@ const tagGrid = block('tag-grid', 'Public tag archive links composed from card a
   {{#if ghostcnStyles.heading}}<h2 class="ghcn-tag-grid__title">{{ghostcnStyles.heading}}</h2>{{/if}}
   <div class="ghcn-tag-grid__grid">{{#foreach tags visibility="public"}}
     {{#> "components/card" heading=name description=description class=ghostcnStyles.cardClass titleClass=ghostcnStyles.cardTitleClass descriptionClass=ghostcnStyles.descriptionClass variant=ghostcnStyles.cardVariant}}
+      {{#if ghostcnStyles.showCount}}{{#if count}}<p>{{plural count.posts empty="No stories" singular="1 story" plural="% stories"}}</p>{{/if}}{{/if}}
       {{> "components/button" href=url text="Explore topic" ariaLabel=name variant="outline" size="sm" class=ghostcnStyles.buttonClass}}
     {{/components/card}}
   {{/foreach}}</div>
@@ -64,10 +66,12 @@ const tagGrid = block('tag-grid', 'Public tag archive links composed from card a
 }, { ...headingParam, cardVariant: { description: 'Variant forwarded to each card.', options: ['default', 'secondary', 'outline'], default: 'default' } });
 
 const archive = block('archive-header', 'A reusable tag or author archive heading with an optional badge and image.', ['badge'], `<header class="ghcn-archive-header">
+  {{#unless compact}}{{#if profile_image}}<img class="ghcn-archive-header__portrait" width="88" height="88" src="{{img_url profile_image size="s"}}" alt="" />{{/if}}{{/unless}}
   {{#if eyebrow}}{{> "components/badge" text=eyebrow variant="secondary" class=ghostcnStyles.badgeClass}}{{/if}}
   <h1 class="ghcn-archive-header__title">{{#if heading}}{{heading}}{{else}}{{#if name}}{{name}}{{else}}{{@site.title}}{{/if}}{{/if}}</h1>
   {{#if description}}<p class="ghcn-archive-header__description">{{description}}</p>{{else}}{{#if bio}}<p class="ghcn-archive-header__description">{{bio}}</p>{{/if}}{{/if}}
-  {{#if archiveImage}}<img class="ghcn-archive-header__image" src="{{img_url archiveImage size="l"}}" alt="{{imageAlt}}" />{{/if}}
+  {{#if showCount}}{{#if count}}<p>{{plural count.posts empty="No stories" singular="1 story" plural="% stories"}}</p>{{/if}}{{/if}}
+  {{#unless compact}}{{#if archiveImage}}<img class="ghcn-archive-header__image" src="{{img_url archiveImage size="l"}}" alt="{{imageAlt}}" />{{/if}}{{/unless}}
 </header>`, `.ghcn-archive-header { ${section} ${wideSection} text-align: center; }
 .ghcn-archive-header__title { ${displayTitle} max-width: 24ch; margin: 12px auto; }
 .ghcn-archive-header__description { max-width: 60ch; margin: 12px auto; color: var(--muted-foreground); }

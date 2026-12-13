@@ -41,16 +41,19 @@ const hero = editorialComponent({
 
       {{#if showSubscribe}}
       {{#if @site.members_enabled}}{{#unless @site.members_invite_only}}{{#if @site.allow_self_signup}}{{#unless @member}}
+      {{#if @site.portal_signup_checkbox_required}}
+      <a class="ghcn-button" href="#/portal/signup" data-portal="signup">Subscribe</a>
+      {{else}}
       <form class="ghcn-hero__form" data-members-form="subscribe">
         <input class="ghcn-hero__input" data-members-email type="email" autocomplete="email" required aria-label="Email address" placeholder="you@example.com" />
         <button class="ghcn-button" type="submit">{{#if primaryText}}{{primaryText}}{{else}}Subscribe{{/if}}</button>
         <p class="ghcn-hero__msg ghcn-hero__msg--success" role="status" data-members-success>Check your inbox to confirm your subscription.</p>
         <p class="ghcn-hero__msg ghcn-hero__msg--error" role="alert" data-members-error>Please enter a valid email address.</p>
-      </form>
+      </form>{{/if}}
       {{/unless}}{{/if}}{{/unless}}{{/if}}
       {{else}}
       <div class="ghcn-hero__actions">
-        {{#if primaryText}}<a class="ghcn-button" href="{{#if primaryHref}}{{primaryHref}}{{else}}#/portal/signup{{/if}}"{{#if primaryPortal}} data-portal="{{primaryPortal}}"{{/if}}>{{primaryText}}</a>{{/if}}
+        {{#if primaryText}}{{#match primaryPortal "signup"}}{{#if @site.members_enabled}}{{#if @member}}<a class="ghcn-button" href="#/portal/account" data-portal="account">My account</a>{{else}}{{#unless @site.members_invite_only}}{{#if @site.allow_self_signup}}<a class="ghcn-button" href="{{#if primaryHref}}{{primaryHref}}{{else}}#/portal/signup{{/if}}"{{#if primaryPortal}} data-portal="{{primaryPortal}}"{{/if}}>{{primaryText}}</a>{{else}}<a class="ghcn-button" href="#/portal/signin" data-portal="signin">Sign in</a>{{/if}}{{/unless}}{{/if}}{{/if}}{{else match primaryHref "#/portal/signup"}}{{#if @site.members_enabled}}{{#if @member}}<a class="ghcn-button" href="#/portal/account" data-portal="account">My account</a>{{else}}{{#unless @site.members_invite_only}}{{#if @site.allow_self_signup}}<a class="ghcn-button" href="{{#if primaryHref}}{{primaryHref}}{{else}}#/portal/signup{{/if}}"{{#if primaryPortal}} data-portal="{{primaryPortal}}"{{/if}}>{{primaryText}}</a>{{else}}<a class="ghcn-button" href="#/portal/signin" data-portal="signin">Sign in</a>{{/if}}{{/unless}}{{/if}}{{/if}}{{else if primaryHref}}<a class="ghcn-button" href="{{#if primaryHref}}{{primaryHref}}{{else}}#/portal/signup{{/if}}"{{#if primaryPortal}} data-portal="{{primaryPortal}}"{{/if}}>{{primaryText}}</a>{{else if primaryPortal}}<a class="ghcn-button" href="{{#if primaryHref}}{{primaryHref}}{{else}}#/portal/signup{{/if}}"{{#if primaryPortal}} data-portal="{{primaryPortal}}"{{/if}}>{{primaryText}}</a>{{else}}{{#if @site.members_enabled}}{{#if @member}}<a class="ghcn-button" href="#/portal/account" data-portal="account">My account</a>{{else}}{{#unless @site.members_invite_only}}{{#if @site.allow_self_signup}}<a class="ghcn-button" href="{{#if primaryHref}}{{primaryHref}}{{else}}#/portal/signup{{/if}}"{{#if primaryPortal}} data-portal="{{primaryPortal}}"{{/if}}>{{primaryText}}</a>{{else}}<a class="ghcn-button" href="#/portal/signin" data-portal="signin">Sign in</a>{{/if}}{{/unless}}{{/if}}{{/if}}{{/match}}{{/if}}
         {{#if secondaryText}}<a class="ghcn-button ghcn-button--outline" href="{{#if secondaryHref}}{{secondaryHref}}{{else}}/archive/{{/if}}">{{secondaryText}}</a>{{/if}}
       </div>
       {{/if}}
@@ -131,7 +134,7 @@ const postList = editorialComponent({
   markup: `{{#if posts}}
 <section class="ghcn-post-list" data-variant="${choice('variant', ['default', 'compact', 'bordered', 'minimal'])}" aria-label="{{#if heading}}{{heading}}{{else}}Posts{{/if}}">
   {{#if heading}}<h2 class="ghcn-post-list__heading">{{heading}}</h2>{{/if}}
-  <div class="ghcn-post-list__items">
+  <div class="ghcn-post-list__items" data-ghcn-feed>
     {{#foreach posts}}
     <article class="ghcn-post-list__item">
       {{#if ghostcnStyles.showImage}}{{#if feature_image}}
@@ -172,7 +175,7 @@ const postList = editorialComponent({
 .ghcn-post-list__title a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .ghcn-post-list__excerpt { margin: 6px 0 0; color: var(--muted-foreground); font-size: ${token('text-small')}; line-height: 1.55; }
 .ghcn-post-list__arrow { flex: 0 0 auto; align-self: center; color: var(--muted-foreground); text-decoration: none; font-size: 18px; transition: transform 160ms ease, color 160ms ease; }
-.ghcn-post-list__item:hover .ghcn-post-list__arrow { transform: translateX(3px); color: var(--foreground); }
+.ghcn-post-list__item:has(.ghcn-post-list__title a:is(:hover,:focus-visible)) .ghcn-post-list__arrow { translate: var(--ghcn-direction,2px) 0; color: var(--foreground); }
 .ghcn-post-list__empty { color: var(--muted-foreground); }
 
 /* Compact: hide excerpts and tighten row rhythm */
@@ -298,18 +301,30 @@ const codeCopyScript = `/* ghostcn code-copy: injects language label and accessi
         btn.className = 'ghcn-code-block__copy';
         btn.textContent = 'Copy';
         btn.setAttribute('aria-label', 'Copy code');
+        const feedback = document.createElement('span');
+        feedback.setAttribute('role','status');
+        let timer;
         btn.addEventListener('click', async () => {
           try {
+            clearTimeout(timer);
             await navigator.clipboard.writeText(code.textContent || '');
             btn.textContent = 'Copied';
+            feedback.textContent = 'Code copied.';
+            feedback.className = 'ghcn-sr-only';
             btn.dataset.copied = 'true';
-            setTimeout(() => { btn.textContent = 'Copy'; delete btn.dataset.copied; }, 1800);
+            timer = setTimeout(() => { btn.textContent = 'Copy'; feedback.textContent = ''; delete btn.dataset.copied; }, 1800);
           } catch {
-            btn.textContent = 'Failed';
-            setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+            btn.textContent = 'Retry';
+            delete btn.dataset.copied;
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            window.getSelection().removeAllRanges();
+            window.getSelection().addRange(range);
+            feedback.className = '';
+            feedback.textContent = 'Selected. Use Copy.';
           }
         });
-        bar.append(lang, btn);
+        bar.append(lang, feedback, btn);
         pre.parentNode.insertBefore(wrapper, pre);
         wrapper.append(bar, pre);
       });
@@ -374,6 +389,8 @@ const lightboxScript = `/* ghostcn image-lightbox: click-to-zoom native <dialog>
         current = ((index % images.length) + images.length) % images.length;
         const img = images[current];
         stageImg.src = img.currentSrc || img.src;
+        stageImg.sizes = '95vw';
+        stageImg.srcset = img.srcset;
         stageImg.alt = img.alt || '';
         const fig = img.closest('figure');
         const cap = fig?.querySelector('figcaption')?.textContent?.trim() || img.alt || '';
@@ -403,6 +420,17 @@ const lightboxScript = `/* ghostcn image-lightbox: click-to-zoom native <dialog>
       prevBtn?.addEventListener('click', () => show(current - 1));
       nextBtn?.addEventListener('click', () => show(current + 1));
       modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
+      let origin;
+      modal.addEventListener('touchstart', event => {
+        origin = event.touches.length === 1 ? event.touches[0] : null;
+      }, { passive: true });
+      modal.addEventListener('touchend', event => {
+        if (!origin || images.length < 2) return;
+        const end = event.changedTouches[0];
+        const dx = end.clientX - origin.clientX;
+        if (Math.abs(dx) > Math.max(50, 2 * Math.abs(end.clientY - origin.clientY))) show(current + (dx < 0 ? 1 : -1));
+        origin = null;
+      }, { passive: true });
       modal.addEventListener('keydown', event => {
         if (event.key === 'ArrowLeft' && images.length > 1) { event.preventDefault(); show(current - 1); }
         else if (event.key === 'ArrowRight' && images.length > 1) { event.preventDefault(); show(current + 1); }
@@ -468,7 +496,12 @@ const backToTopScript = `/* ghostcn back-to-top: reveals after scroll threshold 
     buttons.forEach(btn => {
       btn.dataset.ghcnTopReady = 'true';
       btn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: reduced.matches ? 'instant' : 'smooth' });
+        const start = document.querySelector('#main-content,main,h1');
+          if (start) {
+            if (!start.hasAttribute('tabindex')) start.tabIndex = -1;
+            start.focus({ preventScroll: true });
+          }
+          window.scrollTo({ top: 0, behavior: reduced.matches ? 'instant' : 'smooth' });
       });
     });
     const update = () => {

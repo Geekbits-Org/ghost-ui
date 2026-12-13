@@ -1,0 +1,101 @@
+{
+  "name": "testimonial-grid",
+  "type": "components:members",
+  "description": "3-column reader testimonial and social-proof grid for membership and homepage landing sections.",
+  "dependencies": [],
+  "ghost_version": ">=5.0.0",
+  "parameters": {
+    "variant": {
+      "description": "Card style: default, minimal, or bordered.",
+      "options": [
+        "default",
+        "minimal",
+        "bordered"
+      ],
+      "default": "default"
+    },
+    "eyebrow": {
+      "description": "Optional eyebrow text."
+    },
+    "heading": {
+      "description": "Section heading.",
+      "default": "Loved by thoughtful readers"
+    },
+    "item1Quote": {
+      "description": "Testimonial 1 quote."
+    },
+    "item1Name": {
+      "description": "Testimonial 1 reader name."
+    },
+    "item1Role": {
+      "description": "Testimonial 1 role/subtitle."
+    },
+    "item1Initial": {
+      "description": "Testimonial 1 avatar initial."
+    },
+    "item2Quote": {
+      "description": "Testimonial 2 quote."
+    },
+    "item2Name": {
+      "description": "Testimonial 2 reader name."
+    },
+    "item2Role": {
+      "description": "Testimonial 2 role/subtitle."
+    },
+    "item2Initial": {
+      "description": "Testimonial 2 avatar initial."
+    },
+    "item3Quote": {
+      "description": "Testimonial 3 quote."
+    },
+    "item3Name": {
+      "description": "Testimonial 3 reader name."
+    },
+    "item3Role": {
+      "description": "Testimonial 3 role/subtitle."
+    },
+    "item3Initial": {
+      "description": "Testimonial 3 avatar initial."
+    },
+    "item1Href": {
+      "description": "item 1 Href"
+    },
+    "item2Href": {
+      "description": "item 2 Href"
+    },
+    "item3Href": {
+      "description": "item 3 Href"
+    }
+  },
+  "files": [
+    {
+      "name": "testimonial-grid.hbs",
+      "type": "partial",
+      "target": "partials/components/testimonial-grid.hbs",
+      "content": "{{!-- Styling parameters: class, titleClass, cardClass --}}\n{{#with this as |ghostcnStyles|}}\n<section class=\"ghcn-testimonials{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-variant=\"{{#match variant \"minimal\"}}minimal{{else}}{{#match variant \"bordered\"}}bordered{{else}}default{{/match}}{{/match}}\" aria-label=\"{{#if heading}}{{heading}}{{else}}Reader reviews{{/if}}\">\n  <header class=\"ghcn-testimonials__header\">\n    {{#if eyebrow}}<span class=\"ghcn-testimonials__eyebrow\">{{eyebrow}}</span>{{/if}}\n    <h2 class=\"ghcn-testimonials__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}\">{{#if heading}}{{heading}}{{else}}Loved by thoughtful readers{{/if}}</h2>\n  </header>\n  <div class=\"ghcn-testimonials__grid\">\n    {{#if item1Quote}}\n    <figure class=\"ghcn-testimonials__card{{#if ghostcnStyles.cardClass}} {{ghostcnStyles.cardClass}}{{/if}}\">\n      <blockquote class=\"ghcn-testimonials__quote\"><p>“{{item1Quote}}”</p></blockquote>\n      {{#if item1Name}}<figcaption class=\"ghcn-testimonials__person\">\n        {{#if item1Initial}}<span class=\"ghcn-testimonials__initial\" aria-hidden=\"true\">{{item1Initial}}</span>{{/if}}\n        <div>\n          <strong class=\"ghcn-testimonials__name\">{{#if item1Href}}<a href=\"{{item1Href}}\">{{item1Name}}</a>{{else}}{{item1Name}}{{/if}}</strong>\n          {{#if item1Role}}<span class=\"ghcn-testimonials__role\">{{item1Role}}</span>{{/if}}\n        </div>\n      </figcaption>{{/if}}\n    </figure>{{/if}}\n    {{#if item2Quote}}\n    <figure class=\"ghcn-testimonials__card{{#if ghostcnStyles.cardClass}} {{ghostcnStyles.cardClass}}{{/if}}\">\n      <blockquote class=\"ghcn-testimonials__quote\"><p>“{{item2Quote}}”</p></blockquote>\n      {{#if item2Name}}<figcaption class=\"ghcn-testimonials__person\">\n        {{#if item2Initial}}<span class=\"ghcn-testimonials__initial\" aria-hidden=\"true\">{{item2Initial}}</span>{{/if}}\n        <div>\n          <strong class=\"ghcn-testimonials__name\">{{#if item2Href}}<a href=\"{{item2Href}}\">{{item2Name}}</a>{{else}}{{item2Name}}{{/if}}</strong>\n          {{#if item2Role}}<span class=\"ghcn-testimonials__role\">{{item2Role}}</span>{{/if}}\n        </div>\n      </figcaption>{{/if}}\n    </figure>{{/if}}\n    {{#if item3Quote}}\n    <figure class=\"ghcn-testimonials__card{{#if ghostcnStyles.cardClass}} {{ghostcnStyles.cardClass}}{{/if}}\">\n      <blockquote class=\"ghcn-testimonials__quote\"><p>“{{item3Quote}}”</p></blockquote>\n      {{#if item3Name}}<figcaption class=\"ghcn-testimonials__person\">\n        {{#if item3Initial}}<span class=\"ghcn-testimonials__initial\" aria-hidden=\"true\">{{item3Initial}}</span>{{/if}}\n        <div>\n          <strong class=\"ghcn-testimonials__name\">{{#if item3Href}}<a href=\"{{item3Href}}\">{{item3Name}}</a>{{else}}{{item3Name}}{{/if}}</strong>\n          {{#if item3Role}}<span class=\"ghcn-testimonials__role\">{{item3Role}}</span>{{/if}}\n        </div>\n      </figcaption>{{/if}}\n    </figure>{{/if}}\n  </div>\n</section>\n{{/with}}"
+    },
+    {
+      "name": "testimonial-grid.css",
+      "type": "style",
+      "target": "assets/css/components/testimonial-grid.css",
+      "content": ".ghcn-testimonials { box-sizing: border-box; min-width: 0; margin-block: var(--ghcn-section-space, clamp(24px, 4vw, 48px)); font-family: inherit; font-size: var(--ghcn-text-body, 16px); line-height: 1.5; color: var(--foreground); width: min(100% - 32px, 1152px); margin-inline: auto; }\n.ghcn-testimonials *, .ghcn-testimonials *::before, .ghcn-testimonials *::after { box-sizing: border-box; }\n.ghcn-testimonials__header { display: grid; gap: 6px; margin-bottom: 28px; }\n.ghcn-testimonials__eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted-foreground); }\n.ghcn-testimonials__title { font-size: var(--ghcn-title-section, clamp(24px, 3vw, 32px)); font-weight: 700; line-height: 1.18; letter-spacing: -.035em; text-wrap: balance; margin: 0; }\n.ghcn-testimonials__grid { display: grid; grid-template-columns: 1fr; gap: 20px; }\n@media (min-width: 780px) { .ghcn-testimonials__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }\n.ghcn-testimonials__card { box-sizing: border-box; min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--border, #e4e4e7); border-radius: var(--ghcn-panel-radius, min(var(--radius, 8px), 24px)); background: var(--card, #fff); color: var(--card-foreground, #09090b); margin: 0; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; box-shadow: 0 1px 2px rgba(0, 0, 0, .03); }\n.ghcn-testimonials__quote { margin: 0; font-size: 15px; line-height: 1.65; color: var(--foreground); }\n.ghcn-testimonials__quote p { margin: 0; }\n.ghcn-testimonials__person { display: flex; align-items: center; gap: 12px; }\n.ghcn-testimonials__initial { flex: 0 0 36px; width: 36px; height: 36px; border-radius: 9999px; background: var(--secondary); border: 1px solid var(--border); color: var(--foreground); display: grid; place-items: center; font-size: 13.5px; font-weight: 700; }\n.ghcn-testimonials__name { display: block; font-size: 14px; font-weight: 650; color: var(--foreground); line-height: 1.25; }\n.ghcn-testimonials__role { display: block; font-size: 12.5px; color: var(--muted-foreground); line-height: 1.3; margin-top: 2px; }\n.ghcn-testimonials:where([data-variant=\"minimal\"]) .ghcn-testimonials__card { background: transparent; border: 0; border-left: 2px solid var(--border); border-radius: 0; padding: 4px 0 4px 20px; box-shadow: none; }\n.ghcn-testimonials:where([data-variant=\"bordered\"]) .ghcn-testimonials__card { background: transparent; box-shadow: none; }\n.ghcn-testimonials { min-inline-size: 0; overflow-wrap: break-word; }\n\n.ghcn-testimonials :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"]):where(:not(:disabled,[aria-disabled=\"true\"])) {\n  touch-action: manipulation;\n  transition: background-color var(--ghcn-release, 140ms), color var(--ghcn-release, 140ms), border-color var(--ghcn-release, 140ms), box-shadow var(--ghcn-release, 140ms), opacity var(--ghcn-release, 140ms), transform var(--ghcn-release, 140ms) var(--ghcn-ease-out, cubic-bezier(.2,.75,.22,1)), translate var(--ghcn-release, 140ms) var(--ghcn-ease-out, cubic-bezier(.2,.75,.22,1));\n}\n.ghcn-testimonials :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"]):active:where(:not(:disabled,[aria-disabled=\"true\"])) {\n  translate: 0 1px;\n  box-shadow: inset 0 1px 3px rgb(0 0 0 / .16);\n  transition-duration: var(--ghcn-press, 80ms);\n}\n.ghcn-testimonials :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"]):is(:disabled,[aria-disabled=\"true\"]) { cursor: not-allowed; translate: none; }\n@media (pointer: coarse) {\n  .ghcn-testimonials :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"]) { min-block-size: var(--ghcn-touch-size, 44px); min-inline-size: var(--ghcn-touch-size, 44px); }\n}\n@media (forced-colors: active) {\n  .ghcn-testimonials :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"]):focus-visible { outline: 2px solid Highlight; }\n  .ghcn-testimonials :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"])[aria-pressed=\"true\"], .ghcn-testimonials :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"])[aria-selected=\"true\"] { outline: 2px solid Highlight; outline-offset: -3px; }\n}\n.ghcn-testimonials:not(:has(figure)) { display:none; } .ghcn-testimonials__grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); } .ghcn-testimonials__card:only-child { max-width:65ch; margin-inline:auto; }\n\n@media (prefers-reduced-motion: reduce) {\n  .ghcn-testimonials, .ghcn-testimonials *, .ghcn-testimonials *::before, .ghcn-testimonials *::after, .ghcn-testimonials::before, .ghcn-testimonials::after {\n    transition-duration: 0s !important; animation: none !important; scroll-behavior: auto !important; translate: none !important;\n  }\n  .ghcn-testimonials :is(img,svg):not([aria-checked]), .ghcn-testimonials:hover img { scale: none; }\n}"
+    }
+  ],
+  "gscan": {
+    "rules_satisfied": [
+      "GS010-PJ-VALID"
+    ],
+    "notes": "Pure CSS 3-column semantic figure/blockquote grid."
+  },
+  "styleSlots": {
+    "class": [
+      ".ghcn-testimonials"
+    ],
+    "titleClass": [
+      ".ghcn-testimonials__title"
+    ],
+    "cardClass": [
+      ".ghcn-testimonials__card"
+    ]
+  }
+}

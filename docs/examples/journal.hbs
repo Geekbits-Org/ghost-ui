@@ -1,0 +1,22 @@
+{{!< default}}
+<header class="ghcn-page-heading">
+    <h1>{{@site.title}}</h1>
+    {{#if @site.description}}<p>{{@site.description}}</p>{{/if}}
+</header>
+{{> "components/tag-bar"}}
+{{#if posts}}
+    {{#is "home"}}
+        <section class="ghcn-starter-posts" aria-label="Latest story">
+            {{#foreach posts limit="1"}}{{> "components/post-card" class="journal-lead"}}{{/foreach}}
+        </section>
+        <div class="ghcn-starter-posts">
+            {{#foreach posts}}{{#unless @first}}{{> "components/post-card"}}{{/unless}}{{/foreach}}
+        </div>
+    {{else}}
+        {{> "components/post-grid"}}
+    {{/is}}
+    {{pagination}}
+{{else}}
+    {{> "components/empty-state"}}
+{{/if}}
+{{> "components/newsletter-form" title="Get the next edition"}}

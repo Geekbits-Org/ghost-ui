@@ -1,0 +1,13 @@
+{{!< default}}
+{{#if @site.members_enabled}}
+  <h1>{{t "Membership preferences"}}</h1>
+  {{> "components/account-card" hideEmail=true}}
+  {{#if @member}}
+    <p>{{t "Use Account settings to review your email preferences."}}</p>
+  {{/if}}
+{{else}}
+  <h1>{{t "Reading preferences"}}</h1>
+{{/if}}
+{{> "components/theme-toggle"}}
+{{> "components/reader-controls"}}
+<div class="ghcn-article-content"><p>{{t "Try a different text size or typeface on this paragraph."}}</p></div>

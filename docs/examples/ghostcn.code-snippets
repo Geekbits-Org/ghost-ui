@@ -1,0 +1,506 @@
+{
+  "Ghostcn accordion": {
+    "prefix": "ghcn-accordion",
+    "scope": "handlebars",
+    "body": "{{> \"components/accordion\" variant=\"${1|default,secondary,outline,ghost|}\"}}$0",
+    "description": "Zero-JS collapsible disclosure built on native details and summary elements."
+  },
+  "Ghostcn account-card": {
+    "prefix": "ghcn-account-card",
+    "scope": "handlebars",
+    "body": "{{> \"components/account-card\" variant=\"${1|default,compact,minimal|}\"}}$0",
+    "description": "Signed-in Ghost member profile panel with tier badge, Portal management links, sign-out action, and visitor sign-in fallback."
+  },
+  "Ghostcn alert": {
+    "prefix": "ghcn-alert",
+    "scope": "handlebars",
+    "body": "{{> \"components/alert\" variant=\"${1|default,secondary,outline,destructive|}\"}}$0",
+    "description": "An accessible status message with an optional urgent announcement."
+  },
+  "Ghostcn announcement-bar": {
+    "prefix": "ghcn-announcement-bar",
+    "scope": "handlebars",
+    "body": "{{> \"components/announcement-bar\" variant=\"${1|default,secondary,outline|}\"}}$0",
+    "description": "Dismissible top publication announcement bar with optional link and session persistence."
+  },
+  "Ghostcn archive-header": {
+    "prefix": "ghcn-archive-header",
+    "scope": "handlebars",
+    "body": "{{> \"components/archive-header\"}}$0",
+    "description": "A reusable tag or author archive heading with an optional badge and image."
+  },
+  "Ghostcn author-card": {
+    "prefix": "ghcn-author-card",
+    "scope": "handlebars",
+    "body": "{{> \"components/author-card\"}}$0",
+    "description": "Author bio box featuring avatar, biography, social links, and post counts."
+  },
+  "Ghostcn author-list": {
+    "prefix": "ghcn-author-list",
+    "scope": "handlebars",
+    "body": "{{> \"components/author-list\"}}$0",
+    "description": "Publication authors rendered with reusable author cards. Shows up to 100 authors. Use directoryHref for a full directory."
+  },
+  "Ghostcn author-stack": {
+    "prefix": "ghcn-author-stack",
+    "scope": "handlebars",
+    "body": "{{> \"components/author-stack\" variant=\"${1|default,compact|}\"}}$0",
+    "description": "Overlapping multi-author avatar stack with linked names and optional date/reading time."
+  },
+  "Ghostcn avatar": {
+    "prefix": "ghcn-avatar",
+    "scope": "handlebars",
+    "body": "{{> \"components/avatar\" variant=\"${1|default,rounded,outline|}\"}}$0",
+    "description": "A reusable author or user avatar with image and initials fallback."
+  },
+  "Ghostcn back-to-top": {
+    "prefix": "ghcn-back-to-top",
+    "scope": "handlebars",
+    "body": "{{> \"components/back-to-top\" variant=\"${1|default,outline,pill|}\"}}$0",
+    "description": "Scroll-to-top button that reveals after scrolling past the hero and respects prefers-reduced-motion."
+  },
+  "Ghostcn badge": {
+    "prefix": "ghcn-badge",
+    "scope": "handlebars",
+    "body": "{{> \"components/badge\" variant=\"${1|default,secondary,outline,destructive|}\"}}$0",
+    "description": "A small non-interactive label with variants and sizes."
+  },
+  "Ghostcn banner-cta": {
+    "prefix": "ghcn-banner-cta",
+    "scope": "handlebars",
+    "body": "{{> \"components/banner-cta\" variant=\"${1|default,accent,outline|}\"}}$0",
+    "description": "High-contrast full-width promotional call-to-action banner for membership launches, books, podcasts, or events."
+  },
+  "Ghostcn breadcrumbs": {
+    "prefix": "ghcn-breadcrumbs",
+    "scope": "handlebars",
+    "body": "{{> \"components/breadcrumbs\" variant=\"${1|default,chevron,pill|}\"}}$0",
+    "description": "Accessible breadcrumb navigation with Schema.org BreadcrumbList microdata for posts, tags, and authors."
+  },
+  "Ghostcn button": {
+    "prefix": "ghcn-button",
+    "scope": "handlebars",
+    "body": "{{> \"components/button\" variant=\"${1|default,secondary,outline,ghost,destructive,link|}\"}}$0",
+    "description": "A native button or link with variants, sizes and per-instance classes."
+  },
+  "Ghostcn callout": {
+    "prefix": "ghcn-callout",
+    "scope": "handlebars",
+    "body": "{{> \"components/callout\" variant=\"${1|note,tip,warning,danger|}\"}}$0",
+    "description": "Editorial callout box with semantic note, tip, warning, and danger accents."
+  },
+  "Ghostcn card": {
+    "prefix": "ghcn-card",
+    "scope": "handlebars",
+    "body": "{{> \"components/card\" variant=\"${1|default,secondary,outline|}\"}}$0",
+    "description": "A composable content card with optional heading, description and footer."
+  },
+  "Ghostcn category-section": {
+    "prefix": "ghcn-category-section",
+    "scope": "handlebars",
+    "body": "{{> \"components/category-section\" tag=\"${1:slug}\"}}$0",
+    "description": "One-line Ghost magazine topic section rendering a header, View All link, and 3-column post grid filtered by tag slug."
+  },
+  "Ghostcn checkbox": {
+    "prefix": "ghcn-checkbox",
+    "scope": "handlebars",
+    "body": "{{> \"components/checkbox\" variant=\"${1|default,card|}\"}}$0",
+    "description": "Accessible native checkbox with inline and card variants, optional description, and crisp tick mark."
+  },
+  "Ghostcn code-copy": {
+    "prefix": "ghcn-code-copy",
+    "scope": "handlebars",
+    "body": "{{> \"components/code-copy\" variant=\"${1|default,minimal|}\"}}$0",
+    "description": "Progressive-enhancement copy button and language header automatically added to Ghost post code blocks."
+  },
+  "Ghostcn comments-section": {
+    "prefix": "ghcn-comments-section",
+    "scope": "handlebars",
+    "body": "{{> \"components/comments-section\" variant=\"${1|default,minimal,muted|}\"}}$0",
+    "description": "Styled surface container wrapping Ghost native comments with heading and live comment count badge."
+  },
+  "Ghostcn contact-form": {
+    "prefix": "ghcn-contact-form",
+    "scope": "handlebars",
+    "body": "{{> \"components/contact-form\" contactHref=\"${1:mailto:editor@example.org}\"}}$0",
+    "description": "Accessible drop-in Ghost contact form wired for Formspree, Web3Forms, or any custom POST endpoint."
+  },
+  "Ghostcn cookie-banner": {
+    "prefix": "ghcn-cookie-banner",
+    "scope": "handlebars",
+    "body": "{{> \"components/cookie-banner\" variant=\"${1|default,bar|}\"}}$0",
+    "description": "Quiet GDPR-friendly cookie consent banner with localStorage persistence and a ghcn:consent custom event."
+  },
+  "Ghostcn copy-field": {
+    "prefix": "ghcn-copy-field",
+    "scope": "handlebars",
+    "body": "{{> \"components/copy-field\" value=\"${1:Text to copy}\"}}$0",
+    "description": "Read-only copyable field with one-click clipboard button for RSS URLs, private podcast feeds, or share links."
+  },
+  "Ghostcn dialog": {
+    "prefix": "ghcn-dialog",
+    "scope": "handlebars",
+    "body": "{{> \"components/dialog\" variant=\"${1|default,centered,sheet|}\"}}$0",
+    "description": "Accessible native HTML dialog modal with backdrop click, Escape key close, and customizable content."
+  },
+  "Ghostcn drawer": {
+    "prefix": "ghcn-drawer",
+    "scope": "handlebars",
+    "body": "{{> \"components/drawer\" variant=\"${1|default,outline,ghost|}\"}}$0",
+    "description": "Accessible slide-over side panel built on native HTML <dialog> with left/right placement and backdrop blur."
+  },
+  "Ghostcn dropdown": {
+    "prefix": "ghcn-dropdown",
+    "scope": "handlebars",
+    "body": "{{> \"components/dropdown\" variant=\"${1|default,outline,ghost|}\"}}$0",
+    "description": "Accessible popover menu built on native details/summary with Escape and outside-click dismissal."
+  },
+  "Ghostcn empty-state": {
+    "prefix": "ghcn-empty-state",
+    "scope": "handlebars",
+    "body": "{{> \"components/empty-state\" variant=\"${1|default,dashed,minimal|}\"}}$0",
+    "description": "Reusable empty state block with icon, title, message, and optional call-to-action button."
+  },
+  "Ghostcn error-card": {
+    "prefix": "ghcn-error-card",
+    "scope": "handlebars",
+    "body": "{{> \"components/error-card\" variant=\"${1|default,minimal,bordered|}\"}}$0",
+    "description": "Drop-in 404/500 error page block for Ghost error.hbs with status code, native search trigger, and home CTA."
+  },
+  "Ghostcn faq-section": {
+    "prefix": "ghcn-faq-section",
+    "scope": "handlebars",
+    "body": "{{> \"components/faq-section\" q1=\"${1:Question}\" a1=\"${2:Answer}\"}}$0",
+    "description": "Membership FAQ with native disclosure, shareable question links and Schema.org FAQPage microdata."
+  },
+  "Ghostcn feature-grid": {
+    "prefix": "ghcn-feature-grid",
+    "scope": "handlebars",
+    "body": "{{> \"components/feature-grid\" item1Title=\"${1:Title}\" item1Body=\"${2:Description}\"}}$0",
+    "description": "3-column editorial value-proposition grid highlighting membership perks and publication benefits."
+  },
+  "Ghostcn featured-posts": {
+    "prefix": "ghcn-featured-posts",
+    "scope": "handlebars",
+    "body": "{{> \"components/featured-posts\"}}$0",
+    "description": "Responsive homepage hero populated from Ghost featured posts."
+  },
+  "Ghostcn hero": {
+    "prefix": "ghcn-hero",
+    "scope": "handlebars",
+    "body": "{{> \"components/hero\" variant=\"${1|default,split,editorial,cover|}\"}}$0",
+    "description": "Publication homepage hero with centered, split, editorial, and cover variants plus optional inline signup."
+  },
+  "Ghostcn image-lightbox": {
+    "prefix": "ghcn-image-lightbox",
+    "scope": "handlebars",
+    "body": "{{> \"components/image-lightbox\"}}$0",
+    "description": "Zero-dependency zoom lightbox for Ghost Koenig image and gallery cards with keyboard navigation."
+  },
+  "Ghostcn input": {
+    "prefix": "ghcn-input",
+    "scope": "handlebars",
+    "body": "{{> \"components/input\" variant=\"${1|default,filled|}\"}}$0",
+    "description": "An accessible labeled native input, with optional hint and invalid/disabled states."
+  },
+  "Ghostcn issue-archive": {
+    "prefix": "ghcn-issue-archive",
+    "scope": "handlebars",
+    "body": "{{> \"components/issue-archive\" variant=\"${1|default,compact,cards|}\"}}$0",
+    "description": "Ultra-scannable newsletter archive index with tabular dates, titles, topic pills, and access badges."
+  },
+  "Ghostcn koenig-cards": {
+    "prefix": "ghcn-koenig-cards",
+    "scope": "handlebars",
+    "body": "{{> \"components/koenig-cards\" variant=\"${1|default,editorial,compact|}\"}}$0",
+    "description": "Token-aligned theme stylesheet and prose wrapper for all native Ghost Koenig editor cards (bookmark, callout, toggle, gallery, button, file, audio, product, signup, header, blockquote)."
+  },
+  "Ghostcn load-more": {
+    "prefix": "ghcn-load-more",
+    "scope": "handlebars",
+    "body": "{{> \"components/load-more\" variant=\"${1|default,primary,minimal|}\"}}$0",
+    "description": "Progressive Load More pagination button that fetches the next Ghost archive page and appends post cards with zero-JS fallback."
+  },
+  "Ghostcn logo-cloud": {
+    "prefix": "ghcn-logo-cloud",
+    "scope": "handlebars",
+    "body": "{{> \"components/logo-cloud\" logo1=\"${1:Name}\"}}$0",
+    "description": "Minimal monochrome press and reader-organization strip for creator and newsletter landing pages."
+  },
+  "Ghostcn magazine-grid": {
+    "prefix": "ghcn-magazine-grid",
+    "scope": "handlebars",
+    "body": "{{> \"components/magazine-grid\" variant=\"${1|default,reversed,compact|}\"}}$0",
+    "description": "Editorial newsroom grid pairing a large featured lead story with a stacked right-hand dispatch rail."
+  },
+  "Ghostcn member-cta": {
+    "prefix": "ghcn-member-cta",
+    "scope": "handlebars",
+    "body": "{{> \"components/member-cta\"}}$0",
+    "description": "Context-aware member CTA for visitors, free members, paid members, and protected posts."
+  },
+  "Ghostcn mobile-dock": {
+    "prefix": "ghcn-mobile-dock",
+    "scope": "handlebars",
+    "body": "{{> \"components/mobile-dock\" variant=\"${1|default,floating,minimal|}\"}}$0",
+    "description": "Thumb-friendly mobile bottom navigation bar with Home, Ghost Search, Member Portal, and Top actions."
+  },
+  "Ghostcn newsletter-form": {
+    "prefix": "ghcn-newsletter-form",
+    "scope": "handlebars",
+    "body": "{{> \"components/newsletter-form\"}}$0",
+    "description": "A native Ghost members subscription form with state handling."
+  },
+  "Ghostcn pagination": {
+    "prefix": "ghcn-pagination",
+    "scope": "handlebars",
+    "body": "{{pagination}}$0",
+    "description": "Accessible, responsive replacement for Ghost’s native pagination markup."
+  },
+  "Ghostcn post-card": {
+    "prefix": "ghcn-post-card",
+    "scope": "handlebars",
+    "body": "{{> \"components/post-card\"}}$0",
+    "description": "Post preview card with feature image, primary tag, excerpt, and reading time."
+  },
+  "Ghostcn post-carousel": {
+    "prefix": "ghcn-post-carousel",
+    "scope": "handlebars",
+    "body": "{{> \"components/post-carousel\" variant=\"${1|default,wide,overlay|}\"}}$0",
+    "description": "Smooth CSS scroll-snap horizontal showcase of Ghost posts with previous/next arrow controls and overlay/wide layouts."
+  },
+  "Ghostcn post-grid": {
+    "prefix": "ghcn-post-grid",
+    "scope": "handlebars",
+    "body": "{{> \"components/post-grid\"}}$0",
+    "description": "A responsive grid using post-card; pass posts from a loop, archive or get query."
+  },
+  "Ghostcn post-header": {
+    "prefix": "ghcn-post-header",
+    "scope": "handlebars",
+    "body": "{{> \"components/post-header\"}}$0",
+    "description": "Editorial post heading with tags, author metadata, reading time, and responsive feature image."
+  },
+  "Ghostcn post-list": {
+    "prefix": "ghcn-post-list",
+    "scope": "handlebars",
+    "body": "{{> \"components/post-list\" variant=\"${1|default,compact,bordered,minimal|}\"}}$0",
+    "description": "Compact editorial post list for newsletter archives, feeds, and sidebars."
+  },
+  "Ghostcn post-navigation": {
+    "prefix": "ghcn-post-navigation",
+    "scope": "handlebars",
+    "body": "{{> \"components/post-navigation\"}}$0",
+    "description": "Accessible chronological previous/next post links, with no dead links at either end."
+  },
+  "Ghostcn pricing-table": {
+    "prefix": "ghcn-pricing-table",
+    "scope": "handlebars",
+    "body": "{{> \"components/pricing-table\"}}$0",
+    "description": "Live Ghost tiers, prices, currencies, benefits, and progressive monthly/yearly toggle with Portal checkout."
+  },
+  "Ghostcn pull-quote": {
+    "prefix": "ghcn-pull-quote",
+    "scope": "handlebars",
+    "body": "{{> \"components/pull-quote\" quote=\"${1:Quote}\"}}$0",
+    "description": "Editorial pull quote and reader testimonial block with accent rule, optional avatar, and centered/card variants."
+  },
+  "Ghostcn radio-group": {
+    "prefix": "ghcn-radio-group",
+    "scope": "handlebars",
+    "body": "{{> \"components/radio-group\" name=\"${1:cadence}\"}}$0",
+    "description": "Accessible native radio button group with default and selectable card styles."
+  },
+  "Ghostcn reader-controls": {
+    "prefix": "ghcn-reader-controls",
+    "scope": "handlebars",
+    "body": "{{> \"components/reader-controls\" variant=\"${1|default,outline,compact|}\"}}$0",
+    "description": "Compact reading comfort toolbar letting readers adjust article font size and serif/sans typeface with localStorage persistence."
+  },
+  "Ghostcn reading-meta": {
+    "prefix": "ghcn-reading-meta",
+    "scope": "handlebars",
+    "body": "{{> \"components/reading-meta\" variant=\"${1|default,compact,pill|}\"}}$0",
+    "description": "Reusable post metadata row with author, date, reading time, and optional tag or comment count."
+  },
+  "Ghostcn reading-progress": {
+    "prefix": "ghcn-reading-progress",
+    "scope": "handlebars",
+    "body": "{{> \"components/reading-progress\" variant=\"${1|default,subtle,gradient|}\"}}$0",
+    "description": "Thin scroll-linked reading progress bar tracking article scroll depth."
+  },
+  "Ghostcn recommendations": {
+    "prefix": "ghcn-recommendations",
+    "scope": "handlebars",
+    "body": "{{> \"components/recommendations\" variant=\"${1|default,minimal,muted|}\"}}$0",
+    "description": "Styled editorial wrapper around Ghost native {{recommendations}} for cross-publication discovery."
+  },
+  "Ghostcn related-posts": {
+    "prefix": "ghcn-related-posts",
+    "scope": "handlebars",
+    "body": "{{> \"components/related-posts\"}}$0",
+    "description": "Related reading from the same primary tag, excluding the current post; recent posts when untagged."
+  },
+  "Ghostcn search-trigger": {
+    "prefix": "ghcn-search-trigger",
+    "scope": "handlebars",
+    "body": "{{> \"components/search-trigger\"}}$0",
+    "description": "Keyboard-hinted search trigger wired directly to Ghost native Sodo Search (data-ghost-search)."
+  },
+  "Ghostcn select": {
+    "prefix": "ghcn-select",
+    "scope": "handlebars",
+    "body": "{{> \"components/select\" variant=\"${1|default,filled|}\"}}$0",
+    "description": "Accessible labeled native select dropdown with custom chevron icon and filled variant."
+  },
+  "Ghostcn separator": {
+    "prefix": "ghcn-separator",
+    "scope": "handlebars",
+    "body": "{{> \"components/separator\" variant=\"${1|default,dashed,ornament|}\"}}$0",
+    "description": "Editorial horizontal divider with solid, dashed, and labeled variants."
+  },
+  "Ghostcn series-nav": {
+    "prefix": "ghcn-series-nav",
+    "scope": "handlebars",
+    "body": "{{> \"components/series-nav\" seriesSlug=\"${1:series}\"}}$0",
+    "description": "Numbered multi-part series box grouping chronological Ghost posts under a shared tag and highlighting the active installment."
+  },
+  "Ghostcn share-buttons": {
+    "prefix": "ghcn-share-buttons",
+    "scope": "handlebars",
+    "body": "{{> \"components/share-buttons\" variant=\"${1|default,icon,ghost|}\"}}$0",
+    "description": "Accessible article share links (Copy link, Bluesky, X, LinkedIn, Email, and native Web Share)."
+  },
+  "Ghostcn site-footer": {
+    "prefix": "ghcn-site-footer",
+    "scope": "handlebars",
+    "body": "{{> \"components/site-footer\"}}$0",
+    "description": "Publication footer with secondary navigation, social links, and Ghost attribution."
+  },
+  "Ghostcn site-header": {
+    "prefix": "ghcn-site-header",
+    "scope": "handlebars",
+    "body": "{{> \"components/site-header\"}}$0",
+    "description": "Responsive Ghost navigation with search, member actions, and an accessible mobile menu."
+  },
+  "Ghostcn skeleton": {
+    "prefix": "ghcn-skeleton",
+    "scope": "handlebars",
+    "body": "{{> \"components/skeleton\" variant=\"${1|card,post,avatar,text|}\"}}$0",
+    "description": "Accessible shimmer loading placeholder presets (card, post, avatar, text) with reduced-motion support."
+  },
+  "Ghostcn skip-link": {
+    "prefix": "ghcn-skip-link",
+    "scope": "handlebars",
+    "body": "{{> \"components/skip-link\" variant=\"${1|default,pill|}\"}}$0",
+    "description": "WCAG keyboard-accessible \"Skip to content\" link hidden visually until focused via Tab."
+  },
+  "Ghostcn social-links": {
+    "prefix": "ghcn-social-links",
+    "scope": "handlebars",
+    "body": "{{> \"components/social-links\"}}$0",
+    "description": "Accessible social channel icon bar reading Ghost site accounts with optional Bluesky, GitHub, LinkedIn, YouTube, Instagram, email, and RSS."
+  },
+  "Ghostcn stat-strip": {
+    "prefix": "ghcn-stat-strip",
+    "scope": "handlebars",
+    "body": "{{> \"components/stat-strip\" stat1Label=\"${1:Label}\" stat1Value=\"${2:Value}\"}}$0",
+    "description": "Editorial social-proof and publication metrics strip for About and Subscribe landing pages."
+  },
+  "Ghostcn sticky-subscribe": {
+    "prefix": "ghcn-sticky-subscribe",
+    "scope": "handlebars",
+    "body": "{{> \"components/sticky-subscribe\" variant=\"${1|default,bar,minimal|}\"}}$0",
+    "description": "Scroll-triggered, session-dismissible native Ghost subscribe prompt that hides automatically for signed-in members."
+  },
+  "Ghostcn subscribe-bar": {
+    "prefix": "ghcn-subscribe-bar",
+    "scope": "handlebars",
+    "body": "{{> \"components/subscribe-bar\"}}$0",
+    "description": "Compact single-row native Ghost members subscribe bar for headers, footers, and hero sections."
+  },
+  "Ghostcn switch": {
+    "prefix": "ghcn-switch",
+    "scope": "handlebars",
+    "body": "{{> \"components/switch\" variant=\"${1|default,card|}\"}}$0",
+    "description": "Accessible zero-JS native toggle switch (role=\"switch\") with default and selectable card styles."
+  },
+  "Ghostcn table-of-contents": {
+    "prefix": "ghcn-table-of-contents",
+    "scope": "handlebars",
+    "body": "{{> \"components/table-of-contents\"}}$0",
+    "description": "Progressively enhanced h2/h3 navigation with collision-safe anchors and keyboard focus."
+  },
+  "Ghostcn tabs": {
+    "prefix": "ghcn-tabs",
+    "scope": "handlebars",
+    "body": "{{> \"components/tabs\" variant=\"${1|default,pills,boxed|}\"}}$0",
+    "description": "Accessible tabbed panel switcher with underline, pills, and boxed variants plus arrow-key navigation."
+  },
+  "Ghostcn tag-bar": {
+    "prefix": "ghcn-tag-bar",
+    "scope": "handlebars",
+    "body": "{{> \"components/tag-bar\" variant=\"${1|default,outline,underline|}\"}}$0",
+    "description": "Horizontal snap-scrolling topic bar populated from public Ghost tags for quick category browsing."
+  },
+  "Ghostcn tag-grid": {
+    "prefix": "ghcn-tag-grid",
+    "scope": "handlebars",
+    "body": "{{> \"components/tag-grid\"}}$0",
+    "description": "Public tag archive links composed from card and button primitives."
+  },
+  "Ghostcn tag-list": {
+    "prefix": "ghcn-tag-list",
+    "scope": "handlebars",
+    "body": "{{> \"components/tag-list\"}}$0",
+    "description": "Linked public tags for the current post, omitting internal tags and empty tag lists."
+  },
+  "Ghostcn testimonial-grid": {
+    "prefix": "ghcn-testimonial-grid",
+    "scope": "handlebars",
+    "body": "{{> \"components/testimonial-grid\" item1Name=\"${1:Name}\" item1Quote=\"${2:Quote}\"}}$0",
+    "description": "3-column reader testimonial and social-proof grid for membership and homepage landing sections."
+  },
+  "Ghostcn textarea": {
+    "prefix": "ghcn-textarea",
+    "scope": "handlebars",
+    "body": "{{> \"components/textarea\" variant=\"${1|default,filled|}\"}}$0",
+    "description": "Accessible labeled multiline textarea with optional hint, invalid, and disabled states."
+  },
+  "Ghostcn theme-toggle": {
+    "prefix": "ghcn-theme-toggle",
+    "scope": "handlebars",
+    "body": "{{> \"components/theme-toggle\" variant=\"${1|default,compact,outline|}\"}}$0",
+    "description": "Light, dark, and system theme switcher syncing .dark-mode and .auto-color with localStorage persistence."
+  },
+  "Ghostcn tier-comparison": {
+    "prefix": "ghcn-tier-comparison",
+    "scope": "handlebars",
+    "body": "{{> \"components/tier-comparison\"}}$0",
+    "description": "Responsive Ghost membership tier comparison matrix displaying live monthly/yearly prices, benefits, and Portal CTAs."
+  },
+  "Ghostcn timeline": {
+    "prefix": "ghcn-timeline",
+    "scope": "handlebars",
+    "body": "{{> \"components/timeline\" item1Title=\"${1:Milestone}\" item1Date=\"${2:Date}\"}}$0",
+    "description": "Vertical editorial timeline for publication changelogs, company milestones, and author biographies."
+  },
+  "Ghostcn toast": {
+    "prefix": "ghcn-toast",
+    "scope": "handlebars",
+    "body": "{{> \"components/toast\" variant=\"${1|default,success,warning,error|}\"}}$0",
+    "description": "Accessible aria-live toast notification component exposing window.ghcnToast(message, variant) for site feedback."
+  },
+  "Ghostcn tooltip": {
+    "prefix": "ghcn-tooltip",
+    "scope": "handlebars",
+    "body": "{{> \"components/tooltip\" variant=\"${1|default,light|}\"}}$0",
+    "description": "Pure CSS hover and keyboard-focus tooltip for metadata hints, icons, and badges."
+  },
+  "Ghostcn visibility-badge": {
+    "prefix": "ghcn-visibility-badge",
+    "scope": "handlebars",
+    "body": "{{> \"components/visibility-badge\" variant=\"${1|default,outline,subtle|}\"}}$0",
+    "description": "Ghost-native access indicator pill for members-only, paid-only, tier-restricted, or public posts."
+  }
+}

@@ -39,31 +39,94 @@ You own the code. You customize the classes. Zero vendor lock-in.
 
 ## Available Components
 
+This table follows the local registry. Entries marked **dev** are available in the checkout. New interaction changes are unreleased. See the [upgrade notes](docs/upgrade.md), [page recipes](docs/examples) and [VS Code snippets](docs/examples/ghostcn.code-snippets).
+
 | Component | Description | Files |
 | :--- | :--- | :--- |
-| **`newsletter-form`** | Native Ghost members subscription form with success/error states | `newsletter-form.hbs`, `newsletter-form.css` |
-| **`pricing-table`** | Public Ghost tiers with live prices, currencies, benefits and tier-specific Portal checkout | `pricing-table.hbs`, `pricing-table.css` |
-| **`author-card`** | Author bio box with avatar, biography, social links, and post counts | `author-card.hbs`, `author-card.css` |
-| **`post-card`** | Post loop preview card with feature image, tags, excerpt, and reading time | `post-card.hbs`, `post-card.css` |
-| **`site-header`** | Responsive navigation with search, mobile menu, sign-in, and subscribe actions | `site-header.hbs`, `site-header.css` |
-| **`site-footer`** | Secondary navigation, publication information, social links, and attribution | `site-footer.hbs`, `site-footer.css` |
-| **`featured-posts`** | Homepage hero grid backed by Ghost featured posts | `featured-posts.hbs`, `featured-posts.css` |
-| **`pagination`** | Accessible replacement for Ghost’s native pagination partial | `partials/pagination.hbs`, `pagination.css` |
-| **`post-header`** | Editorial post heading, author metadata, reading time, and responsive image | `post-header.hbs`, `post-header.css` |
-| **`member-cta`** | Context-aware calls to action for visitors, free members, and paid members | `member-cta.hbs`, `member-cta.css` |
-| **`related-posts`** | Related stories by primary tag, with an untagged fallback | `related-posts.hbs`, `related-posts.css` |
-| **`post-navigation`** | Chronological previous/next story links | `post-navigation.hbs`, `post-navigation.css` |
-| **`table-of-contents`** | Accessible article heading navigation with unique anchors | `table-of-contents.hbs`, `table-of-contents.css`, `table-of-contents.js` |
-| **`tag-list`** | Public post tags, with internal tags hidden | `tag-list.hbs`, `tag-list.css` |
-| **`button`** | Native button or link, with variants, sizes and disabled states | `button.hbs`, `button.css` |
-| **`card`** | Content card accepting text or nested template blocks | `card.hbs`, `card.css` |
-| **`badge`** | Non-interactive label with variants and sizes | `badge.hbs`, `badge.css` |
-| **`input`** | Repeat-safe labeled native input and optional help text | `input.hbs`, `input.css` |
-| **`alert`** | Accessible status message with optional urgent announcement | `alert.hbs`, `alert.css` |
-| **`post-grid`** | Responsive current-post collection composed from post cards | `post-grid.hbs`, `post-grid.css` |
-| **`author-list`** | Publication author collection composed from author cards | `author-list.hbs`, `author-list.css` |
-| **`tag-grid`** | Public tag archive links composed from cards and buttons | `tag-grid.hbs`, `tag-grid.css` |
-| **`archive-header`** | Shared author/tag archive heading with an optional badge/image | `archive-header.hbs`, `archive-header.css` |
+| `accordion` | Zero-JS collapsible disclosure built on native details and summary elements. | `accordion.hbs`, `accordion.css` |
+| `account-card` | Signed-in Ghost member profile panel with tier badge, Portal management links, sign-out action, and visitor sign-in fallback. | `account-card.hbs`, `account-card.css`, `account-card.js` |
+| `alert` | An accessible status message with an optional urgent announcement. | `alert.hbs`, `alert.css` |
+| `announcement-bar` | Dismissible top publication announcement bar with optional link and session persistence. | `announcement-bar.hbs`, `announcement-bar.css`, `announcement-bar.js` |
+| `archive-header` | A reusable tag or author archive heading with an optional badge and image. | `archive-header.hbs`, `archive-header.css` |
+| `author-card` | Author bio box featuring avatar, biography, social links, and post counts. | `author-card.hbs`, `author-card.css`, `author-card.js` |
+| `author-list` | Publication authors rendered with reusable author cards. Shows up to 100 authors. Use directoryHref for a full directory. | `author-list.hbs`, `author-list.css` |
+| `author-stack` | Overlapping multi-author avatar stack with linked names and optional date/reading time. | `author-stack.hbs`, `author-stack.css`, `author-stack.js` |
+| `avatar` | A reusable author or user avatar with image and initials fallback. | `avatar.hbs`, `avatar.css`, `avatar.js` |
+| `back-to-top` | Scroll-to-top button that reveals after scrolling past the hero and respects prefers-reduced-motion. | `back-to-top.hbs`, `back-to-top.css`, `back-to-top.js` |
+| `badge` | A small non-interactive label with variants and sizes. | `badge.hbs`, `badge.css` |
+| `banner-cta` | High-contrast full-width promotional call-to-action banner for membership launches, books, podcasts, or events. | `banner-cta.hbs`, `banner-cta.css` |
+| `breadcrumbs` | Accessible breadcrumb navigation with Schema.org BreadcrumbList microdata for posts, tags, and authors. | `breadcrumbs.hbs`, `breadcrumbs.css`, `breadcrumbs.js` |
+| `button` | A native button or link with variants, sizes and per-instance classes. | `button.hbs`, `button.css`, `button.js` |
+| `callout` | Editorial callout box with semantic note, tip, warning, and danger accents. | `callout.hbs`, `callout.css` |
+| `card` | A composable content card with optional heading, description and footer. | `card.hbs`, `card.css` |
+| `category-section` | One-line Ghost magazine topic section rendering a header, View All link, and 3-column post grid filtered by tag slug. | `category-section.hbs`, `category-section.css` |
+| `checkbox` | Accessible native checkbox with inline and card variants, optional description, and crisp tick mark. | `checkbox.hbs`, `checkbox.css` |
+| `code-copy` | Progressive-enhancement copy button and language header automatically added to Ghost post code blocks. | `code-copy.hbs`, `code-copy.css`, `code-copy.js` |
+| `comments-section` | Styled surface container wrapping Ghost native comments with heading and live comment count badge. | `comments-section.hbs`, `comments-section.css` |
+| `contact-form` | Accessible drop-in Ghost contact form wired for Formspree, Web3Forms, or any custom POST endpoint. | `contact-form.hbs`, `contact-form.css`, `contact-form.js` |
+| `cookie-banner` | Quiet GDPR-friendly cookie consent banner with localStorage persistence and a ghcn:consent custom event. | `cookie-banner.hbs`, `cookie-banner.css`, `cookie-banner.js` |
+| `copy-field` | Read-only copyable field with one-click clipboard button for RSS URLs, private podcast feeds, or share links. | `copy-field.hbs`, `copy-field.css`, `copy-field.js` |
+| `dialog` | Accessible native HTML dialog modal with backdrop click, Escape key close, and customizable content. | `dialog.hbs`, `dialog.css`, `dialog.js` |
+| `drawer` | Accessible slide-over side panel built on native HTML <dialog> with left/right placement and backdrop blur. | `drawer.hbs`, `drawer.css`, `drawer.js` |
+| `dropdown` | Accessible popover menu built on native details/summary with Escape and outside-click dismissal. | `dropdown.hbs`, `dropdown.css`, `dropdown.js` |
+| `empty-state` | Reusable empty state block with icon, title, message, and optional call-to-action button. | `empty-state.hbs`, `empty-state.css` |
+| `error-card` | Drop-in 404/500 error page block for Ghost error.hbs with status code, native search trigger, and home CTA. | `error-card.hbs`, `error-card.css` |
+| `faq-section` | Membership FAQ with native disclosure, shareable question links and Schema.org FAQPage microdata. | `faq-section.hbs`, `faq-section.css`, `faq-section.js` |
+| `feature-grid` | 3-column editorial value-proposition grid highlighting membership perks and publication benefits. | `feature-grid.hbs`, `feature-grid.css` |
+| `featured-posts` | Responsive homepage hero populated from Ghost featured posts. | `featured-posts.hbs`, `featured-posts.css` |
+| `hero` | Publication homepage hero with centered, split, editorial, and cover variants plus optional inline signup. | `hero.hbs`, `hero.css`, `hero.js` |
+| `image-lightbox` | Zero-dependency zoom lightbox for Ghost Koenig image and gallery cards with keyboard navigation. | `image-lightbox.hbs`, `image-lightbox.css`, `image-lightbox.js` |
+| `input` | An accessible labeled native input, with optional hint and invalid/disabled states. | `input.hbs`, `input.css`, `input.js` |
+| `issue-archive` | Ultra-scannable newsletter archive index with tabular dates, titles, topic pills, and access badges. | `issue-archive.hbs`, `issue-archive.css`, `issue-archive.js` |
+| `koenig-cards` | Token-aligned theme stylesheet and prose wrapper for all native Ghost Koenig editor cards (bookmark, callout, toggle, gallery, button, file, audio, product, signup, header, blockquote). | `koenig-cards.hbs`, `koenig-cards.css` |
+| `load-more` | Progressive Load More pagination button that fetches the next Ghost archive page and appends post cards with zero-JS fallback. | `load-more.hbs`, `load-more.css`, `load-more.js` |
+| `logo-cloud` | Minimal monochrome press and reader-organization strip for creator and newsletter landing pages. | `logo-cloud.hbs`, `logo-cloud.css` |
+| `magazine-grid` | Editorial newsroom grid pairing a large featured lead story with a stacked right-hand dispatch rail. | `magazine-grid.hbs`, `magazine-grid.css` |
+| `member-cta` | Context-aware member CTA for visitors, free members, paid members, and protected posts. | `member-cta.hbs`, `member-cta.css` |
+| `mobile-dock` | Thumb-friendly mobile bottom navigation bar with Home, Ghost Search, Member Portal, and Top actions. | `mobile-dock.hbs`, `mobile-dock.css`, `mobile-dock.js` |
+| `newsletter-form` | A native Ghost members subscription form with state handling. | `newsletter-form.hbs`, `newsletter-form.css`, `newsletter-form.js` |
+| `pagination` | Accessible, responsive replacement for Ghost’s native pagination markup. | `pagination.hbs`, `pagination.css` |
+| `post-card` | Post preview card with feature image, primary tag, excerpt, and reading time. | `post-card.hbs`, `post-card.css` |
+| `post-carousel` | Smooth CSS scroll-snap horizontal showcase of Ghost posts with previous/next arrow controls and overlay/wide layouts. | `post-carousel.hbs`, `post-carousel.css`, `post-carousel.js` |
+| `post-grid` | A responsive grid using post-card; pass posts from a loop, archive or get query. | `post-grid.hbs`, `post-grid.css` |
+| `post-header` | Editorial post heading with tags, author metadata, reading time, and responsive feature image. | `post-header.hbs`, `post-header.css` |
+| `post-list` | Compact editorial post list for newsletter archives, feeds, and sidebars. | `post-list.hbs`, `post-list.css` |
+| `post-navigation` | Accessible chronological previous/next post links, with no dead links at either end. | `post-navigation.hbs`, `post-navigation.css` |
+| `pricing-table` | Live Ghost tiers, prices, currencies, benefits, and progressive monthly/yearly toggle with Portal checkout. | `pricing-table.hbs`, `pricing-table.css`, `pricing-table.js` |
+| `pull-quote` | Editorial pull quote and reader testimonial block with accent rule, optional avatar, and centered/card variants. | `pull-quote.hbs`, `pull-quote.css` |
+| `radio-group` | Accessible native radio button group with default and selectable card styles. | `radio-group.hbs`, `radio-group.css` |
+| `reader-controls` | Compact reading comfort toolbar letting readers adjust article font size and serif/sans typeface with localStorage persistence. | `reader-controls.hbs`, `reader-controls.css`, `reader-controls.js` |
+| `reading-meta` | Reusable post metadata row with author, date, reading time, and optional tag or comment count. | `reading-meta.hbs`, `reading-meta.css` |
+| `reading-progress` | Thin scroll-linked reading progress bar tracking article scroll depth. | `reading-progress.hbs`, `reading-progress.css`, `reading-progress.js` |
+| `recommendations` | Styled editorial wrapper around Ghost native {{recommendations}} for cross-publication discovery. | `recommendations.hbs`, `recommendations.css` |
+| `related-posts` | Related reading from the same primary tag, excluding the current post; recent posts when untagged. | `related-posts.hbs`, `related-posts.css` |
+| `search-trigger` | Keyboard-hinted search trigger wired directly to Ghost native Sodo Search (data-ghost-search). | `search-trigger.hbs`, `search-trigger.css`, `search-trigger.js` |
+| `select` | Accessible labeled native select dropdown with custom chevron icon and filled variant. | `select.hbs`, `select.css`, `select.js` |
+| `separator` | Editorial horizontal divider with solid, dashed, and labeled variants. | `separator.hbs`, `separator.css` |
+| `series-nav` | Numbered multi-part series box grouping chronological Ghost posts under a shared tag and highlighting the active installment. | `series-nav.hbs`, `series-nav.css`, `series-nav.js` |
+| `share-buttons` | Accessible article share links (Copy link, Bluesky, X, LinkedIn, Email, and native Web Share). | `share-buttons.hbs`, `share-buttons.css`, `share-buttons.js` |
+| `site-footer` | Publication footer with secondary navigation, social links, and Ghost attribution. | `site-footer.hbs`, `site-footer.css` |
+| `site-header` | Responsive Ghost navigation with search, member actions, and an accessible mobile menu. | `site-header.hbs`, `site-header.css`, `site-header.js` |
+| `skeleton` | Accessible shimmer loading placeholder presets (card, post, avatar, text) with reduced-motion support. | `skeleton.hbs`, `skeleton.css` |
+| `skip-link` | WCAG keyboard-accessible "Skip to content" link hidden visually until focused via Tab. | `skip-link.hbs`, `skip-link.css` |
+| `social-links` | Accessible social channel icon bar reading Ghost site accounts with optional Bluesky, GitHub, LinkedIn, YouTube, Instagram, email, and RSS. | `social-links.hbs`, `social-links.css` |
+| `stat-strip` | Editorial social-proof and publication metrics strip for About and Subscribe landing pages. | `stat-strip.hbs`, `stat-strip.css` |
+| `sticky-subscribe` | Scroll-triggered, session-dismissible native Ghost subscribe prompt that hides automatically for signed-in members. | `sticky-subscribe.hbs`, `sticky-subscribe.css`, `sticky-subscribe.js` |
+| `subscribe-bar` | Compact single-row native Ghost members subscribe bar for headers, footers, and hero sections. | `subscribe-bar.hbs`, `subscribe-bar.css`, `subscribe-bar.js` |
+| `switch` | Accessible zero-JS native toggle switch (role="switch") with default and selectable card styles. | `switch.hbs`, `switch.css`, `switch.js` |
+| `table-of-contents` | Progressively enhanced h2/h3 navigation with collision-safe anchors and keyboard focus. | `table-of-contents.hbs`, `table-of-contents.css`, `table-of-contents.js` |
+| `tabs` | Accessible tabbed panel switcher with underline, pills, and boxed variants plus arrow-key navigation. | `tabs.hbs`, `tabs.css`, `tabs.js` |
+| `tag-bar` | Horizontal snap-scrolling topic bar populated from public Ghost tags for quick category browsing. | `tag-bar.hbs`, `tag-bar.css`, `tag-bar.js` |
+| `tag-grid` | Public tag archive links composed from card and button primitives. | `tag-grid.hbs`, `tag-grid.css` |
+| `tag-list` | Linked public tags for the current post, omitting internal tags and empty tag lists. | `tag-list.hbs`, `tag-list.css`, `tag-list.js` |
+| `testimonial-grid` | 3-column reader testimonial and social-proof grid for membership and homepage landing sections. | `testimonial-grid.hbs`, `testimonial-grid.css` |
+| `textarea` | Accessible labeled multiline textarea with optional hint, invalid, and disabled states. | `textarea.hbs`, `textarea.css`, `textarea.js` |
+| `theme-toggle` | Light, dark, and system theme switcher syncing .dark-mode and .auto-color with localStorage persistence. | `theme-toggle.hbs`, `theme-toggle.css`, `theme-toggle.js` |
+| `tier-comparison` | Responsive Ghost membership tier comparison matrix displaying live monthly/yearly prices, benefits, and Portal CTAs. | `tier-comparison.hbs`, `tier-comparison.css` |
+| `timeline` | Vertical editorial timeline for publication changelogs, company milestones, and author biographies. | `timeline.hbs`, `timeline.css` |
+| `toast` | Accessible aria-live toast notification component exposing window.ghcnToast(message, variant) for site feedback. | `toast.hbs`, `toast.css`, `toast.js` |
+| `tooltip` | Pure CSS hover and keyboard-focus tooltip for metadata hints, icons, and badges. | `tooltip.hbs`, `tooltip.css`, `tooltip.js` |
+| `visibility-badge` | Ghost-native access indicator pill for members-only, paid-only, tier-restricted, or public posts. | `visibility-badge.hbs`, `visibility-badge.css` |
 
 The primitives, composed blocks, dependency installation, and local playground are available in Ghostcn 1.4.0. See the [component reference](https://ghostcn.geekbits.dev/docs/components) for usage and styling parameters.
 

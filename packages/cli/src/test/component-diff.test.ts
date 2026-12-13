@@ -122,3 +122,22 @@ test('line diff covers insertions, deletions, missing files and bounded large fi
   assert.ok(unifiedDiff('old\n', undefined, 'old.css').includes('-old'));
   assert.ok(unifiedDiff('a\n'.repeat(1100), 'b\n'.repeat(1100), 'large.css').includes('+b'));
 });
+
+test('dry runs plan dependencies and patches leave the theme untouched', async () => {
+  const f = await fixture();
+  const run = (...args: string[]) => spawnSync(process.execPath, [path.join(__dirname, '../index.js'), ...args], { cwd: f.themeRoot, encoding: 'utf8' });
+  const history = readHistory(f.themeRoot);
+  const plan = run('add','tag-grid','--dry-run');
+  assert.equal(plan.status,0,plan.stderr);
+  assert.match(plan.stdout,/card \(dependency\)/);
+  assert.match(plan.stdout,/button \(dependency\)/);
+  assert.ok(!fs.existsSync(path.join(f.themeRoot,'partials/components/tag-grid.hbs')));
+  fs.appendFileSync(f.partial,'\nLocal line\n');
+  const patch = run('diff','post-card','--patch');
+  assert.equal(patch.status,0,patch.stderr);
+  assert.match(patch.stdout,/^--- a\/partials\/components\/post-card.hbs\r?\n\+\+\+ b\//);
+  assert.match(patch.stdout,/-Local line/);
+  assert.deepEqual(readHistory(f.themeRoot),history);
+  assert.match(fs.readFileSync(f.partial,'utf8'),/Local line/);
+  await assert.rejects(comparisonManifest('post-card',false,'../main'),/version tag/);
+});

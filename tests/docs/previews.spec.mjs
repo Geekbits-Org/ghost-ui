@@ -16,7 +16,16 @@ for (const component of registry) test(`${component.name}: documentation control
       await preview.locator('[name="style"]').selectOption(style);
       await preview.locator('[name="scheme"]').selectOption('dark');
       await expect(page.locator('.preview-frame')).toHaveAttribute('src', new RegExp(`-${style}-dark-custom-visitor.html$`));
-      await expect(frame.locator('.demo-root')).toBeVisible();
+      // Hook partials enhance an article and intentionally have no visible surface of their own.
+      if (component.name === 'code-copy') {
+        await expect(frame.locator('.demo-root')).toBeAttached();
+        await expect(frame.getByRole('button', {name:'Copy code'})).toBeVisible();
+      } else if (component.name === 'image-lightbox') {
+        await expect(frame.locator('.demo-root')).toBeAttached();
+        await frame.locator('.ghcn-lightbox-trigger').press('Enter');
+        await expect(frame.getByRole('dialog')).toBeVisible();
+        await page.keyboard.press('Escape');
+      } else await expect(frame.locator('.demo-root')).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
       expect(await frame.locator('html').evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
       if (component.name === 'table-of-contents') {

@@ -1,0 +1,8 @@
+{{!-- Inside the post block, after reader-controls. Only the current device stores the position. --}}
+<div hidden data-bookmark>
+  <button type="button" class="ghcn-button ghcn-button--outline" data-save>{{t "Save my place"}}</button>
+  <button type="button" class="ghcn-button" data-resume hidden>{{t "Continue reading"}}</button>
+  <button type="button" class="ghcn-button ghcn-button--ghost" data-remove hidden>{{t "Clear this bookmark"}}</button>
+  <span role="status" data-saved="{{t "Place saved on this device."}}" data-failed="{{t "Could not store your place."}}" data-cleared="{{t "Bookmark cleared."}}"></span>
+</div>
+<script defer src="{{asset "js/reader-extras.js"}}"></script>

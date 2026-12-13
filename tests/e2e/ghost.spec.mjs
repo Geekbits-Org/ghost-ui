@@ -41,6 +41,9 @@ for (const colorScheme of scheme === 'Auto' ? ['light', 'dark'] : [scheme.toLowe
           await expect(page.locator('.gh-post-card').first()).toBeVisible();
           await expect(page.locator('.gh-newsletter-form')).toBeVisible();
           const primitives = page.locator('.primitive-test');
+          await expect(page.locator('.gh-newsletter-form [data-ghcn-change-email]')).toBeHidden();
+          await expect(primitives.locator('input[name="first-question"]:checked')).toHaveCount(1);
+          await expect(primitives.locator('input[name="second-question"]:checked')).toHaveCount(1);
           await expect(primitives.locator('.custom-primitive-card')).toHaveCSS('padding', '32px');
           await expect(primitives.locator('.custom-primitive-button')).toHaveAttribute('data-variant', 'outline');
           await expect(primitives.locator('.custom-primitive-button')).toHaveAttribute('data-size', 'sm');
@@ -76,15 +79,20 @@ for (const colorScheme of scheme === 'Auto' ? ['light', 'dark'] : [scheme.toLowe
           });
           expect(purple[0]).toBeGreaterThan(100); expect(purple[1]).toBeLessThan(100); expect(purple[2]).toBeGreaterThan(180);
           const headerClass = await page.locator('html').getAttribute('class');
-          expect(headerClass || '').toBe(scheme === 'Dark' ? 'dark-mode' : scheme === 'Auto' ? 'auto-color' : '');
+          const classes = [scheme === 'Auto' && 'auto-color', colorScheme === 'dark' && 'dark-mode', colorScheme === 'dark' && 'dark'].filter(Boolean);
+          expect((headerClass || '').split(/\s+/).filter(Boolean).sort()).toEqual(classes.sort());
+          await expect(page.locator('html')).toHaveAttribute('data-theme', colorScheme);
           const background = await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor);
           expect(background).toBe(colorScheme === 'dark' ? 'rgb(9, 9, 11)' : 'rgb(255, 255, 255)');
           await checkLayout(page);
           if (viewport.width === 390) {
-            const toggle = page.locator('summary[aria-label="Open navigation"]');
+            const toggle = page.locator('summary[aria-label="Menu"]');
             await toggle.focus();
             await toggle.press('Enter');
             await expect(page.locator('.ghcn-header__panel')).toBeVisible();
+            await toggle.press('Escape');
+            await expect(page.locator('.ghcn-header__panel')).toBeHidden();
+            await expect(toggle).toBeFocused();
           }
           expect((await page.goto(`${fixture.url}/editor-cards/`)).status()).toBe(200);
           await expect(page.locator('.ghcn-article-content > h2').first()).toHaveText('Getting started');

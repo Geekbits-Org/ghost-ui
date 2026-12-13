@@ -16,6 +16,9 @@
     },
     "label": {
       "description": "Optional centered label text between divider rules."
+    },
+    "decorative": {
+      "description": "decorative"
     }
   },
   "files": [
@@ -23,13 +26,13 @@
       "name": "separator.hbs",
       "type": "partial",
       "target": "partials/components/separator.hbs",
-      "content": "{{!-- Styling parameters: class --}}\n{{#with this as |ghostcnStyles|}}\n{{#if label}}\n<div class=\"ghcn-separator{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-variant=\"labeled\" role=\"separator\" aria-label=\"{{label}}\">\n  <span class=\"ghcn-separator__line\" aria-hidden=\"true\"></span>\n  <span class=\"ghcn-separator__label\">{{label}}</span>\n  <span class=\"ghcn-separator__line\" aria-hidden=\"true\"></span>\n</div>\n{{else}}\n<hr class=\"ghcn-separator{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-variant=\"{{#match variant \"dashed\"}}dashed{{else}}{{#match variant \"ornament\"}}ornament{{else}}default{{/match}}{{/match}}\" />\n{{/if}}\n{{/with}}"
+      "content": "{{!-- Styling parameters: class --}}\n{{#with this as |ghostcnStyles|}}\n{{#if label}}\n<div class=\"ghcn-separator{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-variant=\"labeled\" role=\"separator\" aria-label=\"{{label}}\">\n  <span class=\"ghcn-separator__line\" aria-hidden=\"true\"></span>\n  <span class=\"ghcn-separator__label\">{{label}}</span>\n  <span class=\"ghcn-separator__line\" aria-hidden=\"true\"></span>\n</div>\n{{else}}\n<hr class=\"ghcn-separator{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\"{{#if decorative}} aria-hidden=\"true\"{{/if}} data-variant=\"{{#match variant \"dashed\"}}dashed{{else}}{{#match variant \"ornament\"}}ornament{{else}}default{{/match}}{{/match}}\" />\n{{/if}}\n{{/with}}"
     },
     {
       "name": "separator.css",
       "type": "style",
       "target": "assets/css/components/separator.css",
-      "content": ".ghcn-separator { box-sizing: border-box; font-family: inherit; font-size: var(--ghcn-text-body, 16px); line-height: 1.5; color: var(--foreground); }\n.ghcn-separator *, .ghcn-separator *::before, .ghcn-separator *::after { box-sizing: border-box; }\n.ghcn-separator:focus-visible, :where(.ghcn-separator) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }\n.ghcn-separator { margin-block: 28px; width: 100%; }\nhr.ghcn-separator { height: 0; border: 0; border-top: 1px solid var(--border); }\nhr.ghcn-separator:where([data-variant=\"dashed\"]) { border-top-style: dashed; }\nhr.ghcn-separator:where([data-variant=\"ornament\"]) { border-top: 0; text-align: center; height: auto; overflow: visible; }\nhr.ghcn-separator:where([data-variant=\"ornament\"])::before { content: \"· · ·\"; color: var(--muted-foreground); letter-spacing: 0.5em; font-size: 16px; }\ndiv.ghcn-separator { display: flex; align-items: center; gap: 14px; }\n.ghcn-separator__line { flex: 1; height: 1px; background: var(--border); }\n.ghcn-separator__label { color: var(--muted-foreground); font-size: var(--ghcn-text-meta, 13px); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }\n"
+      "content": ".ghcn-separator { box-sizing: border-box; font-family: inherit; font-size: var(--ghcn-text-body, 16px); line-height: 1.5; color: var(--foreground); }\n.ghcn-separator *, .ghcn-separator *::before, .ghcn-separator *::after { box-sizing: border-box; }\n.ghcn-separator:focus-visible, :where(.ghcn-separator) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }\n.ghcn-separator { margin-block: 28px; width: 100%; }\nhr.ghcn-separator { height: 0; border: 0; border-top: 1px solid var(--border); }\nhr.ghcn-separator:where([data-variant=\"dashed\"]) { border-top-style: dashed; }\nhr.ghcn-separator:where([data-variant=\"ornament\"]) { border-top: 0; text-align: center; height: auto; overflow: visible; }\nhr.ghcn-separator:where([data-variant=\"ornament\"])::before { content: \"· · ·\"; color: var(--muted-foreground); letter-spacing: 0.5em; font-size: 16px; }\ndiv.ghcn-separator { display: flex; align-items: center; gap: 14px; }\n.ghcn-separator__line { flex: 1; height: 1px; background: var(--border); }\n.ghcn-separator__label { color: var(--muted-foreground); font-size: var(--ghcn-text-meta, 13px); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }\n.ghcn-separator { min-inline-size: 0; overflow-wrap: break-word; }\n.ghcn-separator__label { max-width:80%; text-align:center; white-space:normal; }"
     }
   ],
   "gscan": {

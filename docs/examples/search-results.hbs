@@ -1,0 +1,18 @@
+{{!< default}}
+<section data-story-filter>
+  <h1>{{t "Find a story"}}</h1>
+  <div hidden data-controls>
+    <label>{{t "Filter this page"}} <input type="search" autocomplete="off"></label>
+    <button class="ghcn-button ghcn-button--outline" type="button" data-clear>{{t "Clear"}}</button>
+    <output aria-live="polite"></output>
+  </div>
+  {{> "components/search-trigger" label=(t "Search the entire publication")}}
+  {{#if posts}}
+    {{#foreach posts}}<div data-result>{{> "components/post-card"}}</div>{{/foreach}}
+    <div hidden data-empty><p>{{t "No matches on this page. Clear the filter or search the entire publication."}}</p></div>
+    {{pagination}}
+  {{else}}
+    {{> "components/empty-state"}}
+  {{/if}}
+</section>
+<script defer src="{{asset "js/reader-extras.js"}}"></script>

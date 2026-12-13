@@ -30,6 +30,7 @@ const toggleSwitch = utilComponent({
   description: 'Accessible zero-JS native toggle switch (role="switch") with default and selectable card styles.',
   markup: `<label class="ghcn-ui-switch" data-variant="${choice('variant', ['default', 'card'])}" data-size="${choice('size', sizes)}">
   <span class="ghcn-ui-switch__copy">
+    {{#if saveKey}}<small role="status" data-ghcn-save-status></small>{{/if}}
     <span class="ghcn-ui-switch__label">{{#if label}}{{label}}{{else}}Weekly digest email{{/if}}</span>
     {{#if description}}<span class="ghcn-ui-switch__desc">{{description}}</span>{{/if}}
   </span>
@@ -37,7 +38,7 @@ const toggleSwitch = utilComponent({
     <input
       class="ghcn-ui-switch__input"
       type="checkbox"
-      role="switch"
+      role="switch"{{#if saveKey}} data-ghcn-save="{{saveKey}}"{{/if}}
       {{#if name}}name="{{name}}"{{/if}}
       {{#if value}}value="{{value}}"{{/if}}
       {{#if checked}}checked{{/if}}
@@ -92,12 +93,12 @@ const radioGroup = utilComponent({
   name: 'radio-group',
   type: 'components:ui',
   description: 'Accessible native radio button group with default and selectable card styles.',
-  markup: `<fieldset class="ghcn-ui-radio" data-variant="${choice('variant', ['default', 'card'])}" data-size="${choice('size', sizes)}">
+  markup: `{{#if name}}<fieldset class="ghcn-ui-radio" data-variant="${choice('variant', ['default', 'card'])}" data-size="${choice('size', sizes)}">
   <legend class="ghcn-ui-radio__legend">{{#if legend}}{{legend}}{{else}}Delivery frequency{{/if}}</legend>
   <div class="ghcn-ui-radio__options">
     <label class="ghcn-ui-radio__option">
       <span class="ghcn-ui-radio__control">
-        <input class="ghcn-ui-radio__input" type="radio" name="{{#if name}}{{name}}{{else}}ghcn-radio{{/if}}" value="{{#if option1Value}}{{option1Value}}{{else}}option-1{{/if}}" checked />
+        <input class="ghcn-ui-radio__input" type="radio" name="{{name}}" value="{{#if option1Value}}{{option1Value}}{{else}}option-1{{/if}}"{{#if selected}}{{#match selected "1"}} checked{{/match}}{{else}} checked{{/if}}{{#if disabled}} disabled{{/if}}{{#if required}} required{{/if}} />
         <span class="ghcn-ui-radio__dot" aria-hidden="true"></span>
       </span>
       <span class="ghcn-ui-radio__copy">
@@ -107,7 +108,7 @@ const radioGroup = utilComponent({
     </label>
     <label class="ghcn-ui-radio__option">
       <span class="ghcn-ui-radio__control">
-        <input class="ghcn-ui-radio__input" type="radio" name="{{#if name}}{{name}}{{else}}ghcn-radio{{/if}}" value="{{#if option2Value}}{{option2Value}}{{else}}option-2{{/if}}" />
+        <input class="ghcn-ui-radio__input" type="radio" name="{{name}}" value="{{#if option2Value}}{{option2Value}}{{else}}option-2{{/if}}"{{#if selected}}{{#match selected "2"}} checked{{/match}}{{else}}{{/if}}{{#if disabled}} disabled{{/if}}{{#if required}} required{{/if}} />
         <span class="ghcn-ui-radio__dot" aria-hidden="true"></span>
       </span>
       <span class="ghcn-ui-radio__copy">
@@ -118,7 +119,7 @@ const radioGroup = utilComponent({
     {{#if option3}}
     <label class="ghcn-ui-radio__option">
       <span class="ghcn-ui-radio__control">
-        <input class="ghcn-ui-radio__input" type="radio" name="{{#if name}}{{name}}{{else}}ghcn-radio{{/if}}" value="{{#if option3Value}}{{option3Value}}{{else}}option-3{{/if}}" />
+        <input class="ghcn-ui-radio__input" type="radio" name="{{name}}" value="{{#if option3Value}}{{option3Value}}{{else}}option-3{{/if}}"{{#if selected}}{{#match selected "3"}} checked{{/match}}{{else}}{{/if}}{{#if disabled}} disabled{{/if}}{{#if required}} required{{/if}} />
         <span class="ghcn-ui-radio__dot" aria-hidden="true"></span>
       </span>
       <span class="ghcn-ui-radio__copy">
@@ -128,7 +129,7 @@ const radioGroup = utilComponent({
     </label>
     {{/if}}
   </div>
-</fieldset>`,
+</fieldset>{{/if}}`,
   css: `.ghcn-ui-radio { box-sizing: border-box; margin: 0; padding: 0; border: 0; width: 100%; font-family: inherit; font-size: ${token('text-small')}; color: var(--foreground); }
 .ghcn-ui-radio *, .ghcn-ui-radio *::before, .ghcn-ui-radio *::after { box-sizing: border-box; }
 .ghcn-ui-radio__legend { padding: 0; margin-bottom: 10px; font-size: 13.5px; font-weight: 600; color: var(--foreground); }
@@ -162,7 +163,10 @@ const radioGroup = utilComponent({
     variant: { description: 'Presentation: default or card.', options: ['default', 'card'], default: 'default' },
     size: { description: 'Control scale: sm, default, or lg.', options: sizes, default: 'default' },
     legend: { description: 'Group heading label.', default: 'Delivery frequency' },
-    name: { description: 'Shared native radio group name.', default: 'ghcn-radio' },
+    name: { description: 'Required unique name for this question.' },
+    selected: { description: 'Initially selected option number.', options: ['1','2','3'], default: '1' },
+    required: { description: 'Require a selection.' },
+    disabled: { description: 'Disable the group.' },
     option1: { description: 'First option label.', default: 'Every new post' },
     option1Desc: { description: 'Optional first option description.' },
     option1Value: { description: 'Optional first option value.' },
@@ -225,51 +229,15 @@ const timeline = utilComponent({
   type: 'components:ui',
   description: 'Vertical editorial timeline for publication changelogs, company milestones, and author biographies.',
   markup: `<ol class="ghcn-timeline" data-variant="${choice('variant', ['default', 'compact', 'card'])}">
+${[1,2,3,4].map(i => `  {{#if item${i}Title}}
   <li class="ghcn-timeline__item">
     <span class="ghcn-timeline__dot" aria-hidden="true"></span>
     <div class="ghcn-timeline__content">
-      <time class="ghcn-timeline__date">{{#if item1Date}}{{item1Date}}{{else}}Nov 2026{{/if}}</time>
-      <h3 class="ghcn-timeline__title">{{#if item1Title}}{{item1Title}}{{else}}Launched Ghostcn 1.6{{/if}}</h3>
-      <p class="ghcn-timeline__body">{{#if item1Body}}{{item1Body}}{{else}}Expanded the native Handlebars library with editorial, membership, and layout blocks.{{/if}}</p>
+      {{#if item${i}Date}}<time class="ghcn-timeline__date"{{#if item${i}ISO}} datetime="{{item${i}ISO}}"{{/if}}>{{item${i}Date}}</time>{{/if}}
+      <h3 class="ghcn-timeline__title">{{item${i}Title}}</h3>
+      {{#if item${i}Body}}<p class="ghcn-timeline__body">{{item${i}Body}}</p>{{/if}}
     </div>
-  </li>
-  <li class="ghcn-timeline__item">
-    <span class="ghcn-timeline__dot" aria-hidden="true"></span>
-    <div class="ghcn-timeline__content">
-      <time class="ghcn-timeline__date">{{#if item2Date}}{{item2Date}}{{else}}Aug 2026{{/if}}</time>
-      <h3 class="ghcn-timeline__title">{{#if item2Title}}{{item2Title}}{{else}}Reached 10,000 readers{{/if}}</h3>
-      <p class="ghcn-timeline__body">{{#if item2Body}}{{item2Body}}{{else}}Introduced paid supporter tiers and member-only weekly dispatches.{{/if}}</p>
-    </div>
-  </li>
-  {{#if item3Title}}
-  <li class="ghcn-timeline__item">
-    <span class="ghcn-timeline__dot" aria-hidden="true"></span>
-    <div class="ghcn-timeline__content">
-      {{#if item3Date}}<time class="ghcn-timeline__date">{{item3Date}}</time>{{/if}}
-      <h3 class="ghcn-timeline__title">{{item3Title}}</h3>
-      {{#if item3Body}}<p class="ghcn-timeline__body">{{item3Body}}</p>{{/if}}
-    </div>
-  </li>
-  {{else}}
-  <li class="ghcn-timeline__item">
-    <span class="ghcn-timeline__dot" aria-hidden="true"></span>
-    <div class="ghcn-timeline__content">
-      <time class="ghcn-timeline__date">Jan 2026</time>
-      <h3 class="ghcn-timeline__title">Published Issue #1</h3>
-      <p class="ghcn-timeline__body">Started an independent Ghost publication focused on thoughtful craft and design.</p>
-    </div>
-  </li>
-  {{/if}}
-  {{#if item4Title}}
-  <li class="ghcn-timeline__item">
-    <span class="ghcn-timeline__dot" aria-hidden="true"></span>
-    <div class="ghcn-timeline__content">
-      {{#if item4Date}}<time class="ghcn-timeline__date">{{item4Date}}</time>{{/if}}
-      <h3 class="ghcn-timeline__title">{{item4Title}}</h3>
-      {{#if item4Body}}<p class="ghcn-timeline__body">{{item4Body}}</p>{{/if}}
-    </div>
-  </li>
-  {{/if}}
+  </li>{{/if}}`).join('\n')}
 </ol>`,
   css: `.ghcn-timeline { box-sizing: border-box; position: relative; display: grid; gap: 24px; margin: ${token('section-space')} 0; padding: 0 0 0 24px; list-style: none; font-family: inherit; color: var(--foreground); }
 .ghcn-timeline *, .ghcn-timeline *::before, .ghcn-timeline *::after { box-sizing: border-box; }
@@ -314,7 +282,7 @@ const skeleton = utilComponent({
   name: 'skeleton',
   type: 'components:ui',
   description: 'Accessible shimmer loading placeholder presets (card, post, avatar, text) with reduced-motion support.',
-  markup: `<div class="ghcn-skeleton" data-variant="${choice('variant', ['card', 'post', 'avatar', 'text'], 'card')}" role="status" aria-busy="true" aria-label="{{#if label}}{{label}}{{else}}Loading content{{/if}}">
+  markup: `<div class="ghcn-skeleton"{{#if delayed}} data-delayed{{/if}}{{#if staticPlaceholder}} data-static{{/if}} data-variant="${choice('variant', ['card', 'post', 'avatar', 'text'], 'card')}" {{#if decorative}}aria-hidden="true"{{else}}role="status" aria-busy="true" aria-label="{{#if label}}{{label}}{{else}}Loading content{{/if}}"{{/if}}>
   {{#match variant "avatar"}}
     <span class="ghcn-skeleton__block ghcn-skeleton__circle"></span>
     <div class="ghcn-skeleton__stack">
@@ -374,12 +342,13 @@ const errorCard = utilComponent({
   name: 'error-card',
   type: 'components:layout',
   description: 'Drop-in 404/500 error page block for Ghost error.hbs with status code, native search trigger, and home CTA.',
-  markup: `<section class="ghcn-error-card" data-variant="${choice('variant', ['default', 'minimal', 'bordered'])}" aria-labelledby="ghcn-error-heading">
-  <p class="ghcn-error-card__code">{{#if statusCode}}{{statusCode}}{{else}}404{{/if}}</p>
-  <h1 class="ghcn-error-card__title" id="ghcn-error-heading">{{#if heading}}{{heading}}{{else}}Page not found{{/if}}</h1>
-  <p class="ghcn-error-card__desc">{{#if description}}{{description}}{{else}}The page you are looking for may have been moved, renamed, or unpublished.{{/if}}</p>
+  markup: `<section class="ghcn-error-card" data-variant="${choice('variant', ['default', 'minimal', 'bordered'])}" aria-label="{{#if heading}}{{heading}}{{else}}Page error{{/if}}">
+  <p class="ghcn-error-card__code">{{#if statusCode}}{{statusCode}}{{else}}{{#if retryHref}}503{{else}}404{{/if}}{{/if}}</p>
+  <h1 class="ghcn-error-card__title">{{#if heading}}{{heading}}{{else}}{{#if retryHref}}Temporarily unavailable{{else}}Page not found{{/if}}{{/if}}</h1>
+  <p class="ghcn-error-card__desc">{{#if description}}{{description}}{{else}}{{#if retryHref}}Please try loading this page again in a moment.{{else}}The page you are looking for may have been moved, renamed, or unpublished.{{/if}}{{/if}}</p>
   <div class="ghcn-error-card__actions">
-    <a class="ghcn-error-card__btn ghcn-error-card__btn--primary" href="{{@site.url}}">{{#if homeLabel}}{{homeLabel}}{{else}}Back to homepage{{/if}}</a>
+    {{#if retryHref}}<a class="ghcn-error-card__btn ghcn-error-card__btn--primary" href="{{retryHref}}">Try again</a>{{/if}}
+    <a class="ghcn-error-card__btn {{#if retryHref}}ghcn-error-card__btn--outline{{else}}ghcn-error-card__btn--primary{{/if}}" href="{{@site.url}}">{{#if homeLabel}}{{homeLabel}}{{else}}Back to homepage{{/if}}</a>
     {{#unless hideSearch}}
     <button type="button" class="ghcn-error-card__btn ghcn-error-card__btn--outline" data-ghost-search>
       <svg aria-hidden="true" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 3.5 3.5"/></svg>
@@ -465,10 +434,12 @@ const mobileDock = utilComponent({
       <span>Account</span>
     </a>
     {{else}}
+    {{#if @site.allow_self_signup}}{{#unless @site.members_invite_only}}
     <a class="ghcn-mobile-dock__item ghcn-mobile-dock__item--accent" href="#/portal/signup" data-portal="signup">
       <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="m3.5 6 6.5 4.75L16.5 6"/></svg>
       <span>{{#if subscribeLabel}}{{subscribeLabel}}{{else}}Subscribe{{/if}}</span>
     </a>
+    {{/unless}}{{else}}<a class="ghcn-mobile-dock__item" href="#/portal/signin" data-portal="signin">Sign in</a>{{/if}}
     {{/if}}
   {{/if}}
   <a class="ghcn-mobile-dock__item" href="#top">

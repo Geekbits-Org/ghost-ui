@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghostcn · Component library</title>
+<style>
+:root{--ink:#172d28;--muted:#526963;--paper:#f8f8f4;--line:#d9e1db;--tint:#dcefe6;--strong:#0d5b45;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:white;padding:8px 10px;max-width:100%;min-width:0}button,select{cursor:pointer}
+button:hover,select:hover{border-color:var(--strong)}:focus-visible{outline:3px solid #21836b;outline-offset:3px}
+.skip{position:absolute;top:-120px;z-index:5;background:white;padding:1em}.skip:focus{top:0}
+header{height:72px;display:flex;align-items:center;gap:14px;padding-inline:clamp(16px,3vw,50px);border-bottom:1px solid var(--line);background:#fff}
+header strong{letter-spacing:-1.3px;font-size:26px;line-height:1}header span{color:var(--muted);font-size:14px}header small{margin-inline-start:auto;display:flex;align-items:center;gap:7px;font-weight:600;color:var(--strong)}header small:before{content:"";width:7px;height:7px;border-radius:50%;background:#239268}
+.wrap{display:grid;grid-template-columns:264px minmax(0,1fr);max-width:1720px;margin:auto}
+aside{height:calc(100dvh - 72px);display:flex;flex-direction:column;position:sticky;top:0;border-right:1px solid var(--line);padding:26px 16px 12px;gap:12px}
+#query{width:100%;padding:11px 14px}nav{overflow:auto;scrollbar-width:thin;padding:3px}nav a{display:block;color:inherit;text-decoration:none;border-radius:7px;padding:7px 12px;margin-bottom:2px;font-size:14px}
+nav a:hover{background:#edf1ec}nav a[aria-current]{background:var(--tint);font-weight:650;color:var(--strong)}
+main{padding:clamp(20px,3.5vw,62px);max-width:1280px;width:100%;margin-inline:auto;min-width:0}
+#count,.kicker,label{font-size:12px;font-weight:650;letter-spacing:.025em;color:var(--muted)}
+.kicker{color:var(--strong);text-transform:uppercase;letter-spacing:.14em}
+h1{font:normal clamp(36px,4vw,60px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:.22em 0 .25em}
+p{color:var(--muted);max-width:75ch;margin:0 0 24px;text-wrap:pretty}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 16px}
+label{display:grid;gap:5px;flex:1 1 104px;min-width:0}select{font-weight:500;font-size:14px;color:var(--ink);width:100%;min-height:40px}
+.stage{background:radial-gradient(#c6d2c9 .85px,transparent 1px) 0 0/14px 14px,#edf0eb;padding:clamp(6px,1.6vw,22px);border-radius:16px;border:1px solid var(--line)}
+iframe{display:block;width:100%;border:0;min-height:210px;max-height:73vh;margin:auto;border-radius:10px;box-shadow:0 2px 8px #182b2210,0 0 0 1px #182b2210;background:white}
+.code{margin-top:20px;border:1px solid var(--line);border-radius:14px;background:white;overflow:hidden}
+.code div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+pre{font:14px/1.65 Consolas,monospace;margin:0;padding:18px;color:#144f40;white-space:pre-wrap;overflow-wrap:anywhere}
+#copy{padding:6px 13px;font-size:13px}#notice{font-size:13px;margin:10px 0}
+#picker{display:none}
+@media(prefers-reduced-motion:no-preference){nav a,button,select{transition:background .14s,border-color .14s}button:active{translate:0 1px}iframe{transition:max-width .22s cubic-bezier(.2,.75,.22,1)}}
+@media(max-width:840px){header{height:58px}header span{display:none}.wrap{display:block}aside{height:auto;position:static;display:grid;grid-template-columns:1fr 1fr;padding:14px 14px 0;border:none}nav,#count{display:none}#picker{display:block;height:100%}main{padding:20px 14px}.tools{gap:8px}label{flex-basis:29%}.stage{margin-inline:-8px;padding:5px}select,button,#query{min-height:44px}#query{font-size:16px}}
+</style></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<header><strong>ghostcn</strong><span>Component library</span><small>Offline preview</small></header>
+<div class="wrap">
+<aside><input type="search" id="query" placeholder="Find a component" aria-label="Find a component"><span id="count" role="status"></span><nav aria-label="All components"></nav><select aria-label="Component" id="picker"></select></aside>
+<main id="content" tabindex="-1">
+<div class="kicker" id="type"></div><h1></h1><p id="description"></p>
+<div class="tools">
+<label>Appearance<select id="variant"></select></label>
+<label>Theme<select id="scheme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<label>Width<select id="width"><option value="full">Full width</option><option value="390">Phone</option><option value="320">Sidebar</option></select></label>
+<label>Styles<select id="style"><option value="css">CSS</option><option value="tailwind">Tailwind</option></select></label>
+<label>Direction<select id="direction"><option value="ltr">LTR</option><option value="rtl">RTL</option></select></label>
+<label>Reader<select id="member"></select></label>
+</div>
+<div class="stage"><iframe sandbox="allow-scripts" title="Component preview"></iframe></div>
+<p id="notice">Sample content. Navigation and form submissions stay inside this preview.</p>
+<section class="code"><div>Handlebars example<button id="copy" type="button" aria-live="polite">Copy code</button></div><pre><code></code></pre></section>
+</main></div>
+<script>
+const data=/*REGISTRY*/;
+const $=s=>document.querySelector(s), frame=$('iframe'), picker=$('#picker');
+const items=data.items.sort((a,b)=>a.title.localeCompare(b.title));
+let current, timer;
+function search(){
+  const term=$('#query').value.toLowerCase().trim();
+  $('nav').replaceChildren(); picker.replaceChildren();
+  const matches=items.filter(i=>(i.name+' '+i.title+' '+i.description).toLowerCase().includes(term));
+  $('#count').textContent=matches.length+' of '+items.length+' components';
+  picker.add(new Option(matches.length?'Choose component':'No results',''));
+  for(const item of matches){
+    const a=document.createElement('a');a.textContent=item.title;a.href='#'+item.name;
+    if(item===current)a.setAttribute('aria-current','page');
+    $('nav').append(a);picker.add(new Option(item.title,item.name,false,item===current));
+  }
+}
+function options(selector,values){
+  const select=$(selector);select.replaceChildren();
+  for(const v of values)select.add(new Option(v.replace('sample-','').replaceAll('-',' ').replace(/^./,c=>c.toUpperCase()),v));
+}
+function select(){
+  current=items.find(i=>i.name===location.hash.slice(1))||items.find(i=>i.name==='hero');
+  $('h1').textContent=current.title;
+  $('#type').textContent=current.script?'Interactive component':'Native markup';
+  $('#description').textContent=current.description;
+  options('#variant',current.variants);options('#member',current.states);
+  $('#member').parentElement.style.display=current.states.length===1?'none':'grid';
+  search();
+  $('nav a[aria-current]')?.scrollIntoView({block:'nearest'});
+  show();window.scrollTo(0,0);
+}
+function show(){
+  const style=$('#style').value, v=$('#variant').value, state=$('#member').value;
+  const body=current.html[style+v+state]||current.html['css'+v+state];
+  const mode=$('#scheme').value==='dark'?'dark-mode':'';
+  const script=js=>'<script>'+js+'<\/script>';
+  const css=data[style]+'\n'+data.shell;
+  frame.style.maxWidth=$('#width').value==='full'?'100%':$('#width').value+'px';
+  frame.srcdoc='<!doctype html><html lang="en" dir="'+$('#direction').value+'" class="'+mode+'"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; img-src data:; form-action \'none\'"><style>'+css+'</style><body>'+body+script(data.init)+script(current.script)+'</body></html>';
+  $('code').textContent=current.code[style+v];
+  $('#copy').textContent='Copy code';
+}
+$('#query').oninput=search;
+$('#query').onkeydown=e=>{if(e.key==='Enter')$('nav a')?.click()};
+picker.onchange=()=>{if(picker.value)location.hash=picker.value};
+$('.tools').onchange=show;
+window.addEventListener('hashchange',select);
+window.addEventListener('message',e=>{
+  if(e.source!==frame.contentWindow||e.data?.type!=='ghostcn-preview')return;
+  if(Number.isFinite(e.data.height))frame.style.height=Math.min(1500,Math.max(210,e.data.height))+'px';
+});
+$('#copy').onclick=async()=>{
+  clearTimeout(timer);
+  try{await navigator.clipboard.writeText($('code').textContent);$('#copy').textContent='Copied'}
+  catch{const range=document.createRange();range.selectNodeContents($('code'));getSelection().removeAllRanges();getSelection().addRange(range);$('#copy').textContent='Select and copy'}
+  timer=setTimeout(()=>$('#copy').textContent='Copy code',2100);
+};
+select();
+</script></body></html>

@@ -45,11 +45,14 @@ async function renderer(name: string) {
   hbs.registerHelper('reading_time', () => '1 min read');
   hbs.registerHelper('comment_count', () => '3 comments');
   hbs.registerHelper('comments', () => new hbs.SafeString('<div class="ghcn-comments-preview">Comments</div>'));
+  hbs.registerHelper('recommendations', () => new hbs.SafeString('<ul class="recommendations"><li class="recommendation"><a class="recommendation-url" href="#">Demo</a></li></ul>'));
   hbs.registerHelper('date', () => '2026');
   hbs.registerHelper('page_url', page => `/page/${page}/`);
   hbs.registerHelper('plural', () => '2 posts');
   hbs.registerHelper('social_url', () => '#');
-  const context = { ...(name === 'author-card' ? author : name === 'pagination' ? { page: 2, pages: 3, prev: 1, next: 3 } : post), heading: 'Heading', description: 'Description', body: 'Body', footer: 'Footer', hint: 'Hint', eyebrow: 'Archive', archiveImage: '/archive.jpg', coverImage: '/cover.jpg', primaryText: 'Subscribe', actionText: 'Explore', label: 'Label', href: '/archive/', visibility: 'members', posts: [post] };
+  hbs.registerHelper('t', (key: string) => String(key ?? ''));
+  hbs.registerHelper('content', function (this: { content?: unknown }) { return typeof this?.content === 'string' ? this.content : new hbs.SafeString('<p>Demo content</p>'); });
+  const context = { seriesSlug: 'guide', item1Title: 'Launch', item1Quote: 'Great', stat1Value: '5', stat1Label: 'Count', logo1: 'Brand', q1: 'Why?', a1: 'Because.', message: 'Saved', action: '/contact', tag: 'design', name: 'delivery', ...(name === 'author-card' ? author : name === 'pagination' ? { page: 2, pages: 3, prev: 1, next: 3 } : post), pagination: { page: 1, pages: 3, next: 2 }, heading: 'Heading', description: 'Description', body: 'Body', footer: 'Footer', hint: 'Hint', eyebrow: 'Archive', archiveImage: '/archive.jpg', coverImage: '/cover.jpg', primaryText: 'Subscribe', actionText: 'Explore', label: 'Label', href: '/archive/', visibility: 'members', posts: [post] };
   return { manifest, hbs, context };
 }
 

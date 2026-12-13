@@ -42,7 +42,7 @@ const buttonAttributes = `${modifiers('button')} {{#if ariaLabel}}aria-label="{{
 const button = primitive('button', 'A native button or link with variants, sizes and per-instance classes.', `{{#if href}}
 <a class="ghcn-ui-button" ${buttonAttributes} {{#if disabled}}role="link" aria-disabled="true" tabindex="-1"{{else}}href="{{href}}" {{#if dataPortal}}data-portal="{{dataPortal}}"{{/if}}{{/if}}>{{#if text}}{{text}}{{else}}Button{{/if}}</a>
 {{else}}
-<button class="ghcn-ui-button" ${buttonAttributes} type="${choice('type', ['button', 'submit', 'reset'], 'button')}" {{#if disabled}}disabled{{/if}}>{{#if text}}{{text}}{{else}}Button{{/if}}</button>
+<button class="ghcn-ui-button" ${buttonAttributes} {{#if pendingText}}data-pending{{/if}} type="${choice('type', ['button', 'submit', 'reset'], 'button')}" {{#if disabled}}disabled{{/if}}>{{#if pendingText}}<span>{{#if text}}{{text}}{{else}}Button{{/if}}</span><span>{{pendingText}}</span>{{else}}{{#if text}}{{text}}{{else}}Button{{/if}}{{/if}}</button>
 {{/if}}`, `${base('.ghcn-ui-button')}
 .ghcn-ui-button { ${control} display: inline-flex; align-items: center; justify-content: center; gap: ${token('control-gap')}; border: 1px solid transparent; background: var(--primary); color: var(--primary-foreground); font-weight: 600; text-decoration: none; cursor: pointer; transition: opacity 150ms ease, background-color 150ms ease, border-color 150ms ease; }
 .ghcn-ui-button:hover { opacity: .9; }
@@ -66,7 +66,7 @@ ${controlSizes('.ghcn-ui-button')}
 });
 
 const card = primitive('card', 'A composable content card with optional heading, description and footer.', `<div class="ghcn-ui-card" ${modifiers('card')}>
-  {{#if heading}}<h3 class="ghcn-ui-card__title">{{heading}}</h3>{{/if}}
+  {{#if heading}}<h3 class="ghcn-ui-card__title">{{#if titleHref}}<a href="{{titleHref}}">{{heading}}</a>{{else}}{{heading}}{{/if}}</h3>{{/if}}
   {{#if description}}<p class="ghcn-ui-card__description">{{description}}</p>{{/if}}
   <div class="ghcn-ui-card__content">{{#> @partial-block}}{{body}}{{/@partial-block}}</div>
   {{#if footer}}<div class="ghcn-ui-card__footer">{{footer}}</div>{{/if}}
@@ -97,7 +97,7 @@ const badge = primitive('badge', 'A small non-interactive label with variants an
 
 const input = primitive('input', 'An accessible labeled native input, with optional hint and invalid/disabled states.', `<div class="ghcn-ui-field" ${modifiers('input')}>
   <label class="ghcn-ui-field__label"><span class="ghcn-ui-field__label-text">{{#if label}}{{label}}{{else}}Input{{/if}}{{#if required}} (required){{/if}}</span>
-    <input class="ghcn-ui-field__input" type="${choice('type', ['text', 'email', 'search', 'url', 'number', 'password'], 'text')}"{{#if id}} id="{{id}}"{{/if}}{{#if name}} name="{{name}}"{{/if}}{{#if value}} value="{{value}}"{{/if}}{{#if placeholder}} placeholder="{{placeholder}}"{{/if}}{{#if autocomplete}} autocomplete="{{autocomplete}}"{{/if}}{{#if required}} required{{/if}}{{#if disabled}} disabled{{/if}}{{#if invalid}} aria-invalid="true"{{/if}}{{#if hint}}{{#if hintId}} aria-describedby="{{hintId}}"{{/if}}{{/if}} />
+    <input class="ghcn-ui-field__input" type="${choice('type', ['text', 'email', 'search', 'url', 'number', 'password'], 'text')}"{{#if id}} id="{{id}}"{{/if}}{{#if name}} name="{{name}}"{{/if}}{{#if value}} value="{{value}}"{{/if}}{{#if placeholder}} placeholder="{{placeholder}}"{{/if}}{{#if autocomplete}} autocomplete="{{autocomplete}}"{{/if}}{{#if required}} required{{/if}}{{#if disabled}} disabled{{/if}}{{#if errorText}} data-error="{{errorText}}"{{/if}}{{#if invalid}} aria-invalid="true"{{/if}}{{#if hint}}{{#if hintId}} aria-describedby="{{hintId}}"{{/if}}{{/if}} />
   </label>
   {{#if hint}}<p class="ghcn-ui-field__hint"{{#if hintId}} id="{{hintId}}"{{/if}}>{{hint}}</p>{{/if}}
 </div>`, `${base('.ghcn-ui-field')}
@@ -124,7 +124,8 @@ const input = primitive('input', 'An accessible labeled native input, with optio
 
 const alert = primitive('alert', 'An accessible status message with an optional urgent announcement.', `<div class="ghcn-ui-alert" ${modifiers('alert')} role="{{#if urgent}}alert{{else}}status{{/if}}">
   {{#if heading}}<h3 class="ghcn-ui-alert__title">{{heading}}</h3>{{/if}}
-  <p class="ghcn-ui-alert__description">{{#if description}}{{description}}{{else}}An update for your readers.{{/if}}</p>
+  <p class="ghcn-ui-alert__description">{{#if icon}}<span aria-hidden="true">{{icon}} </span>{{/if}}{{#if description}}{{description}}{{else}}An update for your readers.{{/if}}</p>
+  {{#if actionHref}}{{#if actionText}}<a class="ghcn-ui-alert__action" href="{{actionHref}}">{{actionText}}</a>{{/if}}{{/if}}
 </div>`, `${base('.ghcn-ui-alert')}
 .ghcn-ui-alert { ${surface} padding: 16px; }
 .ghcn-ui-alert:where([data-size="sm"]) { padding: 12px; }
@@ -138,9 +139,9 @@ const alert = primitive('alert', 'An accessible status message with an optional 
   heading: { description: 'Optional status heading.' }, description: { description: 'Escaped status text.' }, urgent: { description: 'Boolean. Use role=alert for urgent, dynamically inserted errors only.' }
 });
 
-const avatarInner = `{{#if src}}<img class="ghcn-ui-avatar__image" src="{{img_url src size="xs"}}" alt="{{#unless decorative}}{{#if name}}{{name}}{{/if}}{{/unless}}" loading="lazy" />{{else if profile_image}}<img class="ghcn-ui-avatar__image" src="{{img_url profile_image size="xs"}}" alt="{{#unless decorative}}{{#if name}}{{name}}{{/if}}{{/unless}}" loading="lazy" />{{else}}<span class="ghcn-ui-avatar__fallback"{{#if decorative}} aria-hidden="true"{{else}}{{#if name}} role="img" aria-label="{{name}}"{{/if}}{{/if}}>{{#if name}}{{name.[0]}}{{else}}?{{/if}}</span>{{/if}}`;
+const avatarInner = `{{#if src}}<img class="ghcn-ui-avatar__image" data-initials="{{initials}}" src="{{img_url src size="xs"}}" alt="{{#unless decorative}}{{#if name}}{{name}}{{/if}}{{/unless}}" loading="lazy" />{{else if profile_image}}<img class="ghcn-ui-avatar__image" data-initials="{{initials}}" src="{{img_url profile_image size="xs"}}" alt="{{#unless decorative}}{{#if name}}{{name}}{{/if}}{{/unless}}" loading="lazy" />{{else}}<span class="ghcn-ui-avatar__fallback"{{#if decorative}} aria-hidden="true"{{else}}{{#if name}} role="img" aria-label="{{name}}"{{/if}}{{/if}}>{{#if initials}}{{initials}}{{else if name}}{{name.[0]}}{{else}}?{{/if}}</span>{{/if}}`;
 const avatar = primitive('avatar', 'A reusable author or user avatar with image and initials fallback.', `{{#if href}}
-<a class="ghcn-ui-avatar" ${modifiers('avatar')} href="{{href}}"{{#if name}} aria-label="{{name}}"{{/if}}>${avatarInner}</a>
+<a class="ghcn-ui-avatar" ${modifiers('avatar')} href="{{href}}" aria-label="{{#if name}}{{name}}{{else}}View profile{{/if}}">${avatarInner}</a>
 {{else}}
 <span class="ghcn-ui-avatar" ${modifiers('avatar')}>${avatarInner}</span>
 {{/if}}`, `${base('.ghcn-ui-avatar')}

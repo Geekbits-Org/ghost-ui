@@ -21,8 +21,10 @@ function formatDiffText(diffText: string): string {
     .join('\n');
 }
 
-export async function diff(component: string | undefined, options: { latest?: boolean; summary?: boolean; json?: boolean } = {}) {
+export async function diff(component: string | undefined, options: { latest?: boolean; summary?: boolean; json?: boolean; ref?: string; patch?: boolean } = {}) {
   try {
+    if (options.ref && options.latest) throw new Error('Choose --ref or --latest.');
+    if (options.patch && (options.json || options.summary)) throw new Error('Use --patch by itself or with a registry selection.');
     const root = process.cwd();
     const configPath = path.join(root, 'components.json');
     if (!fs.existsSync(configPath)) {
@@ -43,9 +45,9 @@ export async function diff(component: string | undefined, options: { latest?: bo
     const results = [];
     for (const name of names) {
       try {
-        results.push(compareComponent(root, config, await comparisonManifest(name, !!options.latest)));
+        results.push(compareComponent(root, config, await comparisonManifest(name, !!options.latest, options.ref)));
       } catch (err: any) {
-        if (!component && /was not found|HTTP 404/i.test(String(err?.message || ''))) {
+        if (!options.ref && !component && /was not found|HTTP 404/i.test(String(err?.message || ''))) {
           const saved = readHistory(root).components[name];
           results.push({
             name,
@@ -58,9 +60,19 @@ export async function diff(component: string | undefined, options: { latest?: bo
         throw err;
       }
     }
-    if (options.json) console.log(JSON.stringify({ source: options.latest ? 'latest-registry' : 'installed-cli-registry', components: results }, null, 2));
+    if (options.patch) {
+      for (const result of results) for (const file of result.files) {
+        if (file.status === 'unchanged') continue;
+        if (/[\r\n\t]/.test(file.path)) throw new Error('Unsafe patch path.');
+        const patch = unifiedDiff(file.local, file.incoming, file.path);
+        if (!patch) continue;
+        const from = file.local === undefined ? '/dev/null' : 'a/' + file.path;
+        const to = file.incoming === undefined ? '/dev/null' : 'b/' + file.path;
+        process.stdout.write(['--- ' + from, '+++ ' + to, ...patch.split('\n').slice(2)].join('\n') + '\n');
+      }
+    } else if (options.json) console.log(JSON.stringify({ source: options.ref || (options.latest ? 'latest-registry' : 'installed-cli-registry'), components: results }, null, 2));
     else {
-      console.log(`Read-only comparison against ${options.latest ? 'the latest registry (main), not necessarily the latest npm release' : 'this CLI\'s registry'}. No files are changed.`);
+      console.log(`Read-only comparison against ${options.ref ? "registry " + options.ref : options.latest ? 'the latest registry (main), not necessarily the latest npm release' : 'this CLI\'s registry'}. No files are changed.`);
       if (!results.length) console.log('No installed components found.');
       for (const result of results) {
         console.log(`\n${result.name}: ${result.installedRevision?.slice(0, 12) || 'unknown baseline'} -> ${result.incomingRevision.slice(0, 12)}`);

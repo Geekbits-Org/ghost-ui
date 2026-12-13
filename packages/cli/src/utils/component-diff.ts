@@ -7,15 +7,16 @@ import { GhostcnConfig } from './theme-project';
 export type FileStatus = 'unchanged' | 'upstream-changed' | 'locally-modified' | 'conflict' | 'missing' | 'untracked' | 'removed-upstream';
 export interface FileComparison { path: string; status: FileStatus; baseline?: string; local?: string; incoming?: string; }
 
-export async function comparisonManifest(name: string, latest: boolean): Promise<ComponentManifest> {
+export async function comparisonManifest(name: string, latest: boolean, ref?: string): Promise<ComponentManifest> {
   name = sanitizeComponentName(name);
-  if (!latest) {
+  if (ref && !/^(?:v?\d+\.\d+\.\d+(?:-[\w.-]+)?|[\da-f]{40})$/i.test(ref)) throw new Error('Use a version tag or full commit SHA.');
+  if (!latest && !ref) {
     const manifest = await getComponent(name);
     if (!manifest) throw new Error(`Component "${name}" was not found.`);
     return manifest;
   }
   // A latest comparison must never silently fall back to a stale bundled registry.
-  const base = process.env.GHOST_UI_REGISTRY_URL || DEFAULT_REGISTRY_URL;
+  const base = ref ? DEFAULT_REGISTRY_URL.replace('/main/', '/' + ref + '/') : process.env.GHOST_UI_REGISTRY_URL || DEFAULT_REGISTRY_URL;
   const url = new URL(`${base.replace(/\/$/, '')}/components/${name}.json`);
   if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) throw new Error('Invalid registry URL.');
   const manifest = await fetchRegistryJson<ComponentManifest>(url.href, 10000);

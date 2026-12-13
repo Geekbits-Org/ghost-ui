@@ -32,9 +32,9 @@ async function renderComponent(name: string, params: Record<string, unknown> = {
 }
 
 describe('18 pro Ghostcn components (69 total)', () => {
-  test('registry index contains all 69 components and all 18 new entries', async () => {
+  test('registry index contains at least 69 components and all 18 batch-3 entries', async () => {
     const index = await getRegistryIndex();
-    assert.equal(index.length, 69);
+    assert.ok(index.length >= 69);
     const names = new Set(index.map(item => item.name));
     for (const name of NEW_18) assert.ok(names.has(name), `missing ${name}`);
   });
@@ -58,7 +58,7 @@ describe('18 pro Ghostcn components (69 total)', () => {
 
     const seriesNav = await renderPreviewTemplate(
       { 'components/series-nav': (await getComponent('series-nav'))!.files[0].content },
-      '{{#post}}{{> "components/series-nav" variant="outline" heading="Guide"}}{{/post}}'
+      '{{#post}}{{> "components/series-nav" variant="outline" heading="Guide" usePrimaryTag=true}}{{/post}}'
     );
     assert.ok(seriesNav.includes('data-variant="outline"') && seriesNav.includes('aria-current="page"') && seriesNav.includes('Reading'));
 
@@ -107,7 +107,7 @@ describe('18 pro Ghostcn components (69 total)', () => {
     const sw = await renderComponent('switch', { variant: 'card', size: 'lg', checked: true });
     assert.ok(sw.includes('role="switch"') && sw.includes('data-variant="card"') && sw.includes('checked'));
 
-    const radio = await renderComponent('radio-group', { variant: 'card', option3: 'Monthly' });
+    const radio = await renderComponent('radio-group', { name: 'cadence', variant: 'card', option3: 'Monthly' });
     assert.ok(radio.includes('type="radio"') && radio.includes('data-variant="card"') && radio.includes('Monthly'));
 
     const tip = await renderComponent('tooltip', { placement: 'bottom', variant: 'light', content: 'Hint' });

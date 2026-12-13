@@ -58,6 +58,8 @@ export async function createGhostFixture(ghostRoot) {
   {{> "components/alert" heading="Ready to build" description="Your theme, your components" variant="secondary" class="custom-alert"}}
   {{> "components/post-grid" heading="Post grid" class="custom-post-grid" cardClass="rounded-xl custom-grid-card"}}
   {{> "components/author-list" heading="Authors" class="custom-author-list" cardClass="custom-author-card"}}
+  {{> "components/radio-group" name="first-question" option1="Daily" option2="Monthly"}}
+  {{> "components/radio-group" name="second-question" option1="Essays" option2="Letters"}}
   {{> "components/tag-grid" heading="Topics" class="custom-tag-grid" cardClass="custom-tag-card" buttonClass="custom-tag-button"}}
   {{> "components/archive-header" heading="Archive preview" eyebrow="Topic" description="Independent stories" class="custom-archive-header" badgeClass="custom-archive-badge"}}
 </section>

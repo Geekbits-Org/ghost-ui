@@ -1,0 +1,89 @@
+{
+  "name": "drawer",
+  "type": "components:ui",
+  "description": "Accessible slide-over side panel built on native HTML <dialog> with left/right placement and backdrop blur.",
+  "dependencies": [],
+  "ghost_version": ">=5.0.0",
+  "parameters": {
+    "side": {
+      "description": "Edge to slide from: right or left.",
+      "options": [
+        "right",
+        "left"
+      ],
+      "default": "right"
+    },
+    "variant": {
+      "description": "Trigger button style: default, outline, or ghost.",
+      "options": [
+        "default",
+        "outline",
+        "ghost"
+      ],
+      "default": "default"
+    },
+    "triggerText": {
+      "description": "Button label that opens the drawer.",
+      "default": "Open drawer"
+    },
+    "heading": {
+      "description": "Drawer title.",
+      "default": "Publication menu"
+    },
+    "description": {
+      "description": "Optional subtitle under the title."
+    },
+    "body": {
+      "description": "Escaped text body when not invoked as a partial block."
+    },
+    "actionText": {
+      "description": "Optional footer CTA label."
+    },
+    "actionHref": {
+      "description": "Optional footer CTA URL."
+    },
+    "dataPortal": {
+      "description": "Optional Ghost Portal route."
+    }
+  },
+  "files": [
+    {
+      "name": "drawer.hbs",
+      "type": "partial",
+      "target": "partials/components/drawer.hbs",
+      "content": "{{!-- Styling parameters: class, triggerClass, panelClass, titleClass --}}\n{{#with this as |ghostcnStyles|}}\n<div class=\"ghcn-drawer{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" data-ghcn-drawer data-side=\"{{#match side \"left\"}}left{{else}}right{{/match}}\" data-variant=\"{{#match variant \"outline\"}}outline{{else}}{{#match variant \"ghost\"}}ghost{{else}}default{{/match}}{{/match}}\">\n  <button type=\"button\" class=\"ghcn-drawer__trigger{{#if ghostcnStyles.triggerClass}} {{ghostcnStyles.triggerClass}}{{/if}}\" data-drawer-open>{{#if triggerText}}{{triggerText}}{{else}}Open drawer{{/if}}</button>\n  <dialog class=\"ghcn-drawer__dialog\" data-drawer-dialog aria-label=\"{{#if heading}}{{heading}}{{else}}Panel{{/if}}\">\n    <div class=\"ghcn-drawer__panel{{#if ghostcnStyles.panelClass}} {{ghostcnStyles.panelClass}}{{/if}}\">\n      <header class=\"ghcn-drawer__header\">\n        <div class=\"ghcn-drawer__heading\">\n          <h3 class=\"ghcn-drawer__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}\">{{#if heading}}{{heading}}{{else}}Publication menu{{/if}}</h3>\n          {{#if description}}<p class=\"ghcn-drawer__desc\">{{description}}</p>{{/if}}\n        </div>\n        <button type=\"button\" class=\"ghcn-drawer__close\" data-drawer-close aria-label=\"Close drawer\">\n          <svg aria-hidden=\"true\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><path d=\"M4 4l8 8M12 4l-8 8\"/></svg>\n        </button>\n      </header>\n      <div class=\"ghcn-drawer__body\">\n        {{#> @partial-block}}{{#if body}}<p>{{body}}</p>{{else}}<p>Place navigation links, topic filters, or reading preferences inside this accessible slide-over drawer.</p>{{/if}}{{/@partial-block}}\n      </div>\n      {{#if actionText}}\n      <footer class=\"ghcn-drawer__footer\">\n        <a class=\"ghcn-drawer__action\" href=\"{{#if actionHref}}{{actionHref}}{{else}}#/portal/signup{{/if}}\"{{#if dataPortal}} data-portal=\"{{dataPortal}}\"{{/if}}>{{actionText}}</a>\n      </footer>\n      {{/if}}\n    </div>\n  </dialog>\n</div>\n{{/with}}"
+    },
+    {
+      "name": "drawer.css",
+      "type": "style",
+      "target": "assets/css/components/drawer.css",
+      "content": ".ghcn-drawer { box-sizing: border-box; display: inline-flex; font-family: inherit; }\n.ghcn-drawer *, .ghcn-drawer *::before, .ghcn-drawer *::after { box-sizing: border-box; }\n.ghcn-drawer__trigger { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1px solid transparent; border-radius: var(--ghcn-control-radius, var(--radius, 8px)); background: var(--primary); color: var(--primary-foreground); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: opacity 150ms ease, background-color 150ms ease; }\n.ghcn-drawer__trigger:hover { opacity: .9; }\n.ghcn-drawer:where([data-variant=\"outline\"]) .ghcn-drawer__trigger { background: var(--card, var(--background)); color: var(--foreground); border-color: var(--border); }\n.ghcn-drawer:where([data-variant=\"outline\"]) .ghcn-drawer__trigger:hover { opacity: 1; background: var(--secondary); }\n.ghcn-drawer:where([data-variant=\"ghost\"]) .ghcn-drawer__trigger { background: transparent; color: var(--foreground); }\n.ghcn-drawer:where([data-variant=\"ghost\"]) .ghcn-drawer__trigger:hover { opacity: 1; background: var(--secondary); }\n.ghcn-drawer__dialog { margin: 0 0 0 auto; padding: 0; border: 0; width: min(100vw, 400px); max-width: 100vw; height: 100vh; max-height: 100vh; background: transparent; color: var(--foreground); overflow: visible; }\n.ghcn-drawer:where([data-side=\"left\"]) .ghcn-drawer__dialog { margin: 0 auto 0 0; }\n.ghcn-drawer__dialog::backdrop { background: rgba(0, 0, 0, .48); backdrop-filter: blur(4px); }\n.ghcn-drawer__panel { height: 100%; display: flex; flex-direction: column; background: var(--card, var(--background)); border-left: 1px solid var(--border); box-shadow: -16px 0 40px rgba(0, 0, 0, .18); }\n.ghcn-drawer:where([data-side=\"left\"]) .ghcn-drawer__panel { border-left: 0; border-right: 1px solid var(--border); box-shadow: 16px 0 40px rgba(0, 0, 0, .18); }\n.ghcn-drawer__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 22px; border-bottom: 1px solid var(--border); }\n.ghcn-drawer__heading { display: grid; gap: 4px; }\n.ghcn-drawer__title { font-size: var(--ghcn-title-card, 20px); font-weight: 650; line-height: 1.3; letter-spacing: -.025em; color: inherit; margin: 0; font-size: 17px; }\n.ghcn-drawer__desc { margin: 0; font-size: 13.5px; color: var(--muted-foreground); }\n.ghcn-drawer__close { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid var(--border); border-radius: 9999px; background: transparent; color: var(--muted-foreground); cursor: pointer; transition: background-color 150ms ease, color 150ms ease; }\n.ghcn-drawer__close:hover { background: var(--secondary); color: var(--foreground); }\n.ghcn-drawer__body { flex: 1 1 auto; overflow-y: auto; padding: 22px; font-size: 14.5px; line-height: 1.65; color: var(--muted-foreground); }\n.ghcn-drawer__body p:first-child { margin-top: 0; }\n.ghcn-drawer__footer { padding: 16px 22px; border-top: 1px solid var(--border); }\n.ghcn-drawer__action { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 40px; padding: 0 18px; border-radius: var(--ghcn-control-radius, var(--radius, 8px)); background: var(--primary); color: var(--primary-foreground); font-size: 14px; font-weight: 600; text-decoration: none; }\n.ghcn-drawer__action:hover { opacity: .9; }\n.ghcn-drawer:focus-visible, :where(.ghcn-drawer) :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }\n.ghcn-drawer { min-inline-size: 0; overflow-wrap: break-word; }\n\n.ghcn-drawer :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"]):where(:not(:disabled,[aria-disabled=\"true\"])) {\n  touch-action: manipulation;\n  transition: background-color var(--ghcn-release, 140ms), color var(--ghcn-release, 140ms), border-color var(--ghcn-release, 140ms), box-shadow var(--ghcn-release, 140ms), opacity var(--ghcn-release, 140ms), transform var(--ghcn-release, 140ms) var(--ghcn-ease-out, cubic-bezier(.2,.75,.22,1)), translate var(--ghcn-release, 140ms) var(--ghcn-ease-out, cubic-bezier(.2,.75,.22,1));\n}\n.ghcn-drawer :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"]):active:where(:not(:disabled,[aria-disabled=\"true\"])) {\n  translate: 0 1px;\n  box-shadow: inset 0 1px 3px rgb(0 0 0 / .16);\n  transition-duration: var(--ghcn-press, 80ms);\n}\n.ghcn-drawer :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"]):is(:disabled,[aria-disabled=\"true\"]) { cursor: not-allowed; translate: none; }\n@media (pointer: coarse) {\n  .ghcn-drawer :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"]) { min-block-size: var(--ghcn-touch-size, 44px); min-inline-size: var(--ghcn-touch-size, 44px); }\n}\n@media (forced-colors: active) {\n  .ghcn-drawer :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"]):focus-visible { outline: 2px solid Highlight; }\n  .ghcn-drawer :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"])[aria-pressed=\"true\"], .ghcn-drawer :is(button,summary,a.ghcn-button,a[class*=\"__btn\"],a[class*=\"__cta\"],a[class*=\"__action\"])[aria-selected=\"true\"] { outline: 2px solid Highlight; outline-offset: -3px; }\n}\n\nhtml:has(.ghcn-drawer__dialog[open]) { overflow:hidden; }\n.ghcn-drawer__dialog { height:100dvh; max-height:100dvh; }\n.ghcn-drawer__panel { padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom); overscroll-behavior: contain; }\n.ghcn-drawer__body { min-height:0; overscroll-behavior:contain; }\n.ghcn-drawer[data-side=\"left\"] { --ghcn-origin:-100%; }\n@media (prefers-reduced-motion:no-preference) {\n  .ghcn-drawer__dialog[open] { animation:ghcn-drawer-in var(--ghcn-panel, 220ms) var(--ghcn-ease-out, cubic-bezier(.2,.75,.22,1)); }\n  .ghcn-drawer__dialog[open]::backdrop { animation: ghcn-drawer-dim var(--ghcn-enter, 180ms) ease-out; }\n}\n@keyframes ghcn-drawer-in { from { translate:var(--ghcn-origin, 100%) 0; } }\n@keyframes ghcn-drawer-dim { from { opacity:0; } }\n\n@media (prefers-reduced-motion: reduce) {\n  .ghcn-drawer, .ghcn-drawer *, .ghcn-drawer *::before, .ghcn-drawer *::after, .ghcn-drawer::before, .ghcn-drawer::after {\n    transition-duration: 0s !important; animation: none !important; scroll-behavior: auto !important; translate: none !important;\n  }\n  .ghcn-drawer :is(img,svg):not([aria-checked]), .ghcn-drawer:hover img { scale: none; }\n  .ghcn-drawer dialog::backdrop { animation: none !important; }\n}"
+    },
+    {
+      "name": "drawer.js",
+      "type": "js",
+      "target": "assets/js/components/drawer.js",
+      "content": "/* ghostcn drawer: native <dialog> slide-over panel with backdrop click & focus return, CSP-safe. */\n(() => {\n  function init() {\n    document.querySelectorAll('[data-ghcn-drawer]').forEach(root => {\n      if (root.dataset.ghcnDrawerReady) return;\n      const trigger = root.querySelector('[data-drawer-open]');\n      const dialog = root.querySelector('dialog[data-drawer-dialog]');\n      if (!trigger || !dialog) return;\n      root.dataset.ghcnDrawerReady = 'true';\n      trigger.addEventListener('click', () => {\n        if (typeof dialog.showModal === 'function') dialog.showModal();\n        else dialog.setAttribute('open', '');\n      });\n      dialog.querySelectorAll('[data-drawer-close]').forEach(btn => {\n        btn.addEventListener('click', () => dialog.close());\n      });\n      dialog.addEventListener('click', event => {\n        if (event.target === dialog) dialog.close();\n      });\n      dialog.addEventListener('close', () => trigger.focus());\n    });\n  }\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });\n  else init();\n})();"
+    }
+  ],
+  "gscan": {
+    "rules_satisfied": [
+      "GS010-PJ-VALID"
+    ],
+    "notes": "Uses native <dialog> showModal() with Escape and backdrop dismissal."
+  },
+  "styleSlots": {
+    "class": [
+      ".ghcn-drawer"
+    ],
+    "triggerClass": [
+      ".ghcn-drawer__trigger"
+    ],
+    "panelClass": [
+      ".ghcn-drawer__panel"
+    ],
+    "titleClass": [
+      ".ghcn-drawer__title"
+    ]
+  }
+}

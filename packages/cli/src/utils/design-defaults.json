@@ -13,5 +13,12 @@
   "control-height": "40px",
   "control-padding": "8px 14px",
   "control-gap": "8px",
-  "control-radius": "var(--radius, 8px)"
+  "control-radius": "var(--radius, 8px)",
+  "touch-size": "44px",
+  "press": "80ms",
+  "release": "140ms",
+  "indicator": "160ms",
+  "enter": "180ms",
+  "panel": "220ms",
+  "ease-out": "cubic-bezier(.2,.75,.22,1)"
 }

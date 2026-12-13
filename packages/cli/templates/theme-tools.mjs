@@ -60,6 +60,17 @@ export function inspectTheme(themeRoot) {
         if (exists('members')) scan('members', file => { if (file.endsWith('.hbs')) templates.push(file); });
         for (const file of templates) {
             const source = stripHbsComments(read(file));
+            for (const call of source.matchAll(/\{\{>\s*["']?(?:[\w-]+\/)*(contact-form|radio-group|skip-link|banner-cta|hero)["']?([\s\S]*?)\}\}/g)) {
+                const [, component, args] = call;
+                if (component === 'contact-form' && !/\b(?:action|contactHref)\s*=\s*(?!["'](?:#)?["'])\S+/.test(args))
+                    warnings.push(file + ' needs action or contactHref for contact-form.');
+                if (component === 'radio-group' && !/\bname\s*=/.test(args))
+                    warnings.push(file + ' needs a unique radio-group name.');
+                if (component === 'skip-link' && !/\bhref\s*=/.test(args) && !templates.some(t => /id=["']main-content["']/.test(stripHbsComments(read(t)))))
+                    warnings.push(file + ' needs id="main-content" or a custom skip-link href.');
+                if (['hero','banner-cta'].includes(component) && /primaryHref=["']#\/portal\/signup/.test(args) && !/primaryPortal=["']signup/.test(args))
+                    warnings.push(file + ' should use primaryPortal="signup" for membership-aware actions.');
+            }
             for (const match of source.matchAll(/\{\{asset\s+["']([^"']+)["']/g)) {
                 if (!exists(`assets/${match[1]}`)) errors.push(`${file}: missing asset ${match[1]} (run your build)`);
             }
@@ -86,10 +97,12 @@ export function inspectTheme(themeRoot) {
             for (const helper of ['ghost_head', 'ghost_foot']) {
                 if (!new RegExp(`\\{\\{\\s*${helper}\\s*\\}\\}`).test(stripped)) errors.push(`default.hbs needs {{${helper}}}`);
             }
-            if (config && !linked.has(path.relative(path.join(root, 'assets'), inside(root, config.cssFile)).replaceAll('\\', '/'))) {
+            const cssBundled = linked.has('built/ghostcn.bundle.css') && exists('assets/built/ghostcn.bundle.css');
+            const jsBundled = linkedScripts.has('built/ghostcn.bundle.js') && exists('assets/built/ghostcn.bundle.js');
+            if (config && !cssBundled && !linked.has(path.relative(path.join(root, 'assets'), inside(root, config.cssFile)).replaceAll('\\', '/'))) {
                 errors.push('default.hbs does not link the configured ghostcn stylesheet');
             }
-            if (config?.aliases?.styles && exists(config.aliases.styles)) {
+            if (config?.aliases?.styles && exists(config.aliases.styles) && !cssBundled) {
                 for (const name of fs.readdirSync(inside(root, config.aliases.styles)).filter(name => name.toLowerCase().endsWith('.css'))) {
                     const asset = path.relative(path.join(root, 'assets'), inside(root, path.join(config.aliases.styles, name))).replaceAll('\\', '/');
                     if (!linked.has(asset)) errors.push(`default.hbs does not link component stylesheet ${asset}`);
@@ -99,7 +112,8 @@ export function inspectTheme(themeRoot) {
             if (config && exists(jsDir)) {
                 for (const name of fs.readdirSync(inside(root, jsDir)).filter(name => name.toLowerCase().endsWith('.js'))) {
                     const asset = path.relative(path.join(root, 'assets'), inside(root, path.join(jsDir, name))).replaceAll('\\', '/');
-                    if (!linkedScripts.has(asset)) errors.push(`default.hbs does not link component script ${asset}`);
+                    const coveredByBundle = jsBundled && name.toLowerCase() !== 'theme-toggle.js';
+                    if (!coveredByBundle && !linkedScripts.has(asset)) errors.push(`default.hbs does not link component script ${asset}`);
                 }
             }
         }
@@ -143,13 +157,26 @@ export function packageTheme(themeRoot) {
         }
     };
     findLinks(root);
+    const config = fs.existsSync(inside(root, 'components.json'))
+        ? JSON.parse(fs.readFileSync(inside(root, 'components.json'), 'utf8').replace(/^\uFEFF/, ''))
+        : null;
+    const cssBundled = linkedStyles.has('assets/built/ghostcn.bundle.css');
+    const jsBundled = linkedStyles.has('assets/built/ghostcn.bundle.js');
+    const stylesPrefix = config?.aliases?.styles ? config.aliases.styles.replaceAll('\\', '/').replace(/\/$/, '') + '/' : 'assets/css/components/';
+    const jsPrefix = (config?.aliases?.js || 'assets/js/components').replaceAll('\\', '/').replace(/\/$/, '') + '/';
+    const cssRoot = config?.cssFile ? config.cssFile.replaceAll('\\', '/') : '';
     const collect = dir => {
         for (const entry of fs.readdirSync(inside(root, dir), { withFileTypes: true })) {
             if (entry.name.startsWith('.') || entry.name === 'node_modules') continue;
             const relative = path.posix.join(dir, entry.name);
             inside(root, relative);
             if (entry.isDirectory()) collect(relative);
-            else if (entry.isFile() && !relative.endsWith('.map') && (!sourceStyles.has(relative) || linkedStyles.has(relative))) files.push(relative);
+            else if (entry.isFile() && !relative.endsWith('.map')) {
+                if (sourceStyles.has(relative) && !linkedStyles.has(relative)) continue;
+                if (cssBundled && (relative === cssRoot || relative.startsWith(stylesPrefix)) && !linkedStyles.has(relative)) continue;
+                if (jsBundled && relative.startsWith(jsPrefix) && !linkedStyles.has(relative)) continue;
+                files.push(relative);
+            }
         }
     };
     for (const dir of ['partials', 'assets', 'locales', 'members']) if (existsSafe(root, dir)) collect(dir);
@@ -191,6 +218,93 @@ function existsSafe(root, dir) {
     return fs.existsSync(target) && fs.statSync(target).isDirectory();
 }
 
+function replaceManagedBlock(template, kind, lines) {
+    const start = `{{!-- ghostcn:${kind}:start --}}`;
+    const end = `{{!-- ghostcn:${kind}:end --}}`;
+    const newline = template.includes('\r\n') ? '\r\n' : '\n';
+    const pattern = new RegExp(`^([ \\t]*)${start.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')}[\\s\\S]*?${end.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')}`, 'm');
+    if (!pattern.test(template)) return template;
+    return template.replace(pattern, (_m, indent) => [start, ...lines, end].map(line => `${indent}${line}`).join(newline));
+}
+
+function collectComponentAssets(root, config) {
+    const cssFiles = [config.cssFile];
+    const stylesDir = inside(root, config.aliases.styles);
+    if (fs.existsSync(stylesDir)) {
+        for (const name of fs.readdirSync(stylesDir).filter(f => f.toLowerCase().endsWith('.css')).sort((a, b) => a.localeCompare(b))) {
+            const rel = path.posix.join(config.aliases.styles.replaceAll('\\', '/'), name);
+            if (rel !== config.cssFile.replaceAll('\\', '/')) cssFiles.push(rel);
+        }
+    }
+    const jsDirRel = (config.aliases.js || 'assets/js/components').replaceAll('\\', '/');
+    const jsDir = inside(root, jsDirRel);
+    const jsFiles = [];
+    if (fs.existsSync(jsDir)) {
+        for (const name of fs.readdirSync(jsDir).filter(f => f.toLowerCase().endsWith('.js')).sort((a, b) => a.localeCompare(b))) {
+            jsFiles.push(path.posix.join(jsDirRel, name));
+        }
+    }
+    return { cssFiles, jsFiles };
+}
+
+export function bundleThemeAssets(themeRoot) {
+    const root = path.resolve(themeRoot);
+    const config = JSON.parse(fs.readFileSync(inside(root, 'components.json'), 'utf8').replace(/^\uFEFF/, ''));
+    const layoutPath = inside(root, 'default.hbs');
+    const builtDir = inside(root, 'assets/built');
+    fs.mkdirSync(builtDir, { recursive: true });
+    const { cssFiles, jsFiles } = collectComponentAssets(root, config);
+    const layerDecl = '@layer theme, base, components, utilities;';
+    let hasLayerDecl = false;
+    const cssParts = cssFiles.map(rel => {
+        let content = fs.readFileSync(inside(root, rel), 'utf8').trim();
+        if (content.startsWith(layerDecl)) {
+            hasLayerDecl = true;
+            content = content.slice(layerDecl.length).trim();
+        }
+        return `/* ${rel} */\n${content}`;
+    });
+    const cssBundleContent = (hasLayerDecl ? `${layerDecl}\n` : '') + cssParts.join('\n\n') + '\n';
+    const cssBundle = inside(root, 'assets/built/ghostcn.bundle.css');
+    fs.writeFileSync(cssBundle, cssBundleContent, 'utf8');
+
+    const deferredJs = jsFiles.filter(rel => !rel.toLowerCase().endsWith('/theme-toggle.js'));
+    let jsBundle = null;
+    if (deferredJs.length) {
+        const jsParts = deferredJs.map(rel => `/* ${rel} */\n${fs.readFileSync(inside(root, rel), 'utf8').trim()}`);
+        jsBundle = inside(root, 'assets/built/ghostcn.bundle.js');
+        fs.writeFileSync(jsBundle, jsParts.join(';\n\n') + '\n', 'utf8');
+    }
+
+    let layout = fs.readFileSync(layoutPath, 'utf8');
+    layout = replaceManagedBlock(layout, 'styles', ['<link rel="stylesheet" href="{{asset "built/ghostcn.bundle.css"}}" />']);
+    if (jsBundle) {
+        layout = replaceManagedBlock(layout, 'scripts', ['<script defer src="{{asset "built/ghostcn.bundle.js"}}"></script>']);
+    }
+    fs.writeFileSync(layoutPath, layout, 'utf8');
+    return { cssBundle, jsBundle, cssFiles, jsFiles: deferredJs };
+}
+
+export function unbundleThemeAssets(themeRoot) {
+    const root = path.resolve(themeRoot);
+    const config = JSON.parse(fs.readFileSync(inside(root, 'components.json'), 'utf8').replace(/^\uFEFF/, ''));
+    const layoutPath = inside(root, 'default.hbs');
+    const { cssFiles, jsFiles } = collectComponentAssets(root, config);
+    const toAsset = rel => rel.replaceAll('\\', '/').replace(/^assets\//, '');
+    let layout = fs.readFileSync(layoutPath, 'utf8');
+    layout = replaceManagedBlock(layout, 'styles', cssFiles.map(rel => `<link rel="stylesheet" href="{{asset "${toAsset(rel)}"}}" />`));
+    const deferredJs = jsFiles.filter(rel => !rel.toLowerCase().endsWith('/theme-toggle.js'));
+    if (deferredJs.length) {
+        layout = replaceManagedBlock(layout, 'scripts', deferredJs.map(rel => `<script defer src="{{asset "${toAsset(rel)}"}}"></script>`));
+    }
+    fs.writeFileSync(layoutPath, layout, 'utf8');
+    for (const file of ['assets/built/ghostcn.bundle.css', 'assets/built/ghostcn.bundle.js']) {
+        const target = inside(root, file);
+        if (fs.existsSync(target)) fs.unlinkSync(target);
+    }
+    return { cssFiles, jsFiles: deferredJs };
+}
+
 export function reportTheme(themeRoot) {
     const result = inspectTheme(themeRoot);
     for (const warning of result.warnings) console.warn(`WARN: ${warning}`);
@@ -211,6 +325,12 @@ if (isEntrypoint(process.argv[1], import.meta.url)) {
     const root = path.resolve(process.argv[3] || process.cwd());
     try {
         if (process.argv[2] === 'pack') console.log(`Created ${packageTheme(root).output}`);
-        else if (!reportTheme(root)) process.exitCode = 1;
+        else if (process.argv[2] === 'bundle') {
+            const out = bundleThemeAssets(root);
+            console.log(`Bundled ${out.cssFiles.length} stylesheets${out.jsBundle ? ` and ${out.jsFiles.length} scripts` : ''}.`);
+        } else if (process.argv[2] === 'unbundle') {
+            const out = unbundleThemeAssets(root);
+            console.log(`Restored ${out.cssFiles.length} stylesheets${out.jsFiles.length ? ` and ${out.jsFiles.length} scripts` : ''}.`);
+        } else if (!reportTheme(root)) process.exitCode = 1;
     } catch (error) { console.error(error.message); process.exitCode = 1; }
 }

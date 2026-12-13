@@ -4,12 +4,15 @@ import prompts from 'prompts';
 import chalk from 'chalk';
 import ora from 'ora';
 import { getRegistryIndex, sanitizeComponentName } from '../utils/registry';
+import { componentPlan } from '../utils/component-plan';
+import { compareComponent } from '../utils/component-diff';
 import { installComponent } from '../utils/component-installer';
 import { GhostcnConfig } from '../utils/theme-project';
 
 export interface AddOptions {
   yes?: boolean;
   skipExisting?: boolean;
+  dryRun?: boolean;
 }
 
 class AddCancelled extends Error {}
@@ -129,6 +132,35 @@ export async function add(componentNames: string[] | string = [], options: AddOp
     if (cancelled) { console.log('Cancelled. No components were installed.'); return; }
     names = response.selected || [];
     if (!names.length) { console.log('No components selected. Exiting.'); return; }
+  }
+
+  if (options.dryRun) {
+    const seen = new Set<string>();
+    let bytes = 0;
+    try {
+      for (const name of names) {
+        for (const { manifest, files } of await componentPlan(process.cwd(), config, name)) {
+          if (seen.has(manifest.name)) continue;
+          seen.add(manifest.name);
+          const dependency = !names.includes(manifest.name);
+          console.log(manifest.name + (dependency ? ' (dependency)' : ''));
+          const comparison = compareComponent(process.cwd(), config, manifest);
+          for (const file of files) {
+            const state = comparison.files.find(entry => entry.path === file.relative)!;
+            const size = Buffer.byteLength(file.content);
+            const action = state.local === undefined ? 'create' : dependency || options.skipExisting ? 'preserve' :
+              options.yes ? 'overwrite' : process.stdin.isTTY && process.stdout.isTTY ? 'ask' : 'preserve';
+            if (action === 'create' || action === 'overwrite') bytes += size;
+            console.log(`  ${action} · ${file.relative} · ${size} bytes · ${state.status}`);
+          }
+        }
+      }
+      console.log(`Dry run · ${bytes} bytes scheduled before prompts. Installation also syncs managed asset links and file history. No files changed.`);
+    } catch (error: any) {
+      console.error(error.message);
+      process.exitCode = 1;
+    }
+    return;
   }
 
   console.log(chalk.blue(`Installing ${names.length} component(s)...`));

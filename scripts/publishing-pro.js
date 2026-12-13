@@ -56,16 +56,16 @@ const tagBar = pubComponent({
 .ghcn-tag-bar__item { flex: 0 0 auto; scroll-snap-align: start; }
 .ghcn-tag-bar__link { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 14px; border: 1px solid transparent; border-radius: 9999px; background: var(--secondary); color: var(--secondary-foreground); font-size: 13.5px; font-weight: 500; line-height: 1; text-decoration: none; white-space: nowrap; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
 .ghcn-tag-bar__link:hover { background: var(--primary); color: var(--primary-foreground); }
-.ghcn-tag-bar__link--all { background: var(--primary); color: var(--primary-foreground); font-weight: 600; }
-.ghcn-tag-bar__link--all:hover { opacity: .9; }
+.ghcn-tag-bar__link[aria-current="page"] { background: var(--primary); color: var(--primary-foreground); font-weight: 600; }
+.ghcn-tag-bar__link[aria-current="page"]:hover { opacity: .9; }
 .ghcn-tag-bar__count { font-size: 11.5px; opacity: .72; font-variant-numeric: tabular-nums; }
 .ghcn-tag-bar:where([data-variant="outline"]) .ghcn-tag-bar__link { background: var(--card, var(--background)); border-color: var(--border); color: var(--muted-foreground); }
 .ghcn-tag-bar:where([data-variant="outline"]) .ghcn-tag-bar__link:hover { border-color: var(--foreground); color: var(--foreground); background: var(--secondary); }
-.ghcn-tag-bar:where([data-variant="outline"]) .ghcn-tag-bar__link--all { border-color: var(--foreground); background: var(--foreground); color: var(--background); }
+.ghcn-tag-bar:where([data-variant="outline"]) .ghcn-tag-bar__link[aria-current="page"] { border-color: var(--foreground); background: var(--foreground); color: var(--background); }
 .ghcn-tag-bar:where([data-variant="underline"]) .ghcn-tag-bar__list { gap: 4px; padding: 0; border-bottom: 1px solid var(--border); }
 .ghcn-tag-bar:where([data-variant="underline"]) .ghcn-tag-bar__link { min-height: 40px; padding: 0 12px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; color: var(--muted-foreground); margin-bottom: -1px; }
 .ghcn-tag-bar:where([data-variant="underline"]) .ghcn-tag-bar__link:hover { color: var(--foreground); border-bottom-color: var(--border); background: transparent; }
-.ghcn-tag-bar:where([data-variant="underline"]) .ghcn-tag-bar__link--all { color: var(--foreground); border-bottom-color: var(--primary); background: transparent; }
+.ghcn-tag-bar:where([data-variant="underline"]) .ghcn-tag-bar__link[aria-current="page"] { color: var(--foreground); border-bottom-color: var(--primary); background: transparent; }
 ${focusWithin('.ghcn-tag-bar')}`,
   slots: {
     class: ['ghcn-tag-bar'],
@@ -89,7 +89,7 @@ const seriesNavBody = `{{#if posts}}
     <span class="ghcn-series-nav__eyebrow">{{#if ghostcnStyles.eyebrow}}{{ghostcnStyles.eyebrow}}{{else}}Series{{/if}}</span>
     <h3 class="ghcn-series-nav__title">{{#if ghostcnStyles.heading}}{{ghostcnStyles.heading}}{{else}}{{#if ../primary_tag}}{{../primary_tag.name}}{{else}}Multi-part guide{{/if}}{{/if}}</h3>
   </header>
-  <ol class="ghcn-series-nav__list">
+  <ol class="ghcn-series-nav__list"{{#if pagination.total}} data-total="{{pagination.total}}"{{/if}}>
     {{#foreach posts}}
     <li class="ghcn-series-nav__item{{#match url ../../url}} is-current{{/match}}">
       <a class="ghcn-series-nav__link" href="{{url}}"{{#match url ../../url}} aria-current="page"{{/match}}>
@@ -100,6 +100,7 @@ const seriesNavBody = `{{#if posts}}
     </li>
     {{/foreach}}
   </ol>
+  {{#if ghostcnStyles.archiveHref}}<a href="{{ghostcnStyles.archiveHref}}">View full series</a>{{/if}}
 </nav>
 {{/if}}`;
 
@@ -107,10 +108,10 @@ const seriesNav = pubComponent({
   name: 'series-nav',
   description: 'Numbered multi-part series box grouping chronological Ghost posts under a shared tag and highlighting the active installment.',
   markup: `{{#if seriesSlug}}
-{{#get "posts" filter="tag:{{seriesSlug}}" order="published_at asc" limit="20"}}${seriesNavBody}{{/get}}
-{{else}}{{#if primary_tag}}
-{{#get "posts" filter="tag:{{primary_tag.slug}}" order="published_at asc" limit="20"}}${seriesNavBody}{{/get}}
-{{/if}}{{/if}}`,
+{{#get "posts" filter="tag:{{seriesSlug}}" order="published_at asc" limit="100"}}${seriesNavBody}{{/get}}
+{{else}}{{#if usePrimaryTag}}{{#if primary_tag}}
+{{#get "posts" filter="tag:{{primary_tag.slug}}" order="published_at asc" limit="100"}}${seriesNavBody}{{/get}}
+{{/if}}{{/if}}{{/if}}`,
   css: `.ghcn-series-nav { ${surface} margin-block: ${token('section-space')}; padding: ${token('panel-padding')}; font-family: inherit; font-size: ${token('text-small')}; line-height: 1.45; box-shadow: 0 1px 2px rgba(0, 0, 0, .03); }
 .ghcn-series-nav *, .ghcn-series-nav *::before, .ghcn-series-nav *::after { box-sizing: border-box; }
 .ghcn-series-nav:where([data-variant="outline"]) { background: transparent; box-shadow: none; }
@@ -125,6 +126,7 @@ const seriesNav = pubComponent({
 .ghcn-series-nav__link:hover { background: var(--secondary); color: var(--foreground); }
 .ghcn-series-nav__step { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 9999px; border: 1px solid var(--border); background: var(--background); color: var(--muted-foreground); font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .ghcn-series-nav__step::before { content: counter(ghcn-series); }
+.ghcn-series-nav__step[data-step]::before { content:attr(data-step); }
 .ghcn-series-nav__name { flex: 1 1 auto; min-width: 0; font-weight: 500; }
 .ghcn-series-nav__current { flex: 0 0 auto; padding: 2px 8px; border-radius: 9999px; background: color-mix(in srgb, var(--primary) 12%, var(--background)); color: var(--primary); font-size: 11px; font-weight: 600; }
 .ghcn-series-nav__item.is-current .ghcn-series-nav__link { background: var(--secondary); color: var(--foreground); font-weight: 600; }
@@ -138,7 +140,7 @@ ${focusWithin('.ghcn-series-nav')}`,
   },
   parameters: {
     variant: { description: 'Box style: default, outline, or compact.', options: ['default', 'outline', 'compact'], default: 'default' },
-    seriesSlug: { description: 'Optional Ghost tag slug for the series. Defaults to the current post primary_tag.slug.' },
+    seriesSlug: { description: 'Tag slug for the series. Set usePrimaryTag=true only when the primary tag denotes a series.' },
     eyebrow: { description: 'Small uppercase label above the title.', default: 'Series' },
     heading: { description: 'Optional series title override.' }
   },
@@ -257,11 +259,11 @@ const commentsSection = pubComponent({
   name: 'comments-section',
   description: 'Styled surface container wrapping Ghost native comments with heading and live comment count badge.',
   markup: `{{#if comments}}
-<section class="ghcn-comments" id="comments" data-variant="${choice('variant', ['default', 'minimal', 'muted'])}" aria-label="{{#if heading}}{{heading}}{{else}}Discussion{{/if}}">
+<section class="ghcn-comments" id="{{#if anchor}}{{anchor}}{{else}}comments{{/if}}" data-variant="${choice('variant', ['default', 'minimal', 'muted'])}" aria-label="{{#if heading}}{{heading}}{{else}}Discussion{{/if}}">
   <header class="ghcn-comments__header">
     <div class="ghcn-comments__heading-row">
       <h2 class="ghcn-comments__title">{{#if heading}}{{heading}}{{else}}Discussion{{/if}}</h2>
-      <span class="ghcn-comments__count">{{comment_count empty="0 comments" singular="1 comment" plural="% comments"}}</span>
+      <a class="ghcn-comments__count" href="#{{#if anchor}}{{anchor}}{{else}}comments{{/if}}">{{comment_count empty="0 comments" singular="1 comment" plural="% comments"}}</a>
     </div>
     {{#if description}}<p class="ghcn-comments__desc">{{description}}</p>{{/if}}
   </header>
@@ -314,12 +316,22 @@ const readerControlsScript = `/* ghostcn reader-controls: persists article font 
 
   function apply(root, size, font, persist) {
     const selector = root.dataset.contentSelector || '.ghcn-article-content';
-    const target = root.parentElement?.querySelector(selector) || document.querySelector(selector);
+    let target;
+    try { target = root.parentElement?.querySelector(selector) || document.querySelector(selector); } catch { return; }
+    const anchor = persist && target && [...target.querySelectorAll('p,li,h2,h3')].find(p => {
+      const box = p.getBoundingClientRect();
+      return box.bottom > 0 && box.top < innerHeight / 2;
+    });
+    const top = anchor && anchor.getBoundingClientRect().top;
     if (target) {
       target.dataset.ghcnFontSize = size;
       target.dataset.ghcnFontFamily = font;
     }
     if (persist) {
+      document.querySelectorAll('[data-ghcn-reader-controls]').forEach(other => {
+        if (other !== root) apply(other, size, font, false);
+      });
+      if (anchor) window.scrollBy({ top:anchor.getBoundingClientRect().top - top, behavior:'instant' });
       try { localStorage.setItem(SIZE_KEY, size); localStorage.setItem(FONT_KEY, font); } catch {}
     }
     root.dataset.sizeValue = size;
@@ -339,6 +351,7 @@ const readerControlsScript = `/* ghostcn reader-controls: persists article font 
       if (root.dataset.ghcnReaderReady) return;
       root.dataset.ghcnReaderReady = 'true';
       apply(root, initialSize, initialFont, false);
+      root.querySelector('[data-reader-reset]')?.addEventListener('click', () => apply(root, 'md', 'sans', true));
       root.querySelectorAll('[data-reader-size]').forEach(btn => {
         btn.addEventListener('click', () => {
           const next = btn.dataset.readerSize;
@@ -361,7 +374,7 @@ const readerControlsScript = `/* ghostcn reader-controls: persists article font 
 const readerControls = pubComponent({
   name: 'reader-controls',
   description: 'Compact reading comfort toolbar letting readers adjust article font size and serif/sans typeface with localStorage persistence.',
-  markup: `<div class="ghcn-reader-controls" data-ghcn-reader-controls data-variant="${choice('variant', ['default', 'outline', 'compact'])}" data-content-selector="{{#if contentSelector}}{{contentSelector}}{{else}}.ghcn-article-content{{/if}}" role="toolbar" aria-label="{{#if ariaLabel}}{{ariaLabel}}{{else}}Reading display preferences{{/if}}">
+  markup: `<div class="ghcn-reader-controls" data-ghcn-reader-controls data-variant="${choice('variant', ['default', 'outline', 'compact'])}" data-content-selector="{{#if contentSelector}}{{contentSelector}}{{else}}.ghcn-article-content{{/if}}" role="group" aria-label="{{#if ariaLabel}}{{ariaLabel}}{{else}}Reading display preferences{{/if}}">
   <div class="ghcn-reader-controls__group" role="group" aria-label="Text size">
     <button type="button" class="ghcn-reader-controls__btn" data-reader-size="sm" aria-label="Smaller text" aria-pressed="false">A-</button>
     <button type="button" class="ghcn-reader-controls__btn" data-reader-size="md" aria-label="Default text size" aria-pressed="true">A</button>
@@ -372,6 +385,7 @@ const readerControls = pubComponent({
     <button type="button" class="ghcn-reader-controls__btn" data-reader-font="sans" aria-pressed="true">Sans</button>
     <button type="button" class="ghcn-reader-controls__btn ghcn-reader-controls__btn--serif" data-reader-font="serif" aria-pressed="false">Serif</button>
   </div>
+  <button class="ghcn-reader-controls__btn" type="button" data-reader-reset>Reset</button>
 </div>`,
   css: `.ghcn-reader-controls { box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; padding: 4px; border: 1px solid var(--border); border-radius: 9999px; background: var(--secondary); color: var(--foreground); font-family: inherit; font-size: 13px; line-height: 1; }
 .ghcn-reader-controls *, .ghcn-reader-controls *::before, .ghcn-reader-controls *::after { box-sizing: border-box; }

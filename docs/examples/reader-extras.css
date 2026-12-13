@@ -1,0 +1,18 @@
+[data-bookmark][hidden], [data-bookmark] [hidden], [data-story-filter] [hidden] { display:none; }
+[data-bookmark] {
+  position: sticky;
+  top: var(--ghcn-header-offset, 76px);
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  background: var(--background);
+  border-block-end: 1px solid var(--border);
+}
+[data-bookmark] button { font-size: 14px; white-space: normal; }
+[data-bookmark] [role="status"] { font-size: 13px; }
+[data-story-filter] [data-controls] { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-block: 1rem; }
+[data-story-filter] input { font: inherit; color: inherit; background: var(--background); border: 1px solid var(--input); border-radius: var(--ghcn-control-radius, 8px); padding: 10px; max-inline-size: 100%; }
+@media (max-height: 480px) { [data-bookmark] { position: static; } }

@@ -72,10 +72,13 @@ export function syncGhostcnScripts(themeRoot: string, scriptsDir: string): Style
   const original = fs.readFileSync(templatePath, 'utf8');
   const newline = original.includes('\r\n') ? '\r\n' : '\n';
   const start = '{{!-- ghostcn:scripts:start --}}', end = '{{!-- ghostcn:scripts:end --}}';
-  const block = [start, ...assetPaths.map(asset => `<script defer src="{{asset "${asset}"}}"></script>`), end].join(newline);
+  // Apply saved preferences before the first stylesheet paints, when the theme has a head.
+  const early = /<head\s*>/i.test(original) ? assetPaths.find(asset => asset.endsWith('/theme-toggle.js')) : undefined;
+  const block = [start, ...assetPaths.filter(asset => asset !== early).map(asset => `<script defer src="{{asset "${asset}"}}"></script>`), end].join(newline);
   let updated = original.replace(/^[ \t]*\{\{!-- ghostcn:scripts:start --\}\}[\s\S]*?\{\{!-- ghostcn:scripts:end --\}\}[ \t]*(?:\r?\n)?/gm, '');
   // Preserve unrelated host scripts; deduplicate only these owned asset URLs.
   updated = updated.replace(/^[ \t]*<script\b[^>]*\bsrc=["'][^"']*\{\{asset\s+["']([^"']+)["']\}\}[^>]*>\s*<\/script>[ \t]*(?:\r?\n)?/gim, (tag, asset) => assetPaths.includes(asset) ? '' : tag);
+  if (early) updated = updated.replace(/<head\s*>/i, tag => tag + newline + '    <script src="{{asset "' + early + '"}}"></script>');
   if (!/<\/body\s*>/i.test(updated)) return { status: 'missing-template', templatePath, assetPaths };
   if (/^[ \t]*<\/body\s*>/im.test(updated)) {
     updated = updated.replace(/^([ \t]*)<\/body\s*>/im, (_match, indent: string) => `${indentBlock(block, indent, newline)}${newline}${indent}</body>`);
