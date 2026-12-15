@@ -1,11 +1,12 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {getComponent} from '../utils/registry';
+import {componentPartials, getComponent} from '../utils/registry';
 import {previewInvocation, renderPreviewTemplate} from '../utils/preview-renderer';
 
 async function render(name:string, params:Record<string,unknown>={}, state='visitor') {
-  const partial = (await getComponent(name))!.files.find(file=>file.type==='partial')!.content;
-  return renderPreviewTemplate({component:partial},previewInvocation('component',Object.fromEntries(Object.entries(params).filter(([key])=>key!=='primary_tag'))),{state,context:params});
+  const parts = componentPartials((await getComponent(name))!);
+  const partial = parts['components/' + name];
+  return renderPreviewTemplate({...parts,component:partial},previewInvocation('component',Object.fromEntries(Object.entries(params).filter(([key])=>key!=='primary_tag'))),{state,context:params});
 }
 
 test('closed signup protects both Portal attributes and direct signup links',async()=>{

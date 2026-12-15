@@ -39,7 +39,7 @@ You own the code. You customize the classes. Zero vendor lock-in.
 
 ## Available Components
 
-This table follows the local registry. Entries marked **dev** are available in the checkout. New interaction changes are unreleased. See the [upgrade notes](docs/upgrade.md), [page recipes](docs/examples) and [VS Code snippets](docs/examples/ghostcn.code-snippets).
+This table follows the local registry. See the [upgrade notes](docs/upgrade.md), [page recipes](docs/examples) and [VS Code snippets](docs/examples/ghostcn.code-snippets).
 
 | Component | Description | Files |
 | :--- | :--- | :--- |
@@ -49,7 +49,7 @@ This table follows the local registry. Entries marked **dev** are available in t
 | `announcement-bar` | Dismissible top publication announcement bar with optional link and session persistence. | `announcement-bar.hbs`, `announcement-bar.css`, `announcement-bar.js` |
 | `archive-header` | A reusable tag or author archive heading with an optional badge and image. | `archive-header.hbs`, `archive-header.css` |
 | `author-card` | Author bio box featuring avatar, biography, social links, and post counts. | `author-card.hbs`, `author-card.css`, `author-card.js` |
-| `author-list` | Publication authors rendered with reusable author cards. Shows up to 100 authors. Use directoryHref for a full directory. | `author-list.hbs`, `author-list.css` |
+| `author-list` | Publication authors rendered with reusable author cards. Shows up to 100 authors. Use directoryHref for a full directory. | `author-list.hbs`, `author-list.css`, `author-list-items.hbs` |
 | `author-stack` | Overlapping multi-author avatar stack with linked names and optional date/reading time. | `author-stack.hbs`, `author-stack.css`, `author-stack.js` |
 | `avatar` | A reusable author or user avatar with image and initials fallback. | `avatar.hbs`, `avatar.css`, `avatar.js` |
 | `back-to-top` | Scroll-to-top button that reveals after scrolling past the hero and respects prefers-reduced-motion. | `back-to-top.hbs`, `back-to-top.css`, `back-to-top.js` |
@@ -59,7 +59,7 @@ This table follows the local registry. Entries marked **dev** are available in t
 | `button` | A native button or link with variants, sizes and per-instance classes. | `button.hbs`, `button.css`, `button.js` |
 | `callout` | Editorial callout box with semantic note, tip, warning, and danger accents. | `callout.hbs`, `callout.css` |
 | `card` | A composable content card with optional heading, description and footer. | `card.hbs`, `card.css` |
-| `category-section` | One-line Ghost magazine topic section rendering a header, View All link, and 3-column post grid filtered by tag slug. | `category-section.hbs`, `category-section.css` |
+| `category-section` | One-line Ghost magazine topic section rendering a header, View All link, and 3-column post grid filtered by tag slug. | `category-section.hbs`, `category-section.css`, `category-section-items.hbs` |
 | `checkbox` | Accessible native checkbox with inline and card variants, optional description, and crisp tick mark. | `checkbox.hbs`, `checkbox.css` |
 | `code-copy` | Progressive-enhancement copy button and language header automatically added to Ghost post code blocks. | `code-copy.hbs`, `code-copy.css`, `code-copy.js` |
 | `comments-section` | Styled surface container wrapping Ghost native comments with heading and live comment count badge. | `comments-section.hbs`, `comments-section.css` |
@@ -73,7 +73,7 @@ This table follows the local registry. Entries marked **dev** are available in t
 | `error-card` | Drop-in 404/500 error page block for Ghost error.hbs with status code, native search trigger, and home CTA. | `error-card.hbs`, `error-card.css` |
 | `faq-section` | Membership FAQ with native disclosure, shareable question links and Schema.org FAQPage microdata. | `faq-section.hbs`, `faq-section.css`, `faq-section.js` |
 | `feature-grid` | 3-column editorial value-proposition grid highlighting membership perks and publication benefits. | `feature-grid.hbs`, `feature-grid.css` |
-| `featured-posts` | Responsive homepage hero populated from Ghost featured posts. | `featured-posts.hbs`, `featured-posts.css` |
+| `featured-posts` | Responsive homepage hero populated from Ghost featured posts. | `featured-posts.hbs`, `featured-posts.css`, `featured-posts-items.hbs` |
 | `hero` | Publication homepage hero with centered, split, editorial, and cover variants plus optional inline signup. | `hero.hbs`, `hero.css`, `hero.js` |
 | `image-lightbox` | Zero-dependency zoom lightbox for Ghost Koenig image and gallery cards with keyboard navigation. | `image-lightbox.hbs`, `image-lightbox.css`, `image-lightbox.js` |
 | `input` | An accessible labeled native input, with optional hint and invalid/disabled states. | `input.hbs`, `input.css`, `input.js` |
@@ -87,23 +87,23 @@ This table follows the local registry. Entries marked **dev** are available in t
 | `newsletter-form` | A native Ghost members subscription form with state handling. | `newsletter-form.hbs`, `newsletter-form.css`, `newsletter-form.js` |
 | `pagination` | Accessible, responsive replacement for Ghost’s native pagination markup. | `pagination.hbs`, `pagination.css` |
 | `post-card` | Post preview card with feature image, primary tag, excerpt, and reading time. | `post-card.hbs`, `post-card.css` |
-| `post-carousel` | Smooth CSS scroll-snap horizontal showcase of Ghost posts with previous/next arrow controls and overlay/wide layouts. | `post-carousel.hbs`, `post-carousel.css`, `post-carousel.js` |
+| `post-carousel` | Smooth CSS scroll-snap horizontal showcase of Ghost posts with previous/next arrow controls and overlay/wide layouts. | `post-carousel.hbs`, `post-carousel.css`, `post-carousel.js`, `post-carousel-items.hbs` |
 | `post-grid` | A responsive grid using post-card; pass posts from a loop, archive or get query. | `post-grid.hbs`, `post-grid.css` |
 | `post-header` | Editorial post heading with tags, author metadata, reading time, and responsive feature image. | `post-header.hbs`, `post-header.css` |
 | `post-list` | Compact editorial post list for newsletter archives, feeds, and sidebars. | `post-list.hbs`, `post-list.css` |
 | `post-navigation` | Accessible chronological previous/next post links, with no dead links at either end. | `post-navigation.hbs`, `post-navigation.css` |
-| `pricing-table` | Live Ghost tiers, prices, currencies, benefits, and progressive monthly/yearly toggle with Portal checkout. | `pricing-table.hbs`, `pricing-table.css`, `pricing-table.js` |
+| `pricing-table` | Live Ghost tiers, prices, currencies, benefits, and progressive monthly/yearly toggle with Portal checkout. | `pricing-table.hbs`, `pricing-table.css`, `pricing-table.js`, `pricing-table-items.hbs` |
 | `pull-quote` | Editorial pull quote and reader testimonial block with accent rule, optional avatar, and centered/card variants. | `pull-quote.hbs`, `pull-quote.css` |
 | `radio-group` | Accessible native radio button group with default and selectable card styles. | `radio-group.hbs`, `radio-group.css` |
-| `reader-controls` | Compact reading comfort toolbar letting readers adjust article font size and serif/sans typeface with localStorage persistence. | `reader-controls.hbs`, `reader-controls.css`, `reader-controls.js` |
+| `reader-controls` | Compact reading comfort toolbar letting readers adjust article font size and serif, sans, mono or publication typeface with localStorage persistence. | `reader-controls.hbs`, `reader-controls.css`, `reader-controls.js` |
 | `reading-meta` | Reusable post metadata row with author, date, reading time, and optional tag or comment count. | `reading-meta.hbs`, `reading-meta.css` |
 | `reading-progress` | Thin scroll-linked reading progress bar tracking article scroll depth. | `reading-progress.hbs`, `reading-progress.css`, `reading-progress.js` |
 | `recommendations` | Styled editorial wrapper around Ghost native {{recommendations}} for cross-publication discovery. | `recommendations.hbs`, `recommendations.css` |
-| `related-posts` | Related reading from the same primary tag, excluding the current post; recent posts when untagged. | `related-posts.hbs`, `related-posts.css` |
+| `related-posts` | Related reading from the same primary tag, excluding the current post; recent posts when untagged. | `related-posts.hbs`, `related-posts.css`, `related-posts-items.hbs` |
 | `search-trigger` | Keyboard-hinted search trigger wired directly to Ghost native Sodo Search (data-ghost-search). | `search-trigger.hbs`, `search-trigger.css`, `search-trigger.js` |
 | `select` | Accessible labeled native select dropdown with custom chevron icon and filled variant. | `select.hbs`, `select.css`, `select.js` |
 | `separator` | Editorial horizontal divider with solid, dashed, and labeled variants. | `separator.hbs`, `separator.css` |
-| `series-nav` | Numbered multi-part series box grouping chronological Ghost posts under a shared tag and highlighting the active installment. | `series-nav.hbs`, `series-nav.css`, `series-nav.js` |
+| `series-nav` | Numbered multi-part series box grouping chronological Ghost posts under a shared tag and highlighting the active installment. | `series-nav.hbs`, `series-nav.css`, `series-nav.js`, `series-nav-items.hbs` |
 | `share-buttons` | Accessible article share links (Copy link, Bluesky, X, LinkedIn, Email, and native Web Share). | `share-buttons.hbs`, `share-buttons.css`, `share-buttons.js` |
 | `site-footer` | Publication footer with secondary navigation, social links, and Ghost attribution. | `site-footer.hbs`, `site-footer.css` |
 | `site-header` | Responsive Ghost navigation with search, member actions, and an accessible mobile menu. | `site-header.hbs`, `site-header.css`, `site-header.js` |
@@ -116,13 +116,13 @@ This table follows the local registry. Entries marked **dev** are available in t
 | `switch` | Accessible zero-JS native toggle switch (role="switch") with default and selectable card styles. | `switch.hbs`, `switch.css`, `switch.js` |
 | `table-of-contents` | Progressively enhanced h2/h3 navigation with collision-safe anchors and keyboard focus. | `table-of-contents.hbs`, `table-of-contents.css`, `table-of-contents.js` |
 | `tabs` | Accessible tabbed panel switcher with underline, pills, and boxed variants plus arrow-key navigation. | `tabs.hbs`, `tabs.css`, `tabs.js` |
-| `tag-bar` | Horizontal snap-scrolling topic bar populated from public Ghost tags for quick category browsing. | `tag-bar.hbs`, `tag-bar.css`, `tag-bar.js` |
-| `tag-grid` | Public tag archive links composed from card and button primitives. | `tag-grid.hbs`, `tag-grid.css` |
+| `tag-bar` | Horizontal snap-scrolling topic bar populated from public Ghost tags for quick category browsing. | `tag-bar.hbs`, `tag-bar.css`, `tag-bar.js`, `tag-bar-items.hbs` |
+| `tag-grid` | Public tag archive links composed from card and button primitives. | `tag-grid.hbs`, `tag-grid.css`, `tag-grid-items.hbs` |
 | `tag-list` | Linked public tags for the current post, omitting internal tags and empty tag lists. | `tag-list.hbs`, `tag-list.css`, `tag-list.js` |
 | `testimonial-grid` | 3-column reader testimonial and social-proof grid for membership and homepage landing sections. | `testimonial-grid.hbs`, `testimonial-grid.css` |
 | `textarea` | Accessible labeled multiline textarea with optional hint, invalid, and disabled states. | `textarea.hbs`, `textarea.css`, `textarea.js` |
 | `theme-toggle` | Light, dark, and system theme switcher syncing .dark-mode and .auto-color with localStorage persistence. | `theme-toggle.hbs`, `theme-toggle.css`, `theme-toggle.js` |
-| `tier-comparison` | Responsive Ghost membership tier comparison matrix displaying live monthly/yearly prices, benefits, and Portal CTAs. | `tier-comparison.hbs`, `tier-comparison.css` |
+| `tier-comparison` | Responsive Ghost membership tier comparison matrix displaying live monthly/yearly prices, benefits, and Portal CTAs. | `tier-comparison.hbs`, `tier-comparison.css`, `tier-comparison-items.hbs` |
 | `timeline` | Vertical editorial timeline for publication changelogs, company milestones, and author biographies. | `timeline.hbs`, `timeline.css` |
 | `toast` | Accessible aria-live toast notification component exposing window.ghcnToast(message, variant) for site feedback. | `toast.hbs`, `toast.css`, `toast.js` |
 | `tooltip` | Pure CSS hover and keyboard-focus tooltip for metadata hints, icons, and badges. | `tooltip.hbs`, `tooltip.css`, `tooltip.js` |
@@ -134,6 +134,12 @@ The primitives, composed blocks, dependency installation, and local playground a
 
 ## Quick Start
 
+Ghost Admin supplies the default colors and fonts. Secondary accent defaults to Follow primary. Choose a secondary preset for editorial links and labels. Explicit CLI palettes apply to all theme buttons, including signup. For separate membership colors, override `--ghcn-membership-accent` in the theme stylesheet. Ghost controls Portal and comments independently.
+
+Use `npx ghostcn@latest create my-theme --directories` to include starter page templates for Topics, Authors, and Membership. Publish those pages in Ghost and add their URLs to navigation. Existing themes can adopt the page templates separately.
+
+See the [upgrade guide](docs/upgrade.md) for typography, signup colors, reader settings and collection inputs.
+
 ### Create a complete Ghost theme
 
 Start a new, production-ready theme with an interactive setup:
@@ -144,7 +150,7 @@ npx ghostcn create my-theme
 
 The wizard configures Tailwind CSS or vanilla CSS, design tokens, color mode, package manager, optional components, and dependency installation. The generated theme includes Ghost templates for the home page, posts, pages, tags, and authors; responsive navigation; member flows; build scripts; and gscan validation.
 
-Ghostcn 1.5 defaults to the Doks palette for new themes: warm light and dark surfaces, neutral controls, and a shared type and spacing scale. You can still choose another palette or use your publication’s Ghost accent. Updating the CLI won’t change an existing theme’s copied files.
+New themes use Doks surfaces with the Ghost publication accent. To keep a monochrome design, select the Doks accent explicitly. Updating the CLI leaves an existing theme’s copied files unchanged.
 
 Use recommended defaults without installing dependencies:
 

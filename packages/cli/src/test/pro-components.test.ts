@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import { getComponent, getRegistryIndex } from '../utils/registry';
+import { componentPartials, getComponent, getRegistryIndex } from '../utils/registry';
 import { renderPreviewTemplate, previewInvocation } from '../utils/preview-renderer';
 import { scaffoldTheme } from '../utils/theme-scaffold';
 import { buildGhostcnConfig, initializeThemeProject } from '../utils/theme-project';
@@ -23,9 +23,8 @@ afterEach(() => { for (const root of roots.splice(0)) fs.rmSync(root, { recursiv
 async function renderComponent(name: string, params: Record<string, unknown> = {}, state?: string) {
   const manifest = (await getComponent(name))!;
   assert.ok(manifest, `manifest exists for ${name}`);
-  const partial = manifest.files.find(file => file.type === 'partial')!.content;
   return renderPreviewTemplate(
-    { [`components/${name}`]: partial },
+    componentPartials(manifest),
     previewInvocation(`components/${name}`, params),
     { state, context: { ...params, posts: undefined } }
   );
@@ -51,25 +50,25 @@ describe('18 pro Ghostcn components (69 total)', () => {
 
   test('publishing components render native Ghost helpers and highlight current series item', async () => {
     const tagBar = await renderPreviewTemplate(
-      { 'components/tag-bar': (await getComponent('tag-bar'))!.files[0].content },
+      componentPartials((await getComponent('tag-bar'))!),
       '{{> "components/tag-bar" variant="underline" showCounts=true}}'
     );
     assert.ok(tagBar.includes('data-variant="underline"') && tagBar.includes('Publishing') && tagBar.includes('14'));
 
     const seriesNav = await renderPreviewTemplate(
-      { 'components/series-nav': (await getComponent('series-nav'))!.files[0].content },
+      componentPartials((await getComponent('series-nav'))!),
       '{{#post}}{{> "components/series-nav" variant="outline" heading="Guide" usePrimaryTag=true}}{{/post}}'
     );
     assert.ok(seriesNav.includes('data-variant="outline"') && seriesNav.includes('aria-current="page"') && seriesNav.includes('Reading'));
 
     const magazine = await renderPreviewTemplate(
-      { 'components/magazine-grid': (await getComponent('magazine-grid'))!.files[0].content },
+      componentPartials((await getComponent('magazine-grid'))!),
       '{{> "components/magazine-grid" variant="reversed" heading="Dispatch"}}'
     );
     assert.ok(magazine.includes('data-variant="reversed"') && magazine.includes('ghcn-magazine__item--lead') && magazine.includes('ghcn-magazine__item--side'));
 
     const comments = await renderPreviewTemplate(
-      { 'components/comments-section': (await getComponent('comments-section'))!.files[0].content },
+      componentPartials((await getComponent('comments-section'))!),
       '{{#post}}{{> "components/comments-section" variant="muted"}}{{/post}}'
     );
     assert.ok(comments.includes('data-variant="muted"') && comments.includes('4 comments'));

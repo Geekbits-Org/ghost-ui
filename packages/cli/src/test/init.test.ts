@@ -66,7 +66,7 @@ describe('ghostcn init Command', () => {
     assert.ok(cssContent.includes(':root'));
     assert.ok(cssContent.includes('.dark, .dark-mode, [data-theme="dark"]'));
     assert.ok(cssContent.includes('@media (prefers-color-scheme: dark)'));
-    assert.ok(cssContent.includes('--primary: var(--ghost-accent-color, #18181b);'));
+    assert.ok(cssContent.includes('--primary: var(--ghost-accent-color, #385bc6);'));
     assert.ok(cssContent.includes('--radius: 0.5rem;'));
     assert.ok(cssContent.includes('.bg-card { background-color: var(--card); }'));
 

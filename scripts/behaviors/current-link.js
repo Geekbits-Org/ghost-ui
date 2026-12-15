@@ -5,7 +5,9 @@
       if (nav.dataset.ghcnRouteReady) return;
       nav.dataset.ghcnRouteReady = 'true';
       if (nav.classList.contains('ghcn-mobile-dock')) {
-        nav.querySelector('a[href="#top"]')?.addEventListener('click', () => {
+        nav.querySelector('a[href="#top"]')?.addEventListener('click', event => {
+          event.preventDefault();
+          window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
           const main = document.querySelector('main');
           if (main) { if (!main.hasAttribute('tabindex')) main.tabIndex = -1; main.focus({ preventScroll:true }); }
         });

@@ -19,6 +19,7 @@ export interface ScaffoldThemeOptions {
   includeNewsletter?: boolean;
   includeAuthorCard?: boolean;
   includePricing?: boolean;
+  includeDirectories?: boolean;
 }
 
 export interface ScaffoldThemeResult {
@@ -54,7 +55,7 @@ body {
   margin: 0;
   color: var(--foreground, #09090b);
   background: var(--background, #fff);
-  font-family: var(--gh-font-body, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  font-family: var(--ghcn-font-ui, var(--gh-font-body, system-ui, sans-serif));
   font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -63,21 +64,31 @@ img { max-width: 100%; }
 /* Ghost comments paints its own text colors inside a transparent iframe.
    Match the embedded document's native scheme so dark mode does not force a white canvas. */
 iframe[title="comments-frame"] { color-scheme: normal; }
-h1, h2, h3, h4, h5, h6 { font-family: var(--gh-font-heading, inherit); }
+h1, h2, h3, h4, h5, h6 { font-family: var(--ghcn-font-heading, var(--gh-font-heading, inherit)); }
 .ghcn-main { min-height: 65vh; overflow-x: clip; }
 .ghcn-page-heading { width: min(100% - 32px, var(--ghcn-container-width, 1152px)); margin: var(--ghcn-section-space) auto var(--ghcn-section-gap); }
 .ghcn-page-heading h1 { margin: 0; font-size: var(--ghcn-title-display); line-height: 1.08; letter-spacing: -.045em; overflow-wrap: anywhere; text-wrap: balance; }
 .ghcn-page-heading p { max-width: 42rem; margin: 1rem 0 0; color: var(--muted-foreground); font-size: 1.125rem; }
 .ghcn-starter-posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--ghcn-grid-gap); width: min(100% - 32px, var(--ghcn-container-width, 1152px)); margin: var(--ghcn-section-space) auto; }
 .ghcn-article { width: min(100% - 2rem, var(--ghcn-article-width, 46rem)); margin: 0 auto 4rem; }
-html[data-ghcn-font="serif"] body { --gh-font-heading: Georgia, Cambria, "Times New Roman", Times, serif; --gh-font-body: Georgia, Cambria, "Times New Roman", Times, serif; }
-html[data-ghcn-font="mono"] body { --gh-font-heading: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; --gh-font-body: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+html[data-ghcn-font="sans"] body { --gh-font-heading: var(--ghcn-font-sans); --gh-font-body: var(--ghcn-font-sans); }
+html[data-ghcn-font="serif"] body { --gh-font-heading: var(--ghcn-font-serif); --gh-font-body: var(--ghcn-font-serif); }
+html[data-ghcn-font="mono"] body { --gh-font-heading: var(--ghcn-font-mono); --gh-font-body: var(--ghcn-font-mono); }
 html[data-ghcn-width="focused"] { --ghcn-article-width: 40rem; --ghcn-container-width: 960px; }
 html[data-ghcn-width="wide"] { --ghcn-article-width: 54rem; --ghcn-container-width: 1280px; }
-.ghcn-article-content { color: var(--foreground); font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif; font-size: clamp(1.0625rem, 2vw, 1.1875rem); }
-.ghcn-article-content > * { margin-block: 0 1.5em; }
-.ghcn-article-content h2, .ghcn-article-content h3 { margin-top: 2em; line-height: 1.15; letter-spacing: -0.025em; }
-.ghcn-article-content a { color: var(--primary); }
+.ghcn-article-content { color: var(--foreground); font-family: var(--ghcn-font-prose, var(--gh-font-body, inherit)); font-size: var(--ghcn-text-prose, 18px); line-height: var(--ghcn-leading-prose, 1.7); }
+.ghcn-article-content > * { margin-block: 0 var(--ghcn-paragraph-gap, 1.25em); }
+.ghcn-article-content > :is(h1,h2,h3,h4,h5,h6) { margin-block: var(--ghcn-heading-gap, 1.25em) .5em; line-height: var(--ghcn-leading-section, 1.18); letter-spacing: var(--ghcn-tracking-section, -.025em); }
+.ghcn-article-content > :is(h1,h2) { font-size: min(1.75em, var(--ghcn-prose-heading-max, 36px)); }
+.ghcn-article-content > h3 { font-size: min(1.4em, var(--ghcn-prose-subheading-max, 28px)); }
+.ghcn-article-content > h4 { font-size: 1.15em; }
+.ghcn-article-content > h5 { font-size: 1.05em; }
+.ghcn-article-content > h6 { font-size: 1em; font-style: italic; }
+.ghcn-article-content > :first-child { margin-top: 0; }
+.ghcn-article-content :is(pre,code) { font-family: var(--ghcn-font-mono, monospace); }
+.ghcn-article-content pre { max-width: 100%; overflow: auto; }
+.ghcn-article-content pre code { font-size: inherit; }
+.ghcn-article-content a { color: var(--ghcn-link, var(--primary)); }
 .ghcn-article-content img, .ghcn-article-content .kg-card { max-width: 100%; }
 .ghcn-article-content .kg-width-wide { width: min(72rem, 100vw - 2rem); max-width: none; margin-left: 50%; transform: translateX(-50%); }
 .ghcn-article-content .kg-width-full { width: 100vw; max-width: none; margin-left: 50%; transform: translateX(-50%); }
@@ -91,7 +102,7 @@ html[data-ghcn-width="wide"] { --ghcn-article-width: 54rem; --ghcn-container-wid
 
 function defaultTemplate(): string {
   return `<!DOCTYPE html>
-<html lang="{{@site.locale}}"{{#match @custom.color_scheme "Dark"}} class="dark-mode"{{else match @custom.color_scheme "Auto"}} class="auto-color"{{/match}}{{#match @custom.typography "Editorial serif"}} data-ghcn-font="serif"{{else match @custom.typography "Classic mono"}} data-ghcn-font="mono"{{/match}}{{#match @custom.content_width "Focused"}} data-ghcn-width="focused"{{else match @custom.content_width "Wide"}} data-ghcn-width="wide"{{/match}}>
+<html lang="{{@site.locale}}" data-ghcn-secondary="{{@custom.secondary_accent}}"{{#match @custom.color_scheme "Dark"}} class="dark-mode"{{else match @custom.color_scheme "Auto"}} class="auto-color"{{/match}}{{#match @custom.typography "Modern sans"}} data-ghcn-font="sans"{{else match @custom.typography "Editorial serif"}} data-ghcn-font="serif"{{else match @custom.typography "Classic mono"}} data-ghcn-font="mono"{{/match}}{{#match @custom.content_width "Focused"}} data-ghcn-width="focused"{{else match @custom.content_width "Wide"}} data-ghcn-width="wide"{{/match}}>
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -154,12 +165,72 @@ ${author}    {{comments}}
 `;
 }
 
+export const DIRECTORY_COMPONENTS = [
+  'tag-grid', 'author-list', 'account-card', 'subscribe-bar', 'pricing-table'
+] as const;
+
+function directoryTemplates(): Record<string, string> {
+  const files: Record<string, string> = {};
+  for (const slug of ['topics', 'authors', 'membership']) {
+    const page = '{{!< default}}\n{{> "publication-page" directory="' + slug + '"}}\n';
+    files['page-' + slug + '.hbs'] = page;
+    files['custom-' + slug + '.hbs'] = page;
+  }
+  files['partials/publication-page.hbs'] = `{{#post}}
+  <header class="ghcn-page-heading">
+    <h1>{{title}}</h1>
+    {{#unless html}}{{#if custom_excerpt}}<p>{{custom_excerpt}}</p>{{/if}}{{/unless}}
+  </header>
+  {{#if html}}<article class="ghcn-article ghcn-article-content">{{content}}</article>{{/if}}
+  {{#if access}}
+    {{#match ../directory "topics"}}
+      {{#get "tags" filter="visibility:public" include="count.posts" limit="100" order="count.posts desc,slug asc" as |subjects|}}
+        {{> "components/tag-grid" useProvided=true tags=subjects showCount=true heading=(t "Browse topics")}}
+      {{else}}
+        <p class="ghcn-page-heading">{{t "Topics will appear when stories are tagged."}}</p>
+      {{/get}}
+    {{else match ../directory "authors"}}
+      {{#get "authors" include="count.posts" limit="100" order="name asc,slug asc" as |contributors|}}
+        {{> "components/author-list" useProvided=true authors=contributors heading=(t "All contributors")}}
+      {{else}}
+        <p class="ghcn-page-heading">{{t "Contributors will appear here after publication."}}</p>
+      {{/get}}
+    {{else}}
+      {{#if @site.members_enabled}}
+        {{#if @member}}
+          {{> "components/account-card"}}
+        {{else}}
+          {{#if @site.members_invite_only}}
+            {{> "components/account-card" description=(t "New memberships are by invitation.")}}
+          {{else if @site.allow_self_signup}}
+            {{#if @site.paid_members_enabled}}
+              {{> "components/pricing-table"}}
+            {{else}}
+              {{> "components/subscribe-bar" buttonText=(t "Join free")}}
+            {{/if}}
+            <p class="ghcn-page-heading"><a href="#/portal/signin" data-portal="signin">{{t "Sign in"}}</a></p>
+          {{else}}
+            {{> "components/account-card"}}
+          {{/if}}
+        {{/if}}
+      {{else}}
+        <p class="ghcn-page-heading">{{t "Membership is closed."}}</p>
+      {{/if}}
+    {{/match}}
+  {{else}}
+    {{> "components/member-cta"}}
+  {{/if}}
+{{/post}}
+`;
+  return files;
+}
+
 function pageTemplate(): string {
   return `{{!< default}}
 
 {{#post}}
     {{#match @page.show_title_and_feature_image}}
-        {{> "components/post-header"}}
+        {{> "components/post-header" hideMeta=true}}
     {{/match}}
     <article class="ghcn-article {{post_class}}">
         <div class="ghcn-article-content">{{content}}</div>
@@ -246,7 +317,8 @@ function packageJson(options: ScaffoldThemeOptions): string {
       image_sizes: { xs: { width: 160 }, s: { width: 400 }, m: { width: 750 }, l: { width: 1200 }, xl: { width: 2000 } },
       custom: {
         color_scheme: { type: 'select', options: ['Light', 'Dark', 'Auto'], default: options.colorScheme, description: 'Choose the default publication appearance.' },
-        typography: { type: 'select', options: ['Modern sans', 'Editorial serif', 'Classic mono'], default: 'Modern sans', description: 'Set the primary heading and body font pairing.' },
+        typography: { type: 'select', options: ['Modern sans', 'Editorial serif', 'Classic mono', 'Ghost fonts'], default: 'Ghost fonts', description: 'Inherit Ghost Admin fonts or choose a separate typography preset.' },
+        secondary_accent: { type: 'select', options: ['Follow primary', 'Vermilion', 'Forest', 'Indigo', 'Monochrome'], default: 'Follow primary', description: 'Optional highlight for links and labels. Buttons keep the primary accent.' },
         content_width: { type: 'select', options: ['Standard', 'Focused', 'Wide'], default: 'Standard', description: 'Adjust article reading measure and layout width.' },
         show_publication_cover: { type: 'boolean', default: true, group: 'homepage', description: 'Display the featured stories section on the homepage.' },
         show_post_author: { type: 'boolean', default: true, group: 'post', description: 'Show the author profile card beneath published articles.' },
@@ -262,6 +334,7 @@ function readme(options: ScaffoldThemeOptions): string {
 
 A Ghost theme generated by [ghostcn](https://www.npmjs.com/package/ghostcn). See the [Ghostcn documentation](${cliPackage.homepage}) for setup and component usage.
 
+${options.includeDirectories ? "## Publication pages\n\nPublish pages with the slugs topics, authors and membership, or choose their custom templates for other slugs. Add the published URLs to Ghost navigation. Only public topics and available membership options are shown. The first 100 topics and authors are listed.\n" : ""}
 ## Development
 
 \`\`\`bash
@@ -357,19 +430,64 @@ export function scaffoldTheme(options: ScaffoldThemeOptions): ScaffoldThemeResul
     'post.hbs': postTemplate(options),
     'partials/content-cta.hbs': '{{{html}}}\n{{> "components/member-cta"}}\n',
     'page.hbs': pageTemplate(),
+    ...(options.includeDirectories ? directoryTemplates() : {}),
     'tag.hbs': archiveTemplate('tag'),
     'author.hbs': archiveTemplate('author'),
     'error.hbs': errorTemplate(),
     'assets/css/source.css': sourceCss,
     'assets/built/screen.css': css,
     'locales/en.json': JSON.stringify({
-      'Latest posts': 'Latest posts',
+      'Topics will appear when stories are tagged.': 'Topics will appear when stories are tagged.',
+      'Contributors will appear here after publication.': 'Contributors will appear here after publication.',
+      'New memberships are by invitation.': 'New memberships are by invitation.',
+      'Join free': 'Join free',
+      'Membership is closed.': 'Membership is closed.',
+      'Accept all': 'Accept all',
+      'Account': 'Account',
+      'All contributors': 'All contributors',
+      'All stories': 'All stories',
+      'Authors': 'Authors',
+      'Browse topics': 'Browse topics',
+      'Carousel controls': 'Carousel controls',
+      'Cookie preferences': 'Cookie preferences',
+      'Curated stories': 'Curated stories',
+      'Default': 'Default',
+      'Default text size': 'Default text size',
+      'Editor’s picks': 'Editor’s picks',
+      'Essential only': 'Essential only',
+      'Featured posts': 'Featured posts',
+      'Featured stories': 'Featured stories',
+      'Larger text': 'Larger text',
+      'Load more stories': 'Load more stories',
+      'Loading…': 'Loading…',
+      'Menu': 'Menu',
+      'Mobile navigation': 'Mobile navigation',
+      'Mono': 'Mono',
+      'Newer stories': 'Newer stories',
+      'Next stories': 'Next stories',
+      'Older stories': 'Older stories',
+      'On this page': 'On this page',
+      'Pagination': 'Pagination',
       'Posts': 'Posts',
+      'Previous stories': 'Previous stories',
+      'Primary navigation': 'Primary navigation',
+      'Reading': 'Reading',
+      'Reading display preferences': 'Reading display preferences',
+      'Related posts': 'Related posts',
+      'Reset': 'Reset',
+      'Sans': 'Sans',
+      'Serif': 'Serif',
+      'Sign in': 'Sign in',
+      'Smaller text': 'Smaller text',
+      'Subscribe': 'Subscribe',
+      'Text size': 'Text size',
+      'Topics': 'Topics',
+      'Typeface': 'Typeface',
+      'Latest posts': 'Latest posts',
       'Publish your first post in Ghost Admin to see it here.': 'Publish your first post in Ghost Admin to see it here.',
       'The page you are looking for may have moved or no longer exists.': 'The page you are looking for may have moved or no longer exists.',
       'Back to': 'Back to',
       'Footer navigation': 'Footer navigation',
-      'Cookie preferences': 'Cookie preferences',
       'Sending…': 'Sending…',
       'Change email': 'Change email',
       'Check your inbox to confirm your subscription.': 'Check your inbox to confirm your subscription.',

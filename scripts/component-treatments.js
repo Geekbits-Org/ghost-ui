@@ -110,6 +110,10 @@ html:has(.ghcn-drawer__dialog[open]) { overflow:hidden; }
   'cookie-banner': `
 .ghcn-cookie[data-always-visible="false"] { bottom:calc(12px + ${dock}); max-height:calc(100dvh - 32px - ${dock}); overflow:auto; left:16px; }
 .ghcn-cookie__actions { flex-wrap:wrap; }
+@media (max-height: 480px) {
+  body:has(.ghcn-cookie[data-always-visible="false"]:not([hidden])) .ghcn-mobile-dock { visibility:hidden; }
+  .ghcn-cookie[data-always-visible="false"] { bottom:env(safe-area-inset-bottom, 0px); max-height:85dvh; }
+}
 body:has(.ghcn-cookie[data-always-visible="false"]:not([hidden])) :is(.ghcn-sticky-sub,.ghcn-back-to-top) { visibility:hidden; }
 .ghcn-cookie__btn { white-space:normal; }`,
   'sticky-subscribe': `

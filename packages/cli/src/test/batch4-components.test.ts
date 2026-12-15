@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import { getComponent, getRegistryIndex } from '../utils/registry';
+import { componentPartials, getComponent, getRegistryIndex } from '../utils/registry';
 import { renderPreviewTemplate, previewInvocation } from '../utils/preview-renderer';
 import { scaffoldTheme } from '../utils/theme-scaffold';
 import { buildGhostcnConfig, initializeThemeProject } from '../utils/theme-project';
@@ -28,9 +28,8 @@ async function renderComponent(
 ) {
   const manifest = (await getComponent(name))!;
   assert.ok(manifest, `manifest exists for ${name}`);
-  const partial = manifest.files.find(file => file.type === 'partial')!.content;
   return renderPreviewTemplate(
-    { [`components/${name}`]: partial },
+    componentPartials(manifest),
     previewInvocation(`components/${name}`, params),
     { state, context: { ...params, ...extraContext, posts: undefined } }
   );
@@ -72,25 +71,25 @@ describe('14 new Ghostcn components (83 total)', () => {
     assert.equal(loadMoreHidden.trim(), '');
 
     const category = await renderPreviewTemplate(
-      { 'components/category-section': (await getComponent('category-section'))!.files[0].content },
+      componentPartials((await getComponent('category-section'))!),
       '{{> "components/category-section" tag="publishing" variant="list" heading="Publishing"}}'
     );
     assert.ok(category.includes('data-variant="list"') && category.includes('Publishing') && category.includes('ghcn-cat-section__card'));
 
     const carousel = await renderPreviewTemplate(
-      { 'components/post-carousel': (await getComponent('post-carousel'))!.files[0].content },
+      componentPartials((await getComponent('post-carousel'))!),
       '{{> "components/post-carousel" variant="overlay" heading="Editors Picks"}}'
     );
     assert.ok(carousel.includes('data-variant="overlay"') && carousel.includes('data-ghcn-carousel') && carousel.includes('Editors Picks'));
 
     const recs = await renderPreviewTemplate(
-      { 'components/recommendations': (await getComponent('recommendations'))!.files[0].content },
+      componentPartials((await getComponent('recommendations'))!),
       '{{> "components/recommendations" variant="minimal" heading="Reading list"}}'
     );
     assert.ok(recs.includes('data-variant="minimal"') && recs.includes('Reading list') && recs.includes('class="recommendations"'));
 
     const archive = await renderPreviewTemplate(
-      { 'components/issue-archive': (await getComponent('issue-archive'))!.files[0].content },
+      componentPartials((await getComponent('issue-archive'))!),
       '{{> "components/issue-archive" variant="compact" heading="Back issues"}}'
     );
     assert.ok(archive.includes('data-variant="compact"') && archive.includes('Back issues') && archive.includes('ghcn-issue-archive__item'));

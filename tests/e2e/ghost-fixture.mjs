@@ -36,8 +36,8 @@ export async function createGhostFixture(ghostRoot) {
   const themes = [];
   for (const style of ['css', 'tailwind']) for (const scheme of ['Light', 'Dark', 'Auto']) {
     const name = `e2e-${style}-${scheme.toLowerCase()}`;
-    const { themeRoot } = scaffoldTheme({ parentDirectory: path.join(content, 'themes'), themeName: name, style, colorScheme: scheme, packageManager: 'npm', includeNewsletter: true, includeAuthorCard: true, includePricing: true });
-    const config = buildGhostcnConfig({ style, baseColor: 'zinc', accentColor: 'violet', radius: '0.5rem' });
+    const { themeRoot } = scaffoldTheme({ parentDirectory: path.join(content, 'themes'), themeName: name, style, colorScheme: scheme, packageManager: 'npm', includeNewsletter: true, includeAuthorCard: true, includePricing: true, includeDirectories: true });
+    const config = buildGhostcnConfig({ style, baseColor: 'zinc', accentColor: 'ghost', radius: '0.5rem' });
     initializeThemeProject({ themeRoot, config });
     for (const item of registry) await installComponent({ themeRoot, config, componentName: item.name });
     const postPath = path.join(themeRoot, 'post.hbs');
@@ -119,6 +119,7 @@ export async function createGhostFixture(ghostRoot) {
     const author = await knex('users').first();
     await knex('users').where({ id: author.id }).update({ name: 'Ghostcn Test Author', slug: 'test-author', status: 'active' });
     await setting('title', 'Ghostcn Regression Publication');
+    await setting('accent_color', '#385BC6');
     await setting('members_signup_access', 'all');
     await setting('comments_enabled', 'all');
     // The fresh database's sample post is outside our fixed navigation/image fixture.
@@ -131,6 +132,17 @@ export async function createGhostFixture(ghostRoot) {
       await knex('posts').insert({ id: postId, uuid: randomUUID(), title: slug.replace(/-/g, ' '), slug, type: 'post', status: 'published', visibility: slug === 'members-story' ? 'members' : slug === 'paid-story' ? 'paid' : 'public', featured: index === 1, html: slug === 'editor-cards' ? editor.html : slug === 'empty-headings' ? '<p>No headings in this post.</p>' : slug === 'untagged-story' ? '<h2>Repeated heading</h2><p>Untagged content.</p><h3>Repeated heading</h3>' : `<h2>Private text sentinel ${slug}</h2><p>Fixture story ${slug}</p>`, lexical: slug === 'editor-cards' ? editor.lexical : null, plaintext: `Fixture story ${slug}`, feature_image: '/content/images/e2e.png', email_recipient_filter: 'all', created_at: now, updated_at: now, published_at: `2026-01-${String(index + 1).padStart(2, '0')} 12:00:00`, published_by: author.id, comment_id: postId });
       await knex('posts_authors').insert({ id: id(), post_id: postId, author_id: author.id, sort_order: 0 });
       if (!['untagged-story', 'empty-headings'].includes(slug)) await knex('posts_tags').insert([{ id: id(), post_id: postId, tag_id: tagId, sort_order: 0 }, { id: id(), post_id: postId, tag_id: internalId, sort_order: 1 }]);
+    }
+    for (const slug of ['topics', 'authors', 'membership']) {
+      const postId = id();
+      await knex('posts').insert({
+        id: postId, uuid: randomUUID(), title: slug, slug, type: 'page', status: 'published', visibility: 'public',
+        custom_template: slug === 'authors' ? null : 'custom-' + slug,
+        html: '<p>Directory introduction</p>', custom_excerpt: 'Directory introduction',
+        email_recipient_filter: 'all', created_at: now, updated_at: now, published_at: now,
+        published_by: author.id, comment_id: postId
+      });
+      await knex('posts_authors').insert({ id: id(), post_id: postId, author_id: author.id, sort_order: 0 });
     }
     const paidTier = await knex('products').where({ type: 'paid' }).first();
     if (!paidTier) throw new Error('Expected Ghost default paid tier.');

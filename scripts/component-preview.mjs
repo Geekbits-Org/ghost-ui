@@ -39,7 +39,9 @@ export function componentCall(manifest, customized = false, style = 'tailwind', 
   return call;
 }
 export function renderComponentPreview(manifest, { style = 'css', scheme = 'light', variant = 'default', state = 'visitor', manifests = [manifest] } = {}) {
-  const partials = Object.fromEntries(manifests.map(item => [`components/${item.name}`, item.files.find(file => file.type === 'partial').content]));
+  const partials = Object.fromEntries(manifests.flatMap(item => item.files
+    .filter(file => file.type === 'partial')
+    .map(file => ['components/' + file.name.replace(/\.hbs$/, ''), file.content])));
   if (manifest.name === 'pagination') partials.pagination = partials['components/pagination'];
   const base = ['pricing-table', 'newsletter-form'].includes(manifest.name) ? {} : previewDemoContext;
   const context = { ...base, ...(demoParameters[manifest.name] || {}) };

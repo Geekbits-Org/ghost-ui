@@ -103,7 +103,9 @@ ${root} form.success [data-members-success] { animation: ghcn-confirm ${token('e
   const large = ['hero','archive-header','featured-posts','magazine-grid'].includes(name);
   markup.content = markup.content.replace(/<img\b[^>]*?src="{{img_url (feature_image|coverImage|archiveImage|@site\.cover_image) size="(?:s|m|l|xl)"}}"[^>]*>/g, (tag, key) => {
     if (tag.includes('srcset=')) return tag;
-    const sizes = large ? '(min-width: 1160px) 1152px, 94vw' : '(min-width: 900px) 384px, (min-width: 620px) 46vw, 94vw';
+    const sizes = name === 'post-card'
+      ? '{{#if imageSizes}}{{imageSizes}}{{else}}{{#if lead}}(min-width: 1200px) 628px, (min-width: 820px) 54vw, 94vw{{else}}(min-width: 980px) 384px, (min-width: 640px) 46vw, 94vw{{/if}}{{/if}}'
+      : large ? '(min-width: 1160px) 1152px, 94vw' : '(min-width: 900px) 384px, (min-width: 620px) 46vw, 94vw';
     return tag.replace('<img ', `<img sizes="${sizes}" srcset="{{img_url ${key} size="s"}} 400w, {{img_url ${key} size="m"}} 750w, {{img_url ${key} size="l"}} 1200w" `);
   });
   const options = {
@@ -112,7 +114,7 @@ ${root} form.success [data-members-success] { animation: ghcn-confirm ${token('e
     'switch':['saveKey'], 'author-list':['compact','directoryHref'], 'tag-list':['limit'],
     'archive-header':['compact','showCount'], 'tag-grid':['showCount'], 'social-links':['showLabels'],
     'comments-section':['anchor'], 'issue-archive':['groupYears'], 'series-nav':['archiveHref','usePrimaryTag'],
-    'post-header':['credit'], 'member-cta':['readingHref'], separator:['decorative'],
+    'post-card':['lead','imageSizes'], 'post-header':['credit','hideMeta','naturalImage','imageSizes'], 'member-cta':['readingHref'], separator:['decorative'],
     skeleton:['delayed','staticPlaceholder','decorative'], 'error-card':['retryHref'], 'empty-state':['reason'],
     'site-footer':['cookiePreferences','copyright'], 'featured-posts':['archiveHref'],
     input: ['errorText'], textarea: ['errorText', 'autoGrow', 'maxLength'],

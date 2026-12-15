@@ -40,8 +40,16 @@
           const response = await fetch(href, { credentials: 'same-origin', signal: controller.signal });
           if (!response.ok || (response.url && new URL(response.url).origin !== location.origin)) throw Error();
           const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-          const next = doc.querySelectorAll('[data-ghcn-load-more]')[index];
-          const incoming = feed(doc, next || doc.body.lastElementChild || doc.body);
+          const incomingControls = [...doc.querySelectorAll('[data-ghcn-load-more]')];
+          const next = root.dataset.feedId
+            ? incomingControls.find(control => control.dataset.feedId === root.dataset.feedId)
+            : incomingControls[index];
+          // A final page has no next link. Keep its feed identity when the
+          // server swaps the order of independent lists.
+          const end = root.dataset.feedId && [...doc.querySelectorAll('[data-ghcn-feed-end]')]
+            .find(marker => marker.dataset.ghcnFeedEnd === root.dataset.feedId);
+          if (root.dataset.feedId && !next && !end && doc.querySelectorAll(selector).length !== 1) throw Error();
+          const incoming = feed(doc, next || end || doc.body.lastElementChild || doc.body);
           if (!incoming?.children.length || incoming.tagName !== target.tagName) throw Error();
           const expected = target.firstElementChild?.tagName;
           if ([...incoming.children].some(item => (expected && item.tagName !== expected)
@@ -52,6 +60,7 @@
           const items = [...incoming.children].map(item => document.importNode(item, true));
           const focus = document.activeElement === button;
           target.append(...items);
+          target.dispatchEvent(new CustomEvent('ghcn:appended', { bubbles: true, detail: { items } }));
           if (url) button.href = url.href;
           status.textContent = url ? loadedTpl.replace('{count}', String(items.length)) : doneText;
           if (focus) {

@@ -27,9 +27,9 @@ fs.cpSync(path.join(docsRoot,'examples/previews'),path.join(out,'assets/recipes'
 write('assets/ghostcn.code-snippets',fs.readFileSync(path.join(docsRoot,'examples/ghostcn.code-snippets'),'utf8'));
 write('assets/preview.js', fs.readFileSync(path.join(repo, 'packages/cli/templates/playground/preview.js'), 'utf8'));
 for (const manifest of manifests) for (const file of manifest.files.filter(file => file.type === 'js')) write(`assets/${file.name}`, file.content);
-write('assets/preview-shell.css', ':root{--ghost-accent-color:#e46735}body{margin:0;background:var(--background);color:var(--foreground);font:16px/1.5 ui-sans-serif,system-ui,sans-serif}.preview-shell{padding:24px;overflow-wrap:anywhere}.ghcn-article-content img{max-width:100%}.ghcn-article-content pre{overflow:auto}.ghcn-article-content figure{margin:0}.preview-empty{padding:32px;border:1px dashed var(--border);border-radius:8px;text-align:center;color:var(--muted-foreground)}#preview-feedback{font-size:14px;margin:12px 0 0;color:var(--muted-foreground)}#preview-feedback:empty{display:none}');
+write('assets/preview-shell.css', ':root{--ghost-accent-color:#385bc6}body{margin:0;background:var(--background);color:var(--foreground);font:16px/1.5 ui-sans-serif,system-ui,sans-serif}.preview-shell{padding:24px;overflow-wrap:anywhere}.ghcn-article-content img{max-width:100%}.ghcn-article-content pre{overflow:auto}.ghcn-article-content figure{margin:0}.preview-empty{padding:32px;border:1px dashed var(--border);border-radius:8px;text-align:center;color:var(--muted-foreground)}#preview-feedback{font-size:14px;margin:12px 0 0;color:var(--muted-foreground)}#preview-feedback:empty{display:none}');
 for (const style of ['css','tailwind']) {
-  const theme = generateThemeCss({ style, baseColor:'doks', accentColor:'doks', radius:'0.625rem' });
+  const theme = generateThemeCss({ style, baseColor:'doks', accentColor:'ghost', radius:'0.625rem' });
   const styles = manifests.flatMap(manifest => manifest.files.filter(file => file.type === 'style').map(file => componentCss(file.content, style))).join('\n');
   if (style === 'css') write('assets/preview-css.css', `${theme}\n${styles}\n${vanillaCustomizationCss}`);
   else write('assets/tailwind-components.css', `${tailwindTheme()}\n${theme}\n${styles}`);

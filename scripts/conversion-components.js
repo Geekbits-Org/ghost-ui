@@ -79,9 +79,9 @@ const accountCard = memberComponent({
 .ghcn-account-card__avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ghcn-account-card__identity { flex: 1 1 auto; min-width: 0; display: grid; gap: 3px; }
 .ghcn-account-card__name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.ghcn-account-card__name { ${cardTitle} margin: 0; font-size: 17px; }
+.ghcn-account-card__name { ${cardTitle} margin: 0; }
 .ghcn-account-card__badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 9999px; background: var(--secondary); color: var(--muted-foreground); font-size: 11.5px; font-weight: 600; }
-.ghcn-account-card__badge.is-paid { background: color-mix(in srgb, var(--primary) 13%, var(--background)); color: var(--primary); }
+.ghcn-account-card__badge.is-paid { background: color-mix(in srgb, var(--primary) 13%, var(--background)); color: var(--ghcn-link, var(--primary)); }
 .ghcn-account-card__email { margin: 0; color: var(--muted-foreground); font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere; }
 .ghcn-account-card__visitor { display: grid; gap: 8px; }
 .ghcn-account-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 4px; }
@@ -290,7 +290,7 @@ ${[1,2,3,4].map(i => `    {{#if q${i}}}{{#if a${i}}}
   css: `.ghcn-faq { ${section} ${wideSection} display: grid; gap: 24px; }
 .ghcn-faq *, .ghcn-faq *::before, .ghcn-faq *::after { box-sizing: border-box; }
 .ghcn-faq__header { display: grid; gap: 8px; max-width: 58ch; }
-.ghcn-faq__eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--primary); }
+.ghcn-faq__eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ghcn-link, var(--primary)); }
 .ghcn-faq__title { ${sectionTitle} margin: 0; }
 .ghcn-faq__desc { margin: 0; color: var(--muted-foreground); font-size: ${token('text-small')}; line-height: 1.6; }
 .ghcn-faq__list { display: grid; gap: 10px; }
@@ -350,7 +350,7 @@ ${[1,2,3,4].map(i => `    {{#if stat${i}Value includeZero=true}}
 </section>`,
   css: `.ghcn-stat-strip { ${section} ${wideSection} }
 .ghcn-stat-strip *, .ghcn-stat-strip *::before, .ghcn-stat-strip *::after { box-sizing: border-box; }
-.ghcn-stat-strip__heading { ${sectionTitle} margin: 0 0 18px; font-size: 20px; }
+.ghcn-stat-strip__heading { ${sectionTitle} margin: 0 0 18px; }
 .ghcn-stat-strip__grid { ${surface} display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); margin: 0; overflow: hidden; box-shadow: 0 1px 2px rgba(0, 0, 0, .03); }
 .ghcn-stat-strip__item { display: flex; flex-direction: column-reverse; gap: 4px; padding: 22px 24px; border-bottom: 1px solid var(--border); }
 @media (min-width: 600px) {

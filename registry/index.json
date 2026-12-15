@@ -18,7 +18,8 @@
     "files": [
       "pricing-table.hbs",
       "pricing-table.css",
-      "pricing-table.js"
+      "pricing-table.js",
+      "pricing-table-items.hbs"
     ]
   },
   {
@@ -70,7 +71,8 @@
     "ghost_version": ">=5.0.0",
     "files": [
       "featured-posts.hbs",
-      "featured-posts.css"
+      "featured-posts.css",
+      "featured-posts-items.hbs"
     ]
   },
   {
@@ -110,7 +112,8 @@
     "ghost_version": ">=5.0.0",
     "files": [
       "related-posts.hbs",
-      "related-posts.css"
+      "related-posts.css",
+      "related-posts-items.hbs"
     ]
   },
   {
@@ -235,7 +238,8 @@
     "ghost_version": ">=5.0.0",
     "files": [
       "author-list.hbs",
-      "author-list.css"
+      "author-list.css",
+      "author-list-items.hbs"
     ]
   },
   {
@@ -245,7 +249,8 @@
     "ghost_version": ">=5.0.0",
     "files": [
       "tag-grid.hbs",
-      "tag-grid.css"
+      "tag-grid.css",
+      "tag-grid-items.hbs"
     ]
   },
   {
@@ -522,7 +527,8 @@
     "ghost_version": ">=5.0.0",
     "files": [
       "tier-comparison.hbs",
-      "tier-comparison.css"
+      "tier-comparison.css",
+      "tier-comparison-items.hbs"
     ]
   },
   {
@@ -543,7 +549,8 @@
     "files": [
       "tag-bar.hbs",
       "tag-bar.css",
-      "tag-bar.js"
+      "tag-bar.js",
+      "tag-bar-items.hbs"
     ]
   },
   {
@@ -554,7 +561,8 @@
     "files": [
       "series-nav.hbs",
       "series-nav.css",
-      "series-nav.js"
+      "series-nav.js",
+      "series-nav-items.hbs"
     ]
   },
   {
@@ -579,7 +587,7 @@
   },
   {
     "name": "reader-controls",
-    "description": "Compact reading comfort toolbar letting readers adjust article font size and serif/sans typeface with localStorage persistence.",
+    "description": "Compact reading comfort toolbar letting readers adjust article font size and serif, sans, mono or publication typeface with localStorage persistence.",
     "category": "components:content",
     "ghost_version": ">=5.0.0",
     "files": [
@@ -742,7 +750,8 @@
     "ghost_version": ">=5.0.0",
     "files": [
       "category-section.hbs",
-      "category-section.css"
+      "category-section.css",
+      "category-section-items.hbs"
     ]
   },
   {
@@ -753,7 +762,8 @@
     "files": [
       "post-carousel.hbs",
       "post-carousel.css",
-      "post-carousel.js"
+      "post-carousel.js",
+      "post-carousel-items.hbs"
     ]
   },
   {

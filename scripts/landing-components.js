@@ -57,7 +57,7 @@ ${[1,2,3].map(i => `    {{#if item${i}Title}}
 @media (min-width: 780px) { .ghcn-feature-grid__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
 .ghcn-feature-grid__item { ${surface} padding: 26px; display: grid; gap: 12px; align-content: start; box-shadow: 0 1px 2px rgba(0, 0, 0, .03); }
 .ghcn-feature-grid__icon { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border); background: var(--secondary); color: var(--foreground); }
-.ghcn-feature-grid__item-title { ${cardTitle} margin: 4px 0 0; font-size: 17.5px; }
+.ghcn-feature-grid__item-title { ${cardTitle} margin: 4px 0 0; }
 .ghcn-feature-grid__item-body { margin: 0; color: var(--muted-foreground); font-size: 14.5px; line-height: 1.6; }
 .ghcn-feature-grid:where([data-variant="minimal"]) .ghcn-feature-grid__item { background: transparent; border: 0; padding: 6px 0; box-shadow: none; }
 .ghcn-feature-grid:where([data-variant="bordered"]) .ghcn-feature-grid__item { background: transparent; border-radius: 0; border: 0; border-top: 1px solid var(--border); padding: 22px 0 0; box-shadow: none; }`,
@@ -167,7 +167,7 @@ const bannerCta = landingComponent({
 @media (min-width: 820px) { .ghcn-banner-cta { flex-direction: row; align-items: center; justify-content: space-between; gap: 40px; } }
 .ghcn-banner-cta__copy { display: grid; gap: 8px; max-width: 56ch; }
 .ghcn-banner-cta__eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; opacity: .72; }
-.ghcn-banner-cta__title { ${sectionTitle} font-size: clamp(24px, 3.2vw, 34px); margin: 0; color: inherit; }
+.ghcn-banner-cta__title { ${sectionTitle} margin: 0; color: inherit; }
 .ghcn-banner-cta__desc { margin: 0; font-size: 15.5px; line-height: 1.6; opacity: .82; }
 .ghcn-banner-cta__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex-shrink: 0; }
 .ghcn-banner-cta__btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border: 1px solid transparent; border-radius: 9999px; font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: opacity 150ms ease, background-color 150ms ease; }

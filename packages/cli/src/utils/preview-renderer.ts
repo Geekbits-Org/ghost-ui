@@ -110,7 +110,10 @@ export function renderPreviewTemplate(partials: Record<string, string>, template
   const hbs = Handlebars.create();
   hbs.registerPartial(partials);
   hbs.registerHelper('foreach', (items: any[], opts) => {
-    const visible = (items || []).filter(item => opts.hash.visibility !== 'public' || item.visibility !== 'internal');
+    const eligible = (items || []).filter(item => opts.hash.visibility !== 'public' || item.visibility !== 'internal');
+    const start = Math.max(0, (Number(opts.hash.from) || 1) - 1);
+    const count = Number(opts.hash.limit) || eligible.length;
+    const visible = eligible.slice(start, start + count);
     if (!visible.length) return opts.inverse ? opts.inverse({}) : '';
     return visible.map((item, index) => opts.fn(item, { data: { ...opts.data, index, first: index === 0, last: index === visible.length - 1 } })).join('');
   });

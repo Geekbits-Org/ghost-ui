@@ -9,7 +9,7 @@ const sizes = ['sm', 'default', 'lg'];
 const base = selector => `${selector} { box-sizing: border-box; font-family: inherit; font-size: ${token('text-body')}; line-height: 1.5; color: var(--foreground); }
 ${selector} *, ${selector} *::before, ${selector} *::after { box-sizing: border-box; }
 ${focusWithin(selector)}`;
-const control = `min-height: ${token('control-height')}; padding: ${token('control-padding')}; border-radius: ${token('control-radius')}; font-size: ${token('text-small')}; line-height: 1.4;`;
+const control = `min-height: ${token('control-height')}; padding: ${token('control-padding')}; border-radius: ${token('radius-field')}; font-size: ${token('text-small')}; line-height: 1.4;`;
 
 function uiComponent({ name, description, markup, css, slots, parameters, scripts = [], notes }) {
   return applyStyleSlots({
@@ -47,8 +47,8 @@ const callout = uiComponent({
   </div>
 </aside>`,
   css: `${base('.ghcn-callout')}
-.ghcn-callout { display: flex; align-items: flex-start; gap: 12px; margin-block: 20px; padding: 16px 18px; border: 1px solid var(--border); border-inline-start: 3px solid var(--primary); border-radius: ${token('panel-radius')}; background: var(--card); color: var(--card-foreground); }
-.ghcn-callout__icon-wrap { flex: 0 0 auto; display: inline-flex; margin-top: 2px; color: var(--primary); }
+.ghcn-callout { display: flex; align-items: flex-start; gap: 12px; margin-block: 20px; padding: 16px 18px; border: 1px solid var(--border); border-inline-start: 3px solid var(--ghcn-mark, var(--primary)); border-radius: ${token('panel-radius')}; background: var(--card); color: var(--card-foreground); }
+.ghcn-callout__icon-wrap { flex: 0 0 auto; display: inline-flex; margin-top: 2px; color: var(--ghcn-link, var(--primary)); }
 .ghcn-callout:where([data-variant="tip"]) { border-inline-start-color: var(--success, #15803d); background: color-mix(in srgb, var(--success, #15803d) 7%, var(--card)); }
 .ghcn-callout:where([data-variant="tip"]) .ghcn-callout__icon-wrap { color: var(--success, #15803d); }
 .ghcn-callout:where([data-variant="warning"]) { border-inline-start-color: #d97706; background: color-mix(in srgb, #d97706 8%, var(--card)); }
@@ -154,7 +154,7 @@ const tabs = uiComponent({
 .ghcn-tabs:where([data-variant="boxed"]) .ghcn-tabs__list { display: inline-flex; border-bottom: 0; padding: 4px; border: 1px solid var(--border); border-radius: ${token('control-radius')}; background: var(--secondary); }
 .ghcn-tabs__trigger { position: relative; padding: 9px 14px; border: 1px solid transparent; border-bottom: 2px solid transparent; margin-bottom: -1px; background: transparent; color: var(--muted-foreground); font: inherit; font-size: ${token('text-small')}; font-weight: 600; cursor: pointer; transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease; }
 .ghcn-tabs__trigger:hover { color: var(--foreground); }
-.ghcn-tabs__trigger[aria-selected="true"] { color: var(--foreground); border-bottom-color: var(--primary); }
+.ghcn-tabs__trigger[aria-selected="true"] { color: var(--foreground); border-bottom-color: var(--ghcn-mark, var(--primary)); }
 .ghcn-tabs:where([data-variant="pills"]) .ghcn-tabs__trigger { margin-bottom: 0; padding: 6px 13px; border-radius: 9999px; border: 1px solid transparent; }
 .ghcn-tabs:where([data-variant="pills"]) .ghcn-tabs__trigger[aria-selected="true"] { background: var(--primary); color: var(--primary-foreground); border-color: transparent; }
 .ghcn-tabs:where([data-variant="boxed"]) .ghcn-tabs__trigger { margin-bottom: 0; padding: 6px 13px; border-radius: calc(${token('control-radius')} - 2px); border: 1px solid transparent; }
@@ -275,7 +275,7 @@ const dropdownScript = `/* ghostcn dropdown: closes native <details> menus on Es
   document.documentElement.dataset.ghcnDropdownInit = 'true';
   document.addEventListener('click', event => {
     document.querySelectorAll('details[data-ghcn-dropdown][open]').forEach(menu => {
-      if (!menu.contains(event.target)) menu.open = false;
+      if (!menu.contains(event.target) || event.target.closest('a[href]')) menu.open = false;
     });
   });
   document.addEventListener('keydown', event => {

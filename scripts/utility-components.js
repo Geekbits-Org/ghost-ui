@@ -28,7 +28,7 @@ const toggleSwitch = utilComponent({
   name: 'switch',
   type: 'components:ui',
   description: 'Accessible zero-JS native toggle switch (role="switch") with default and selectable card styles.',
-  markup: `<label class="ghcn-ui-switch" data-variant="${choice('variant', ['default', 'card'])}" data-size="${choice('size', sizes)}">
+  markup: `<label class="ghcn-ui-switch"{{#if saveKey}} data-label-saving="{{t "Saving…"}}" data-label-saved="{{t "Saved"}}" data-label-error="{{t "Could not save. Toggle to retry."}}"{{/if}} data-variant="${choice('variant', ['default', 'card'])}" data-size="${choice('size', sizes)}">
   <span class="ghcn-ui-switch__copy">
     {{#if saveKey}}<small role="status" data-ghcn-save-status></small>{{/if}}
     <span class="ghcn-ui-switch__label">{{#if label}}{{label}}{{else}}Weekly digest email{{/if}}</span>
@@ -38,7 +38,7 @@ const toggleSwitch = utilComponent({
     <input
       class="ghcn-ui-switch__input"
       type="checkbox"
-      role="switch"{{#if saveKey}} data-ghcn-save="{{saveKey}}"{{/if}}
+      role="switch"{{#if saveKey}} data-ghcn-save="{{saveKey}}"{{else if storageKey}} data-ghcn-storage="{{storageKey}}"{{/if}}
       {{#if name}}name="{{name}}"{{/if}}
       {{#if value}}value="{{value}}"{{/if}}
       {{#if checked}}checked{{/if}}
@@ -80,6 +80,7 @@ const toggleSwitch = utilComponent({
     size: { description: 'Switch scale: sm, default, or lg.', options: sizes, default: 'default' },
     label: { description: 'Primary switch label.', default: 'Weekly digest email' },
     description: { description: 'Optional muted helper text below the label.' },
+    storageKey: { description: 'Optional device-only preference key. Use saveKey instead for account-backed actions.' },
     name: { description: 'Optional native form input name.' },
     value: { description: 'Optional form value.' },
     checked: { description: 'Boolean. Checked state.' },
@@ -246,8 +247,8 @@ ${[1,2,3,4].map(i => `  {{#if item${i}Title}}
 .ghcn-timeline__dot { position: absolute; left: -24px; top: 6px; width: 12px; height: 12px; border-radius: 9999px; border: 2px solid var(--primary); background: var(--background); box-shadow: 0 0 0 4px var(--background); }
 .ghcn-timeline__item:first-child .ghcn-timeline__dot { background: var(--primary); }
 .ghcn-timeline__content { display: grid; gap: 4px; }
-.ghcn-timeline__date { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--primary); }
-.ghcn-timeline__title { ${cardTitle} margin: 0; font-size: 16.5px; }
+.ghcn-timeline__date { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ghcn-link, var(--primary)); }
+.ghcn-timeline__title { ${cardTitle} margin: 0; }
 .ghcn-timeline__body { margin: 2px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted-foreground); }
 .ghcn-timeline:where([data-variant="compact"]) { gap: 14px; }
 .ghcn-timeline:where([data-variant="compact"]) .ghcn-timeline__body { font-size: 13.5px; }
@@ -361,7 +362,7 @@ const errorCard = utilComponent({
 .ghcn-error-card *, .ghcn-error-card *::before, .ghcn-error-card *::after { box-sizing: border-box; }
 .ghcn-error-card:where([data-variant="minimal"]) { background: transparent; border: 0; box-shadow: none; }
 .ghcn-error-card:where([data-variant="bordered"]) { background: transparent; border-style: dashed; box-shadow: none; }
-.ghcn-error-card__code { margin: 0; font-size: clamp(44px, 7vw, 68px); font-weight: 800; line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; color: var(--primary); }
+.ghcn-error-card__code { margin: 0; font-size: clamp(44px, 7vw, 68px); font-weight: 800; line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; color: var(--ghcn-link, var(--primary)); }
 .ghcn-error-card__title { ${sectionTitle} margin: 4px 0 0; }
 .ghcn-error-card__desc { margin: 0; max-width: 44ch; color: var(--muted-foreground); font-size: 15px; line-height: 1.6; }
 .ghcn-error-card__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; }
@@ -457,7 +458,7 @@ const mobileDock = utilComponent({
 .ghcn-mobile-dock__item { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 46px; padding: 4px 6px; border: 0; border-radius: ${token('control-radius')}; background: transparent; color: var(--muted-foreground); font: inherit; font-size: 11px; font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer; transition: color 150ms ease, background-color 150ms ease; }
 .ghcn-mobile-dock:where([data-variant="floating"]) .ghcn-mobile-dock__item { border-radius: 9999px; }
 .ghcn-mobile-dock__item:hover { color: var(--foreground); background: var(--secondary); }
-.ghcn-mobile-dock__item--accent { color: var(--primary); }
+.ghcn-mobile-dock__item--accent { color: var(--ghcn-link, var(--primary)); }
 ${focusWithin('.ghcn-mobile-dock')}`,
   slots: {
     class: ['ghcn-mobile-dock'],

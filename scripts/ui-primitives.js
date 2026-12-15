@@ -19,7 +19,7 @@ ${selector}, ${selector} * { box-sizing: border-box; }
 ${selector}:where([data-size="sm"]) { font-size: 14px; }
 ${selector}:where([data-size="lg"]) { font-size: 18px; }
 ${focusWithin(selector)}`;
-const control = `min-height: ${token('control-height')}; padding: ${token('control-padding')}; border-radius: ${token('control-radius')}; font-size: ${token('text-small')}; line-height: 1.25;`;
+const control = `min-height: ${token('control-height')}; padding: ${token('control-padding')}; font-size: ${token('text-small')}; line-height: 1.25;`;
 const controlSizes = selector => `${selector}:where([data-size="sm"]) { min-height: 34px; padding: 5px 11px; font-size: 13px; }
 ${selector}:where([data-size="lg"]) { min-height: 46px; padding: 10px 17px; font-size: 16px; }`;
 
@@ -44,7 +44,7 @@ const button = primitive('button', 'A native button or link with variants, sizes
 {{else}}
 <button class="ghcn-ui-button" ${buttonAttributes} {{#if pendingText}}data-pending{{/if}} type="${choice('type', ['button', 'submit', 'reset'], 'button')}" {{#if disabled}}disabled{{/if}}>{{#if pendingText}}<span>{{#if text}}{{text}}{{else}}Button{{/if}}</span><span>{{pendingText}}</span>{{else}}{{#if text}}{{text}}{{else}}Button{{/if}}{{/if}}</button>
 {{/if}}`, `${base('.ghcn-ui-button')}
-.ghcn-ui-button { ${control} display: inline-flex; align-items: center; justify-content: center; gap: ${token('control-gap')}; border: 1px solid transparent; background: var(--primary); color: var(--primary-foreground); font-weight: 600; text-decoration: none; cursor: pointer; transition: opacity 150ms ease, background-color 150ms ease, border-color 150ms ease; }
+.ghcn-ui-button { ${control} border-radius: ${token('radius-button')}; display: inline-flex; align-items: center; justify-content: center; gap: ${token('control-gap')}; border: 1px solid transparent; background: var(--primary); color: var(--primary-foreground); font-weight: 600; text-decoration: none; cursor: pointer; transition: opacity 150ms ease, background-color 150ms ease, border-color 150ms ease; }
 .ghcn-ui-button:hover { opacity: .9; }
 ${controlSizes('.ghcn-ui-button')}
 .ghcn-ui-button:where([data-variant="secondary"]) { background: var(--secondary); color: var(--secondary-foreground); }
@@ -52,7 +52,7 @@ ${controlSizes('.ghcn-ui-button')}
 .ghcn-ui-button:where([data-variant="outline"]):hover { background: var(--muted); opacity: 1; }
 .ghcn-ui-button:where([data-variant="ghost"]), .ghcn-ui-button:where([data-variant="link"]) { background: transparent; color: var(--foreground); }
 .ghcn-ui-button:where([data-variant="ghost"]):hover { background: var(--muted); opacity: 1; }
-.ghcn-ui-button:where([data-variant="link"]) { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.ghcn-ui-button:where([data-variant="link"]) { color: var(--ghcn-link, var(--primary)); text-decoration: underline; text-underline-offset: 3px; }
 .ghcn-ui-button:where([data-variant="destructive"]) { background: var(--destructive); color: var(--destructive-foreground); }
 .ghcn-ui-button:disabled, .ghcn-ui-button[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .ghcn-ui-button { transition: none; } }
@@ -103,7 +103,7 @@ const input = primitive('input', 'An accessible labeled native input, with optio
 </div>`, `${base('.ghcn-ui-field')}
 .ghcn-ui-field { width: 100%; }
 .ghcn-ui-field__label { display: grid; gap: .375em; font-weight: 500; }
-.ghcn-ui-field__input { ${control} width: 100%; min-width: 0; border: 1px solid var(--input); background: var(--background); color: var(--foreground); font-family: inherit; transition: border-color 150ms ease, background-color 150ms ease; }
+.ghcn-ui-field__input { ${control} border-radius: ${token('radius-field')}; width: 100%; min-width: 0; border: 1px solid var(--input); background: var(--background); color: var(--foreground); font-family: inherit; transition: border-color 150ms ease, background-color 150ms ease; }
 :where(.ghcn-ui-field[data-size="sm"]) .ghcn-ui-field__input { min-height: 34px; padding: 5px 11px; font-size: 13px; }
 :where(.ghcn-ui-field[data-size="lg"]) .ghcn-ui-field__input { min-height: 46px; padding: 10px 17px; font-size: 16px; }
 :where(.ghcn-ui-field[data-variant="filled"]) .ghcn-ui-field__input { background: var(--muted); }

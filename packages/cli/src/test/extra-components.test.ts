@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'fs';
 import path from 'path';
 import os from 'os';
-import { getComponent, getRegistryIndex } from '../utils/registry';
+import { componentPartials, getComponent, getRegistryIndex } from '../utils/registry';
 import { installComponent } from '../utils/component-installer';
 import { buildGhostcnConfig, initializeThemeProject } from '../utils/theme-project';
 import { renderPreviewTemplate, demoPost } from '../utils/preview-renderer';
@@ -28,7 +28,7 @@ async function loadPartials(names: readonly string[]) {
   for (const name of names) {
     const manifest = (await getComponent(name))!;
     assert.ok(manifest, `Expected manifest for ${name}`);
-    partials[`components/${name}`] = manifest.files.find(file => file.type === 'partial')!.content;
+    Object.assign(partials, componentPartials(manifest));
   }
   return partials;
 }

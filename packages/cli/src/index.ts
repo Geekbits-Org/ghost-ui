@@ -22,6 +22,7 @@ function main() {
     .description('Create a complete Ghost theme with ghostcn components')
     .argument('[theme-name]', 'Directory and package name for the new theme')
     .option('-y, --yes', 'Skip prompts and use recommended defaults')
+    .option('--directories', 'Include templates for Topics, Authors and Membership pages')
     .option('--skip-install', 'Generate the theme without installing dependencies')
     .action(create);
 

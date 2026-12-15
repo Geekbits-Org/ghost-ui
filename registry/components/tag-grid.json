@@ -25,6 +25,9 @@
     },
     "showCount": {
       "description": "show Count"
+    },
+    "useProvided": {
+      "description": "Render the caller’s tags collection, including an empty result, without a second Ghost query. Supply already filtered and ordered records."
     }
   },
   "files": [
@@ -32,13 +35,19 @@
       "name": "tag-grid.hbs",
       "type": "partial",
       "target": "partials/components/tag-grid.hbs",
-      "content": "{{!-- Styling parameters: class, titleClass, gridClass, cardClass, cardTitleClass, descriptionClass, buttonClass --}}\n{{#with this as |ghostcnStyles|}}\n{{#get \"tags\" filter=\"visibility:public\" limit=\"100\" include=\"count.posts\"}}\n{{#if tags}}<section class=\"ghcn-tag-grid{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" aria-label=\"Topics\">\n  {{#if ghostcnStyles.heading}}<h2 class=\"ghcn-tag-grid__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}\">{{ghostcnStyles.heading}}</h2>{{/if}}\n  <div class=\"ghcn-tag-grid__grid{{#if ghostcnStyles.gridClass}} {{ghostcnStyles.gridClass}}{{/if}}\">{{#foreach tags visibility=\"public\"}}\n    {{#> \"components/card\" heading=name description=description class=ghostcnStyles.cardClass titleClass=ghostcnStyles.cardTitleClass descriptionClass=ghostcnStyles.descriptionClass variant=ghostcnStyles.cardVariant}}\n      {{#if ghostcnStyles.showCount}}{{#if count}}<p>{{plural count.posts empty=\"No stories\" singular=\"1 story\" plural=\"% stories\"}}</p>{{/if}}{{/if}}\n      {{> \"components/button\" href=url text=\"Explore topic\" ariaLabel=name variant=\"outline\" size=\"sm\" class=ghostcnStyles.buttonClass}}\n    {{/components/card}}\n  {{/foreach}}</div>\n</section>{{else}}{{#if ghostcnStyles.emptyText}}<section class=\"ghcn-tag-grid{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\"><p class=\"ghcn-tag-grid__empty\">{{ghostcnStyles.emptyText}}</p></section>{{/if}}{{/if}}\n{{/get}}\n{{/with}}"
+      "content": "{{!-- Styling parameters: class, titleClass, gridClass, cardClass, cardTitleClass, descriptionClass, buttonClass --}}\n{{#with this as |ghostcnStyles|}}\n{{#if ghostcnStyles.useProvided}}{{> \"components/tag-grid-items\" this ghcnInput=ghostcnStyles}}{{else}}{{#get \"tags\" filter=\"visibility:public\" limit=\"100\" include=\"count.posts\"}}{{> \"components/tag-grid-items\" this ghcnInput=ghostcnStyles}}{{/get}}{{/if}}\n{{/with}}"
     },
     {
       "name": "tag-grid.css",
       "type": "style",
       "target": "assets/css/components/tag-grid.css",
-      "content": ".ghcn-tag-grid { box-sizing: border-box; min-width: 0; margin-block: var(--ghcn-section-space, clamp(24px, 4vw, 48px)); font-family: inherit; font-size: var(--ghcn-text-body, 16px); line-height: 1.5; color: var(--foreground); width: min(100% - 32px, 1152px); margin-inline: auto; }\n.ghcn-tag-grid__title { font-size: var(--ghcn-title-section, clamp(24px, 3vw, 32px)); font-weight: 700; line-height: 1.18; letter-spacing: -.035em; text-wrap: balance; margin: 0 0 var(--ghcn-section-gap, 20px); }\n.ghcn-tag-grid__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--ghcn-grid-gap, 16px); }\n.ghcn-tag-grid__grid > * { min-width: 0; }\n.ghcn-tag-grid__empty { color: var(--muted-foreground); }\n:where(.ghcn-tag-grid__grid) > .ghcn-ui-card { display: flex; flex-direction: column; }\n:where(.ghcn-tag-grid__grid) .ghcn-ui-card__content { margin-top: auto; }\n.ghcn-tag-grid { min-inline-size: 0; overflow-wrap: break-word; }"
+      "content": ".ghcn-tag-grid { box-sizing: border-box; min-width: 0; margin-block: var(--ghcn-section-space, clamp(24px, 4vw, 48px)); font-family: var(--ghcn-font-ui, inherit); font-size: var(--ghcn-text-body, 16px); line-height: var(--ghcn-leading-body, 1.5); color: var(--foreground); width: min(100% - 32px, var(--ghcn-container-width, 1152px)); margin-inline: auto; }\n.ghcn-tag-grid__title { font-size: var(--ghcn-title-section, clamp(24px, 3vw, 32px)); font-weight: var(--ghcn-weight-bold, 700); font-family: var(--ghcn-font-section, var(--ghcn-font-heading, var(--gh-font-heading, inherit))); line-height: var(--ghcn-leading-section, 1.18); letter-spacing: var(--ghcn-tracking-section, -.025em); text-wrap: balance; margin: 0 0 var(--ghcn-section-gap, 20px); }\n.ghcn-tag-grid__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--ghcn-grid-gap, 16px); }\n.ghcn-tag-grid__grid > * { min-width: 0; }\n.ghcn-tag-grid__empty { color: var(--muted-foreground); }\n:where(.ghcn-tag-grid__grid) > .ghcn-ui-card { display: flex; flex-direction: column; }\n:where(.ghcn-tag-grid__grid) .ghcn-ui-card__content { margin-top: auto; }\n.ghcn-tag-grid { min-inline-size: 0; overflow-wrap: break-word; }"
+    },
+    {
+      "name": "tag-grid-items.hbs",
+      "target": "partials/components/tag-grid-items.hbs",
+      "type": "partial",
+      "content": "{{#with ghcnInput as |ghostcnStyles|}}{{#with ../this}}\n{{#if tags}}<section class=\"ghcn-tag-grid{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\" aria-label=\"{{t \"Topics\"}}\">\n  {{#if ghostcnStyles.heading}}<h2 class=\"ghcn-tag-grid__title{{#if ghostcnStyles.titleClass}} {{ghostcnStyles.titleClass}}{{/if}}\">{{ghostcnStyles.heading}}</h2>{{/if}}\n  <div class=\"ghcn-tag-grid__grid{{#if ghostcnStyles.gridClass}} {{ghostcnStyles.gridClass}}{{/if}}\">{{#foreach tags visibility=\"public\"}}\n    {{#> \"components/card\" heading=name description=description class=ghostcnStyles.cardClass titleClass=ghostcnStyles.cardTitleClass descriptionClass=ghostcnStyles.descriptionClass variant=ghostcnStyles.cardVariant}}\n      {{#if ghostcnStyles.showCount}}{{#if count}}<p>{{plural count.posts empty=\"No stories\" singular=\"1 story\" plural=\"% stories\"}}</p>{{/if}}{{/if}}\n      {{> \"components/button\" id=\"\" href=url text=\"Explore topic\" ariaLabel=name variant=\"outline\" size=\"sm\" class=ghostcnStyles.buttonClass}}\n    {{/components/card}}\n  {{/foreach}}</div>\n</section>{{else}}{{#if ghostcnStyles.emptyText}}<section class=\"ghcn-tag-grid{{#if ghostcnStyles.class}} {{ghostcnStyles.class}}{{/if}}\"><p class=\"ghcn-tag-grid__empty\">{{ghostcnStyles.emptyText}}</p></section>{{/if}}{{/if}}\n{{/with}}{{/with}}"
     }
   ],
   "styleSlots": {

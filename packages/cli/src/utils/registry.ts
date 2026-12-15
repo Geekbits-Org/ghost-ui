@@ -174,3 +174,10 @@ export async function getComponent(componentName: string): Promise<ComponentMani
 
   return null;
 }
+
+// Register every template shipped by a component, including collection layouts.
+export function componentPartials(manifest: ComponentManifest): Record<string, string> {
+  return Object.fromEntries(manifest.files
+    .filter(file => file.type === 'partial')
+    .map(file => ['components/' + file.name.replace(/\.hbs$/, ''), file.content]));
+}

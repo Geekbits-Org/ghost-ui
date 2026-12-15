@@ -22,18 +22,18 @@ const siteHeader = {
             {{/if}}
         </a>
 
-        <nav class="ghcn-header__nav" aria-label="Primary navigation">{{navigation}}</nav>
+        <nav class="ghcn-header__nav" aria-label="{{t "Primary navigation"}}">{{navigation}}</nav>
 
         <div class="ghcn-header__actions">
-            {{search}}
+            {{#> @partial-block mobile=false}}{{search}}{{/@partial-block}}
             {{#if @site.members_enabled}}
             {{#if @member}}
-                <a class="ghcn-button ghcn-button--outline" href="#/portal/account" data-portal="account">Account</a>
+                <a class="ghcn-button ghcn-button--outline" href="#/portal/account" data-portal="account">{{t "Account"}}</a>
             {{else}}
-                <a class="ghcn-header__signin" href="#/portal/signin" data-portal="signin">Sign in</a>
+                <a class="ghcn-header__signin" href="#/portal/signin" data-portal="signin">{{t "Sign in"}}</a>
                 {{#unless @site.members_invite_only}}
                 {{#if @site.allow_self_signup}}
-                <a class="ghcn-button" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                <a class="ghcn-button" href="#/portal/signup" data-portal="signup">{{t "Subscribe"}}</a>
                 {{/if}}
                 {{/unless}}
             {{/if}}
@@ -41,21 +41,21 @@ const siteHeader = {
         </div>
 
         <details class="ghcn-header__mobile">
-            <summary class="ghcn-icon-button ghcn-button--outline" aria-label="Menu">
+            <summary class="ghcn-icon-button ghcn-button--outline" aria-label="{{t "Menu"}}">
                 <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             </summary>
             <div class="ghcn-header__panel">
-                <nav class="ghcn-header__mobile-nav" aria-label="Mobile navigation">{{navigation}}</nav>
+                <nav class="ghcn-header__mobile-nav" aria-label="{{t "Mobile navigation"}}">{{navigation}}</nav>
                 <div class="ghcn-header__mobile-actions">
-                    {{search}}
+                    {{#> @partial-block mobile=true}}{{search}}{{/@partial-block}}
                     {{#if @site.members_enabled}}
                     {{#if @member}}
-                        <a class="ghcn-button ghcn-button--outline" href="#/portal/account" data-portal="account">Account</a>
+                        <a class="ghcn-button ghcn-button--outline" href="#/portal/account" data-portal="account">{{t "Account"}}</a>
                     {{else}}
-                        <a class="ghcn-button ghcn-button--outline" href="#/portal/signin" data-portal="signin">Sign in</a>
+                        <a class="ghcn-button ghcn-button--outline" href="#/portal/signin" data-portal="signin">{{t "Sign in"}}</a>
                         {{#unless @site.members_invite_only}}
                         {{#if @site.allow_self_signup}}
-                        <a class="ghcn-button" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                        <a class="ghcn-button" href="#/portal/signup" data-portal="signup">{{t "Subscribe"}}</a>
                         {{/if}}
                         {{/unless}}
                     {{/if}}
@@ -79,7 +79,7 @@ const siteHeader = {
 .ghcn-header__nav { min-width: 0; flex: 1; }
 .ghcn-header .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
 .ghcn-header .nav a, .ghcn-header__signin { color: var(--muted-foreground); font-size: 0.875rem; font-weight: 600; text-decoration: none; }
-.ghcn-header .nav a:hover, .ghcn-header .nav-current a, .ghcn-header__signin:hover { color: var(--foreground); }
+.ghcn-header .nav a:hover, .ghcn-header .nav-current a, .ghcn-header__signin:hover { color: var(--ghcn-link, var(--foreground)); }
 .ghcn-header__actions { display: flex; align-items: center; gap: 0.75rem; }
 .ghcn-header .gh-search-icon:focus-visible { border-radius: var(--radius); box-shadow: 0 0 0 2px var(--ring); }
 .ghcn-header__mobile { display: none; margin-left: auto; }
@@ -160,9 +160,9 @@ const featuredPosts = {
       content: `{{!-- Component: Featured Posts | Usage: {{> "components/featured-posts"}} --}}
 {{#get "posts" filter="featured:true" limit="3" include="authors,tags"}}
 {{#if posts}}
-<section class="ghcn-featured ghcn-container" aria-label="Featured posts">
+<section class="ghcn-featured ghcn-container" aria-label="{{t "Featured posts"}}">
     <div class="ghcn-featured__heading">
-        <div><span class="ghcn-badge">Featured</span><h2 class="ghcn-featured__title">Editor’s picks</h2></div>
+        <div><span class="ghcn-badge">Featured</span><h2 class="ghcn-featured__title">{{t "Editor’s picks"}}</h2></div>
         {{#if ghostcnStyles.archiveHref}}<a href="{{ghostcnStyles.archiveHref}}">View all posts <span aria-hidden="true">&rarr;</span></a>{{/if}}
     </div>
     <div class="ghcn-featured__grid">
@@ -228,16 +228,16 @@ const pagination = {
     {
       name: 'pagination.hbs', type: 'partial', target: 'partials/pagination.hbs', placement: 'theme',
       content: `{{#if prev}}
-<nav class="ghcn-pagination" aria-label="Pagination">
-    <div class="ghcn-pagination__side"><a class="ghcn-button ghcn-button--outline" href="{{page_url prev}}" rel="prev" aria-label="Newer stories"><span aria-hidden="true">&larr;</span> Newer</a></div>
+<nav class="ghcn-pagination" aria-label="{{t "Pagination"}}">
+    <div class="ghcn-pagination__side"><a class="ghcn-button ghcn-button--outline" href="{{page_url prev}}" rel="prev" aria-label="{{t "Newer stories"}}"><span aria-hidden="true">&larr;</span> Newer</a></div>
     <span class="ghcn-pagination__status">Page <strong>{{page}}</strong> of <strong>{{pages}}</strong></span>
-    <div class="ghcn-pagination__side ghcn-pagination__side--end">{{#if next}}<a class="ghcn-button ghcn-button--outline" href="{{page_url next}}" rel="next" aria-label="Older stories">Older <span aria-hidden="true">&rarr;</span></a>{{/if}}</div>
+    <div class="ghcn-pagination__side ghcn-pagination__side--end">{{#if next}}<a class="ghcn-button ghcn-button--outline" href="{{page_url next}}" rel="next" aria-label="{{t "Older stories"}}">Older <span aria-hidden="true">&rarr;</span></a>{{/if}}</div>
 </nav>
 {{else}}{{#if next}}
-<nav class="ghcn-pagination" aria-label="Pagination">
+<nav class="ghcn-pagination" aria-label="{{t "Pagination"}}">
     <div class="ghcn-pagination__side"></div>
     <span class="ghcn-pagination__status">Page <strong>{{page}}</strong> of <strong>{{pages}}</strong></span>
-    <div class="ghcn-pagination__side ghcn-pagination__side--end"><a class="ghcn-button ghcn-button--outline" href="{{page_url next}}" rel="next" aria-label="Older stories">Older <span aria-hidden="true">&rarr;</span></a></div>
+    <div class="ghcn-pagination__side ghcn-pagination__side--end"><a class="ghcn-button ghcn-button--outline" href="{{page_url next}}" rel="next" aria-label="{{t "Older stories"}}">Older <span aria-hidden="true">&rarr;</span></a></div>
 </nav>
 {{/if}}{{/if}}`
     },
@@ -269,7 +269,7 @@ const postHeader = {
     {{#if primary_tag}}<a class="ghcn-badge" href="{{primary_tag.url}}">{{primary_tag.name}}</a>{{/if}}
     <h1 class="ghcn-post-header__title">{{title}}</h1>
     {{#if custom_excerpt}}<p class="ghcn-post-header__excerpt">{{custom_excerpt}}</p>{{/if}}
-    <div class="ghcn-post-header__meta">
+    {{#unless hideMeta}}{{#> @partial-block}}<div class="ghcn-post-header__meta">
         {{#primary_author}}
             <a class="ghcn-post-header__author" href="{{url}}">
                 {{#if profile_image}}<img class="ghcn-avatar" src="{{img_url profile_image size="xs"}}" alt="" />{{/if}}
@@ -280,11 +280,10 @@ const postHeader = {
         <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMM YYYY"}}</time>
         <span aria-hidden="true">&bull;</span>
         <span>{{reading_time}}</span>
-    </div>
+    </div>{{/@partial-block}}{{/unless}}
     {{#if feature_image}}
-        <figure class="ghcn-post-header__media">
-            <img class="ghcn-post-header__image" srcset="{{img_url feature_image size="s"}} 400w, {{img_url feature_image size="m"}} 750w, {{img_url feature_image size="l"}} 1200w, {{img_url feature_image size="xl"}} 2000w" sizes="(min-width: 1200px) 1120px, 92vw" src="{{img_url feature_image size="xl"}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" />
-            {{#if feature_image_caption}}<figcaption>{{feature_image_caption}}{{#if credit}} · {{credit}}{{/if}}</figcaption>{{else if credit}}<figcaption>{{credit}}</figcaption>{{/if}}
+        <figure class="ghcn-post-header__media"{{#if naturalImage}} data-natural{{/if}}>
+            <img fetchpriority="high" class="ghcn-post-header__image" srcset="{{img_url feature_image size="s"}} 400w, {{img_url feature_image size="m"}} 750w, {{img_url feature_image size="l"}} 1200w, {{img_url feature_image size="xl"}} 2000w" sizes="{{#if imageSizes}}{{imageSizes}}{{else}}(min-width: 1100px) 1040px, 94vw{{/if}}" src="{{img_url feature_image size="xl"}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" />
             {{#if feature_image_caption}}<figcaption>{{feature_image_caption}}{{#if credit}} · {{credit}}{{/if}}</figcaption>{{else if credit}}<figcaption>{{credit}}</figcaption>{{/if}}
         </figure>
     {{/if}}
@@ -293,16 +292,17 @@ const postHeader = {
     {
       name: 'post-header.css', type: 'style', target: 'assets/css/components/post-header.css',
       content: `/* ghostcn: Post Header */
-.ghcn-post-header { ${section} width: min(100% - 32px, 1040px); margin: 20px auto 36px; text-align: center; }
+.ghcn-post-header { ${section} width: min(100% - 32px, var(--ghcn-container-width, 1040px)); margin-inline: auto; text-align: center; }
 .ghcn-post-header *, .ghcn-post-header *::before, .ghcn-post-header *::after { box-sizing: border-box; }
-.ghcn-post-header__title { ${displayTitle} font-size: clamp(32px, 4.6vw, 52px); max-width: 22ch; margin: 14px auto 14px; }
-.ghcn-post-header__excerpt { max-width: 58ch; margin: 0 auto 20px; color: var(--muted-foreground); font-size: clamp(17px, 2vw, 20px); line-height: 1.55; }
+.ghcn-post-header__title { ${displayTitle} max-width: 22ch; margin: 14px auto 14px; }
+.ghcn-post-header__excerpt { max-width: 58ch; margin: 0 auto 20px; color: var(--muted-foreground); font-family: var(--ghcn-font-prose, var(--gh-font-body, inherit)); font-size: ${token('text-deck')}; line-height: ${token('leading-body')}; }
 .ghcn-post-header__meta, .ghcn-post-header__author { display: flex; align-items: center; justify-content: center; gap: 10px; }
 .ghcn-post-header__meta { flex-wrap: wrap; color: var(--muted-foreground); font-size: 13.5px; }
 .ghcn-post-header__author { color: var(--foreground); font-weight: 600; text-decoration: none; }
 .ghcn-post-header__author .ghcn-avatar { width: 32px; height: 32px; border-radius: 9999px; object-fit: cover; }
 .ghcn-post-header__media { margin: 32px auto 0; max-width: 1040px; }
 .ghcn-post-header__image { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 580px; border-radius: calc(${token('panel-radius')} + 6px); border: 1px solid color-mix(in srgb, var(--border) 70%, transparent); object-fit: cover; }
+.ghcn-post-header__media[data-natural] .ghcn-post-header__image { height: auto; max-height: none; aspect-ratio: auto; object-fit: contain; }
 .ghcn-post-header__media figcaption { margin-top: 12px; color: var(--muted-foreground); font-size: 13px; }
 `
     }
@@ -333,10 +333,10 @@ const memberCta = {
             <span class="ghcn-badge">Join the publication</span>
             <h2 class="ghcn-member-cta__title">Enjoying this story?</h2>
             <p class="ghcn-member-cta__description">Subscribe for new posts and member updates delivered directly to your inbox.</p>
-            <div class="ghcn-member-cta__actions"><a class="ghcn-button" href="#/portal/signup" data-portal="signup">Subscribe</a><a class="ghcn-button ghcn-button--ghost" href="#/portal/signin" data-portal="signin">Sign in</a></div>
+            <div class="ghcn-member-cta__actions"><a class="ghcn-button" href="#/portal/signup" data-portal="signup">{{t "Subscribe"}}</a><a class="ghcn-button ghcn-button--ghost" href="#/portal/signin" data-portal="signin">{{t "Sign in"}}</a></div>
             {{else}}
             <h2 class="ghcn-member-cta__title">Already a member?</h2>
-            <a class="ghcn-button ghcn-button--outline" href="#/portal/signin" data-portal="signin">Sign in</a>
+            <a class="ghcn-button ghcn-button--outline" href="#/portal/signin" data-portal="signin">{{t "Sign in"}}</a>
             {{/if}}
         {{/if}}
     {{else}}
@@ -364,7 +364,7 @@ const memberCta = {
             <span class="ghcn-badge">Members only</span>
             <h2 class="ghcn-member-cta__title">Continue reading with a membership</h2>
             <p class="ghcn-member-cta__description">This post requires a membership with access. Already a member? Sign in to continue.</p>
-            <div class="ghcn-member-cta__actions">{{#if @site.allow_self_signup}}<a class="ghcn-button" href="#/portal/signup" data-portal="signup">View memberships</a>{{/if}}<a class="ghcn-button ghcn-button--outline" href="#/portal/signin" data-portal="signin">Sign in</a></div>
+            <div class="ghcn-member-cta__actions">{{#if @site.allow_self_signup}}<a class="ghcn-button" href="#/portal/signup" data-portal="signup">View memberships</a>{{/if}}<a class="ghcn-button ghcn-button--outline" href="#/portal/signin" data-portal="signin">{{t "Sign in"}}</a></div>
         {{/if}}
     {{/if}}
 </aside>

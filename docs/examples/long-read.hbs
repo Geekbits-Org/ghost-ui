@@ -4,10 +4,10 @@
     {{#if access}}
         {{> "components/reading-progress"}}
         {{> "components/reader-controls"}}
-        {{> "components/table-of-contents"}}
+        {{> "components/table-of-contents" minHeadings=3 minWords=300 collapsible=true}}
     {{/if}}
     <article class="ghcn-article {{post_class}}">
-        <div class="ghcn-article-content">{{content}}</div>
+        {{#> "components/koenig-cards" class="ghcn-article-content" variant="editorial"}}{{content}}{{/components/koenig-cards}}
     </article>
     {{#if access}}
         {{> "components/code-copy"}}

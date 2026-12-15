@@ -6,6 +6,10 @@ Copy Ghost-native Handlebars components and styles into a theme you own. Use Tai
 
 ## Start a new theme
 
+Use `npx ghostcn@latest create my-theme --directories` to include starter templates for Topics, Authors, and Membership. Publish those pages in Ghost and add their URLs to navigation. Existing themes can adopt the page templates separately.
+
+Ghost Admin supplies the default colors and fonts. Secondary accent defaults to Follow primary. Choose a secondary preset for editorial links and labels. Explicit CLI palettes apply to all theme buttons, including signup. For separate membership colors, override `--ghcn-membership-accent` in the theme stylesheet. Ghost controls Portal and comments independently.
+
 ```sh
 npx ghostcn@latest create my-theme
 cd my-theme

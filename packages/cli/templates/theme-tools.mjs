@@ -271,7 +271,16 @@ export function bundleThemeAssets(themeRoot) {
     const deferredJs = jsFiles.filter(rel => !rel.toLowerCase().endsWith('/theme-toggle.js'));
     let jsBundle = null;
     if (deferredJs.length) {
-        const jsParts = deferredJs.map(rel => `/* ${rel} */\n${fs.readFileSync(inside(root, rel), 'utf8').trim()}`);
+        // A shared behavior is copied under each of its components' names.
+        // Keep distinct local edits even when two files used to be identical.
+        const seen = new Set();
+        const jsParts = [];
+        for (const rel of deferredJs) {
+            const body = fs.readFileSync(inside(root, rel), 'utf8').trim();
+            if (seen.has(body)) continue;
+            seen.add(body);
+            jsParts.push('/* ' + rel + ' */\n' + body);
+        }
         jsBundle = inside(root, 'assets/built/ghostcn.bundle.js');
         fs.writeFileSync(jsBundle, jsParts.join(';\n\n') + '\n', 'utf8');
     }

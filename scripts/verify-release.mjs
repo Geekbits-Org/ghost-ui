@@ -126,6 +126,8 @@ function render(style, state, scheme, host, formState, styling) {
     for (const component of components) {
         const file = component === 'pagination' ? 'partials/pagination.hbs' : `partials/components/${component}.hbs`;
         hbs.registerPartial(`components/${component}`, fs.readFileSync(path.join(root, file), 'utf8'));
+        const items = path.join(root, 'partials/components', component + '-items.hbs');
+        if (fs.existsSync(items)) hbs.registerPartial('components/' + component + '-items', fs.readFileSync(items, 'utf8'));
         if (component === 'pagination') hbs.registerPartial('pagination', fs.readFileSync(path.join(root, file), 'utf8'));
     }
     const site = { title: 'Ghostcn Journal', url: '/', description: 'Built with components you own.', members_enabled: state !== 'disabled', members_invite_only: state === 'invite', allow_self_signup: !['disabled', 'invite', 'restricted'].includes(state), paid_members_enabled: !['disabled', 'free-only'].includes(state), locale: 'en' };

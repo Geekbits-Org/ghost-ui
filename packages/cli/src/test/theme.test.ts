@@ -20,7 +20,7 @@ describe('ghostcn Theming System', () => {
       assert.ok(css.includes('.auto-color {'));
       assert.ok(css.includes('--background: #ffffff;'));
       assert.ok(css.includes('--foreground: #09090b;'));
-      assert.ok(css.includes('--primary: var(--ghost-accent-color, #18181b);'));
+      assert.ok(css.includes('--primary: var(--ghost-accent-color, #385bc6);'));
       assert.ok(css.includes('--radius: 0.5rem;'));
       assert.ok(css.includes('--ghost-card-bg: var(--card);'));
       assert.ok(css.includes('.bg-card { background-color: var(--card); }'));
@@ -115,7 +115,7 @@ describe('ghostcn Theming System', () => {
       const { getComponent } = await import('../utils/registry');
       const manifest = await getComponent('pricing-table');
       assert.ok(manifest !== null);
-      const hbs = manifest?.files.find(f => f.type === 'partial')?.content || '';
+      const hbs = manifest.files.filter(f => f.type === 'partial').map(f => f.content).join('\n');
       assert.ok(hbs.includes('gh-pricing-card'));
       assert.ok(hbs.includes('{{price monthly_price currency=currency}}'));
       assert.ok(hbs.includes('visibility:public'));

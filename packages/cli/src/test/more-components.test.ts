@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import { getComponent, getRegistryIndex } from '../utils/registry';
+import { componentPartials, getComponent, getRegistryIndex } from '../utils/registry';
 import { renderPreviewTemplate, previewInvocation } from '../utils/preview-renderer';
 import { scaffoldTheme } from '../utils/theme-scaffold';
 import { buildGhostcnConfig, initializeThemeProject } from '../utils/theme-project';
@@ -23,9 +23,8 @@ afterEach(() => { for (const root of roots.splice(0)) fs.rmSync(root, { recursiv
 async function renderComponent(name: string, params: Record<string, unknown> = {}, state?: string) {
   const manifest = (await getComponent(name))!;
   assert.ok(manifest, `manifest exists for ${name}`);
-  const partial = manifest.files.find(file => file.type === 'partial')!.content;
   return renderPreviewTemplate(
-    { [`components/${name}`]: partial },
+    componentPartials(manifest),
     previewInvocation(`components/${name}`, params),
     { state, context: { ...params, posts: undefined } }
   );
@@ -84,25 +83,25 @@ describe('20 new Ghostcn components', () => {
 
   test('editorial components render Ghost post context and native helpers', async () => {
     const heroSplit = await renderPreviewTemplate(
-      { 'components/hero': (await getComponent('hero'))!.files[0].content },
+      componentPartials((await getComponent('hero'))!),
       '{{> "components/hero" variant="split" showSubscribe=true primaryText="Join" coverImage="/hero.jpg"}}'
     );
     assert.ok(heroSplit.includes('data-variant="split"') && heroSplit.includes('data-members-form="subscribe"') && heroSplit.includes('/hero.jpg'));
 
     const postList = await renderPreviewTemplate(
-      { 'components/post-list': (await getComponent('post-list'))!.files[0].content },
+      componentPartials((await getComponent('post-list'))!),
       '{{> "components/post-list" variant="bordered" showImage=true heading="Archive"}}'
     );
     assert.ok(postList.includes('data-variant="bordered"') && postList.includes('A home for independent ideas'));
 
     const authorStack = await renderPreviewTemplate(
-      { 'components/author-stack': (await getComponent('author-stack'))!.files[0].content },
+      componentPartials((await getComponent('author-stack'))!),
       '{{> "components/author-stack" variant="compact" size="lg"}}'
     );
     assert.ok(authorStack.includes('Alex Reader') && authorStack.includes('Jordan Lee'));
 
     const readingMeta = await renderPreviewTemplate(
-      { 'components/reading-meta': (await getComponent('reading-meta'))!.files[0].content },
+      componentPartials((await getComponent('reading-meta'))!),
       '{{> "components/reading-meta" variant="pill"}}'
     );
     assert.ok(readingMeta.includes('data-variant="pill"') && readingMeta.includes('4 min read') && readingMeta.includes('4 comments'));

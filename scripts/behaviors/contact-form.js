@@ -1,10 +1,12 @@
 (() => {
   function init() {
     document.querySelectorAll('.ghcn-contact__field [required]').forEach((field,index) => {
+      if (!field.form || field.dataset.ghcnValidationReady) return;
+      field.dataset.ghcnValidationReady = 'true';
       const error = document.createElement('small');
       error.id = 'ghcn-contact-error-' + index;
       field.after(error);
-      field.setAttribute('aria-describedby',error.id);
+      field.setAttribute('aria-describedby', [field.getAttribute('aria-describedby'),error.id].filter(Boolean).join(' '));
       function check() {
         error.textContent = field.validationMessage;
         field.setAttribute('aria-invalid',String(!field.validity.valid));
@@ -20,6 +22,8 @@
     document.querySelectorAll('.ghcn-contact__form[data-async]').forEach(form => {
       const status = form.querySelector('[role="status"]');
       const button = form.querySelector('button[type="submit"]');
+      if (!status || !button || form.dataset.ghcnContactReady) return;
+      form.dataset.ghcnContactReady = 'true';
       const label = button.textContent;
       const root = form.closest('.ghcn-contact');
       const sendingText = form.dataset.labelSending || root?.dataset.labelSending || 'Sending…';
@@ -36,11 +40,15 @@
         button.textContent = sendingText;
         status.textContent = '';
         const data = new FormData(form);
-        const fields = [...form.querySelectorAll('input,textarea,select')];
+        const fields = [...form.querySelectorAll('input:enabled,textarea:enabled,select:enabled')];
         fields.forEach(field => field.disabled = true);
         try {
           const response = await fetch(form.action, { method:'POST', headers:{Accept:'application/json'}, body:data, signal:controller.signal });
           if (!response.ok) throw Error();
+          if (response.headers.get('content-type')?.includes('application/json')) {
+            const result = await response.json();
+            if (result?.ok === false || result?.success === false || result?.errors?.length) throw Error();
+          }
           form.reset();
           status.textContent = successText;
         } catch {

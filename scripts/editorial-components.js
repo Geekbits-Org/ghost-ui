@@ -75,7 +75,7 @@ const hero = editorialComponent({
 .ghcn-hero__inner { display: grid; gap: clamp(28px, 4.5vw, 56px); align-items: center; }
 .ghcn-hero__body { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 760px; margin-inline: auto; }
 .ghcn-hero__eyebrow { margin-bottom: 16px; display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); background: transparent; border: 0; padding: 0; }
-.ghcn-hero__title { ${displayTitle} font-size: clamp(36px, 5.4vw, 62px); line-height: 1.05; letter-spacing: -0.04em; margin: 0; color: var(--foreground); }
+.ghcn-hero__title { ${displayTitle} margin: 0; color: var(--foreground); }
 .ghcn-hero__description { max-width: 54ch; margin: 18px 0 0; color: var(--muted-foreground); font-size: clamp(16.5px, 2vw, 20px); line-height: 1.58; }
 .ghcn-hero__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 28px; }
 .ghcn-hero__actions:empty { display: none; }
@@ -344,7 +344,7 @@ const codeCopy = editorialComponent({
 .ghcn-code-block__lang { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 600; letter-spacing: 0.05em; color: var(--muted-foreground); }
 .ghcn-code-block__copy { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--border); border-radius: ${token('control-radius')}; background: var(--background); color: var(--foreground); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; }
 .ghcn-code-block__copy:hover { background: var(--muted); }
-.ghcn-code-block__copy[data-copied="true"] { border-color: var(--primary); color: var(--primary); }
+.ghcn-code-block__copy[data-copied="true"] { border-color: var(--primary); color: var(--ghcn-link, var(--primary)); }
 .ghcn-code-block pre { margin: 0; padding: 16px; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; line-height: 1.6; background: transparent; color: inherit; }
 .ghcn-code-block:where([data-variant="minimal"]) .ghcn-code-block__bar { position: absolute; top: 8px; right: 8px; padding: 0; border: 0; background: transparent; }
 .ghcn-code-block:where([data-variant="minimal"]) .ghcn-code-block__lang { display: none; }

@@ -16,7 +16,7 @@ const landingComponents = require('./landing-components');
 const polishComponents = require('./polish-components');
 const koenigComponents = require('./koenig-cards');
 const { applyStyleSlots } = require('./component-styling');
-const { token, section, sectionTitle, surface, cardTitle, focusWithin } = require('./component-defaults');
+const { token, section, displayTitle, sectionTitle, surface, cardTitle, focusWithin } = require('./component-defaults');
 
 const componentsDir = path.join(__dirname, '..', 'registry', 'components');
 if (!fs.existsSync(componentsDir)) {
@@ -59,7 +59,7 @@ const newsletterForm = {
 
     {{!-- Ghost native members form handling --}}
     {{#if @site.portal_signup_checkbox_required}}
-    <a class="ghcn-button" href="#/portal/signup" data-portal="signup">Subscribe</a>
+    <a class="ghcn-button" href="#/portal/signup" data-portal="signup">{{t "Subscribe"}}</a>
     {{else}}
     <form data-members-form="subscribe" class="gh-newsletter-fields flex flex-col sm:flex-row gap-3 max-w-md mx-auto relative">
         <input
@@ -72,7 +72,7 @@ const newsletterForm = {
             class="gh-newsletter-input flex-1 px-4 py-2.5 bg-background text-foreground border border-input rounded-ghostcn text-sm focus:outline-none focus:ring-2 focus:ring-ring transition-shadow"
         />
         <button type="submit" class="gh-newsletter-btn bg-primary text-primary-foreground px-6 py-2.5 rounded-ghostcn text-sm font-medium hover:opacity-90 transition-opacity flex items-center justify-center shadow-sm">
-            <span class="button-text">Subscribe</span>
+            <span class="button-text">{{t "Subscribe"}}</span>
         </button>
 
         {{!-- Ghost automatic states (hidden by default, shown via Ghost Portal JS) --}}
@@ -100,7 +100,7 @@ const newsletterForm = {
 .gh-newsletter-form {
     ${surface}
     margin-block: ${token('section-space')};
-    font-family: inherit;
+    font-family: var(--ghcn-font-ui, inherit);
     font-size: ${token('text-body')};
     line-height: 1.5;
     padding: clamp(28px, 4.5vw, 48px) clamp(24px, 4.5vw, 52px);
@@ -131,7 +131,6 @@ const newsletterForm = {
 
 .gh-newsletter-title {
     ${sectionTitle}
-    font-size: clamp(24px, 3vw, 32px);
     margin: 0 0 8px;
     color: inherit;
 }
@@ -315,7 +314,7 @@ const authorCard = {
       content: `/* ghostcn: Author Card Styles */
 .gh-author-card {
     ${surface}
-    font-family: inherit;
+    font-family: var(--ghcn-font-ui, inherit);
     font-size: ${token('text-body')};
     line-height: 1.5;
     isolation: isolate;
@@ -389,7 +388,7 @@ const authorCard = {
 }
 
 .gh-author-name:hover {
-    color: var(--primary, var(--ghost-accent-color, #18181b));
+    color: var(--ghcn-link, var(--primary, var(--ghost-accent-color, #18181b)));
 }
 
 .gh-author-bio {
@@ -411,7 +410,7 @@ const authorCard = {
 .gh-author-meta:empty { display: none; }
 
 .gh-author-meta a {
-    color: var(--primary, var(--ghost-accent-color, #18181b));
+    color: var(--ghcn-link, var(--primary, var(--ghost-accent-color, #18181b)));
     text-decoration: none;
 }
 
@@ -449,10 +448,10 @@ const postCard = {
   Component: Post Card
   Usage: Inside {{#foreach posts}} ... {{> "components/post-card"}} ... {{/foreach}}
 --}}
-<article class="gh-post-card group bg-card text-card-foreground border border-border rounded-ghostcn overflow-hidden hover:shadow-lg transition-all duration-200 flex flex-col">
+<article{{#if lead}} data-ghcn-lead{{/if}} class="gh-post-card group bg-card text-card-foreground border border-border rounded-ghostcn overflow-hidden hover:shadow-lg transition-all duration-200 flex flex-col">
     {{#if feature_image}}
     <a href="{{url}}" class="gh-post-card-image block aspect-video overflow-hidden bg-muted" tabindex="-1" aria-hidden="true">
-        <img src="{{img_url feature_image size="m"}}" alt="" class="gh-post-card-img" loading="lazy" />
+        <img src="{{img_url feature_image size="m"}}" alt="" class="gh-post-card-img" {{#if lead}}fetchpriority="high"{{else}}loading="lazy"{{/if}} />
     </a>
     {{/if}}
 
@@ -466,23 +465,23 @@ const postCard = {
                 <span class="gh-post-card-reading-time text-muted-foreground">{{reading_time}}</span>
             </div>
 
-            <h3 class="gh-post-card-title text-xl font-bold tracking-tight text-foreground mb-2 leading-snug group-hover:text-primary transition-colors">
+            {{#if lead}}<h1 class="gh-post-card-title"><a href="{{url}}">{{title}}</a></h1>{{else}}<h3 class="gh-post-card-title text-xl font-bold tracking-tight text-foreground mb-2 leading-snug group-hover:text-primary transition-colors">
                 <a href="{{url}}">{{title}}</a>
-            </h3>
+            </h3>{{/if}}
 
             {{#if excerpt}}
             <p class="gh-post-card-excerpt text-muted-foreground text-sm line-clamp-3 mb-4 leading-relaxed">{{excerpt words="25"}}</p>
             {{/if}}
         </div>
 
-        <div class="gh-post-card-footer pt-4 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
+        {{#> @partial-block}}<div class="gh-post-card-footer pt-4 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
             <div class="gh-post-card-author">
                 {{#primary_author}}
                 <span>{{name}}</span>
                 {{/primary_author}}
             </div>
             <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMM YYYY"}}</time>
-        </div>
+        </div>{{/@partial-block}}
     </div>
 </article>`
     },
@@ -497,13 +496,21 @@ const postCard = {
     overflow-wrap: anywhere;
     background: transparent;
     color: var(--card-foreground, var(--foreground, #09090b));
-    font-family: inherit;
+    font-family: var(--ghcn-font-ui, inherit);
     font-size: ${token('text-body')};
     line-height: 1.5;
     isolation: isolate;
     display: flex;
     flex-direction: column;
     gap: 16px;
+}
+
+.gh-post-card[data-ghcn-lead] { gap: ${token('section-gap')}; }
+.gh-post-card[data-ghcn-lead] .gh-post-card-title { ${displayTitle} }
+.gh-post-card[data-ghcn-lead] .gh-post-card-excerpt { font-family: var(--ghcn-font-prose, var(--gh-font-body, inherit)); font-size: ${token('text-deck')}; }
+.gh-post-card[data-ghcn-lead] .gh-post-card-content:only-child { max-width: var(--ghcn-article-width, 46rem); margin-inline: auto; }
+@media (min-width: 820px) {
+    .gh-post-card[data-ghcn-lead]:has(.gh-post-card-image) { display: grid; align-items: center; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
 }
 
 .gh-post-card *,
@@ -561,8 +568,8 @@ const postCard = {
     align-items: center;
     padding: 3px 10px;
     border-radius: 9999px;
-    background: var(--secondary);
-    color: var(--foreground);
+    background: var(--ghcn-tint, var(--secondary));
+    color: var(--ghcn-link, var(--foreground));
     font-size: 11.5px;
     font-weight: 600;
     letter-spacing: 0.01em;
@@ -577,7 +584,6 @@ const postCard = {
 
 .gh-post-card-title {
     ${cardTitle}
-    line-height: 1.28;
     margin: 0 0 8px;
 }
 
@@ -667,7 +673,12 @@ const coreStyleSlots = {
 };
 for (const component of coreComponents) applyStyleSlots(component, coreStyleSlots[component.name]);
 allComponents.forEach(require('./component-interactions').enhance);
+allComponents.forEach(require('./collection-inputs').allowProvidedData);
 allComponents.forEach(makeCssHostIndependent);
+const { sharedStyles } = require('./shared-styles');
+for (const component of allComponents) {
+  for (const file of component.files) if (file.type === 'style') file.content = sharedStyles(file.content);
+}
 
 fs.writeFileSync(path.join(componentsDir, 'newsletter-form.json'), JSON.stringify(newsletterForm, null, 2), 'utf8');
 console.log('Created newsletter-form.json');

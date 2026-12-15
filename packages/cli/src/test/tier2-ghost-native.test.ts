@@ -109,7 +109,9 @@ describe('Tier 2 Ghost-native capabilities', () => {
     });
     const pkg = JSON.parse(fs.readFileSync(path.join(themeRoot, 'package.json'), 'utf8'));
     assert.ok(pkg.config.custom.color_scheme);
-    assert.deepEqual(pkg.config.custom.typography.options, ['Modern sans', 'Editorial serif', 'Classic mono']);
+    assert.equal(pkg.config.custom.typography.default, 'Ghost fonts');
+    assert.equal(pkg.config.custom.secondary_accent.default, 'Follow primary');
+    assert.deepEqual(pkg.config.custom.typography.options, ['Modern sans', 'Editorial serif', 'Classic mono', 'Ghost fonts']);
     assert.deepEqual(pkg.config.custom.content_width.options, ['Standard', 'Focused', 'Wide']);
     assert.equal(pkg.config.custom.show_publication_cover.group, 'homepage');
     assert.equal(pkg.config.custom.show_post_author.group, 'post');
@@ -122,6 +124,11 @@ describe('Tier 2 Ghost-native capabilities', () => {
     assert.ok(layout.includes('@custom.typography') && layout.includes('@custom.content_width'));
     assert.ok(indexHbs.includes('@custom.show_publication_cover'));
     assert.ok(postHbs.includes('@custom.show_post_author'));
+    for (const preset of ['sans', 'serif', 'mono']) {
+      assert.ok(layout.includes('data-ghcn-font="' + preset + '"'));
+      assert.ok(css.includes('--gh-font-heading: var(--ghcn-font-' + preset + ')'));
+      assert.ok(css.includes('--gh-font-body: var(--ghcn-font-' + preset + ')'));
+    }
     assert.ok(css.includes('data-ghcn-font="serif"') && css.includes('data-ghcn-width="wide"'));
   });
 
@@ -137,7 +144,7 @@ describe('Tier 2 Ghost-native capabilities', () => {
     });
     const config = buildGhostcnConfig({ style: 'tailwind', baseColor: 'doks', accentColor: 'doks', radius: '0.5rem' });
     initializeThemeProject({ themeRoot, config });
-    for (const name of [...REQUIRED_STARTER_COMPONENTS, 'theme-toggle', 'tabs', 'koenig-cards']) {
+    for (const name of [...REQUIRED_STARTER_COMPONENTS, 'theme-toggle', 'tabs', 'koenig-cards', 'input', 'select', 'textarea']) {
       await installComponent({ themeRoot, config, componentName: name });
     }
 
@@ -148,6 +155,9 @@ describe('Tier 2 Ghost-native capabilities', () => {
     assert.ok(fs.existsSync(path.join(themeRoot, 'assets/built/ghostcn.bundle.css')));
     assert.ok(fs.existsSync(path.join(themeRoot, 'assets/built/ghostcn.bundle.js')));
 
+    const browserJs = fs.readFileSync(path.join(themeRoot, 'assets/built/ghostcn.bundle.js'), 'utf8');
+    const shared = fs.readFileSync(path.join(themeRoot, 'assets/js/components/input.js'), 'utf8').trim();
+    assert.equal(browserJs.split(shared).length - 1, 1, 'input, select and textarea share one initializer');
     const bundledLayout = fs.readFileSync(path.join(themeRoot, 'default.hbs'), 'utf8');
     assert.ok(bundledLayout.includes('{{asset "built/ghostcn.bundle.css"}}'));
     assert.ok(bundledLayout.includes('{{asset "built/ghostcn.bundle.js"}}'));

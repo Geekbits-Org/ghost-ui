@@ -4,16 +4,19 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import Handlebars from 'handlebars';
-import { getComponent } from '../utils/registry';
+import { componentPartials, getComponent } from '../utils/registry';
 import { installComponent } from '../utils/component-installer';
 import { scaffoldTheme } from '../utils/theme-scaffold';
 import { buildGhostcnConfig, initializeThemeProject } from '../utils/theme-project';
 
 async function renderer(name: string) {
   const hbs = Handlebars.create();
-  hbs.registerPartial('component', (await getComponent(name))!.files.find(file => file.type === 'partial')!.content);
+  const parts = componentPartials((await getComponent(name))!);
+  hbs.registerPartial(parts);
+  hbs.registerPartial('component', parts['components/' + name]);
   hbs.registerHelper('url', function (this: any) { return this.url; });
   hbs.registerHelper('img_url', src => src);
+  hbs.registerHelper('t', (label: string) => label);
   hbs.registerHelper('excerpt', function (this: any) { return this.excerpt || ''; });
   hbs.registerHelper('foreach', (items, options) => {
     const visible = (items || []).filter((item: any) => options.hash.visibility !== 'public' || item.visibility !== 'internal');

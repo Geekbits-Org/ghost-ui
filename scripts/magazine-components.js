@@ -31,16 +31,16 @@ const loadMore = magComponent({
   name: 'load-more',
   description: 'Progressive Load More pagination button that fetches the next Ghost archive page and appends post cards with zero-JS fallback.',
   markup: `{{#if next}}
-<div class="ghcn-load-more" data-ghcn-load-more data-variant="${choice('variant', ['default', 'primary', 'minimal'])}" data-size="${choice('size', sizes)}"{{#if target}} data-target="{{target}}"{{/if}} data-loading-label="{{#if loadingLabel}}{{loadingLabel}}{{else}}Loading...{{/if}}">
-  <a class="ghcn-load-more__btn" data-load-more-btn href="{{page_url next}}" rel="next">{{#if label}}{{label}}{{else}}Load more stories{{/if}}</a>
+<div class="ghcn-load-more" data-ghcn-load-more data-label-fallback="{{t "Open next page"}}" data-label-error="{{t "Could not load stories. Try again or use the next page."}}" data-label-done="{{t "All stories loaded."}}"{{#if feedId}} data-feed-id="{{feedId}}"{{/if}} data-variant="${choice('variant', ['default', 'primary', 'minimal'])}" data-size="${choice('size', sizes)}"{{#if target}} data-target="{{target}}"{{/if}} data-loading-label="{{#if loadingLabel}}{{loadingLabel}}{{else}}{{t "Loading…"}}{{/if}}">
+  <a class="ghcn-load-more__btn" data-load-more-btn href="{{page_url next}}" rel="next">{{#if label}}{{label}}{{else}}{{t "Load more stories"}}{{/if}}</a>
   <span class="ghcn-sr-only" data-load-more-status role="status" aria-live="polite"></span>
 </div>
 {{else}}{{#if pagination.next}}
-<div class="ghcn-load-more" data-ghcn-load-more data-variant="${choice('variant', ['default', 'primary', 'minimal'])}" data-size="${choice('size', sizes)}"{{#if target}} data-target="{{target}}"{{/if}} data-loading-label="{{#if loadingLabel}}{{loadingLabel}}{{else}}Loading...{{/if}}">
-  <a class="ghcn-load-more__btn" data-load-more-btn href="{{page_url pagination.next}}" rel="next">{{#if label}}{{label}}{{else}}Load more stories{{/if}}</a>
+<div class="ghcn-load-more" data-ghcn-load-more data-label-fallback="{{t "Open next page"}}" data-label-error="{{t "Could not load stories. Try again or use the next page."}}" data-label-done="{{t "All stories loaded."}}"{{#if feedId}} data-feed-id="{{feedId}}"{{/if}} data-variant="${choice('variant', ['default', 'primary', 'minimal'])}" data-size="${choice('size', sizes)}"{{#if target}} data-target="{{target}}"{{/if}} data-loading-label="{{#if loadingLabel}}{{loadingLabel}}{{else}}{{t "Loading…"}}{{/if}}">
+  <a class="ghcn-load-more__btn" data-load-more-btn href="{{page_url pagination.next}}" rel="next">{{#if label}}{{label}}{{else}}{{t "Load more stories"}}{{/if}}</a>
   <span class="ghcn-sr-only" data-load-more-status role="status" aria-live="polite"></span>
 </div>
-{{/if}}{{/if}}`,
+{{else}}{{#if feedId}}<span hidden data-ghcn-feed-end="{{feedId}}"></span>{{/if}}{{/if}}{{/if}}`,
   css: `.ghcn-load-more { ${section} ${wideSection} display: flex; justify-content: center; }
 .ghcn-load-more *, .ghcn-load-more *::before, .ghcn-load-more *::after { box-sizing: border-box; }
 .ghcn-load-more[hidden] { display: none; }
@@ -64,6 +64,7 @@ ${focusWithin('.ghcn-load-more')}`,
     size: { description: 'Button size: sm, default, or lg.', options: sizes, default: 'default' },
     label: { description: 'Button text.', default: 'Load more stories' },
     loadingLabel: { description: 'Label shown while fetching the next page.', default: 'Loading...' },
+    feedId: { description: 'Stable name matching this control on later pages when loading multiple feeds.' },
     target: { description: 'Optional CSS selector of the post container to append cards into.' }
   },
   scripts: [{ name: 'load-more.js', type: 'js', target: 'assets/js/components/load-more.js', content: loadMoreScript }],
@@ -131,7 +132,7 @@ const categorySection = magComponent({
 .ghcn-cat-section__meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12.5px; color: var(--muted-foreground); }
 .ghcn-cat-section__tag { display: inline-flex; padding: 2px 9px; border-radius: 9999px; background: var(--secondary); color: var(--foreground); font-size: 11.5px; font-weight: 600; text-decoration: none; }
 .ghcn-cat-section__tag:hover { background: var(--primary); color: var(--primary-foreground); }
-.ghcn-cat-section__card-title { ${cardTitle} margin: 0; line-height: 1.3; }
+.ghcn-cat-section__card-title { ${cardTitle} margin: 0; }
 .ghcn-cat-section__card-title a { color: inherit; text-decoration: none; transition: opacity 150ms ease; }
 .ghcn-cat-section__card-title a:hover { opacity: .78; }
 .ghcn-cat-section__excerpt { margin: 0; color: var(--muted-foreground); font-size: 14.5px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -168,14 +169,14 @@ const postCarousel = magComponent({
   description: 'Smooth CSS scroll-snap horizontal showcase of Ghost posts with previous/next arrow controls and overlay/wide layouts.',
   markup: `{{#get "posts" limit="6" include="tags,authors"}}
 {{#if posts}}
-<section class="ghcn-carousel" data-ghcn-carousel data-variant="${choice('ghostcnStyles.variant', ['default', 'wide', 'overlay'])}" aria-label="{{#if ghostcnStyles.heading}}{{ghostcnStyles.heading}}{{else}}Featured stories{{/if}}">
+<section class="ghcn-carousel" data-ghcn-carousel data-variant="${choice('ghostcnStyles.variant', ['default', 'wide', 'overlay'])}" aria-label="{{#if ghostcnStyles.heading}}{{ghostcnStyles.heading}}{{else}}{{t "Featured stories"}}{{/if}}">
   <header class="ghcn-carousel__header">
-    <h2 class="ghcn-carousel__title">{{#if ghostcnStyles.heading}}{{ghostcnStyles.heading}}{{else}}Curated stories{{/if}}</h2>
-    <div class="ghcn-carousel__controls" role="group" aria-label="Carousel controls">
-      <button type="button" class="ghcn-carousel__nav" data-carousel-prev aria-label="Previous stories">
+    <h2 class="ghcn-carousel__title">{{#if ghostcnStyles.heading}}{{ghostcnStyles.heading}}{{else}}{{t "Curated stories"}}{{/if}}</h2>
+    <div class="ghcn-carousel__controls" role="group" aria-label="{{t "Carousel controls"}}">
+      <button type="button" class="ghcn-carousel__nav" data-carousel-prev aria-label="{{t "Previous stories"}}">
         <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12.5 5-5 5 5 5"/></svg>
       </button>
-      <button type="button" class="ghcn-carousel__nav" data-carousel-next aria-label="Next stories">
+      <button type="button" class="ghcn-carousel__nav" data-carousel-next aria-label="{{t "Next stories"}}">
         <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 5 5 5-5 5"/></svg>
       </button>
     </div>
@@ -222,7 +223,7 @@ const postCarousel = magComponent({
 .ghcn-carousel__body { display: grid; gap: 8px; }
 .ghcn-carousel__meta { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted-foreground); }
 .ghcn-carousel__tag { display: inline-flex; padding: 2px 9px; border-radius: 9999px; background: var(--secondary); color: var(--foreground); font-size: 11.5px; font-weight: 600; text-decoration: none; }
-.ghcn-carousel__card-title { ${cardTitle} margin: 0; line-height: 1.3; }
+.ghcn-carousel__card-title { ${cardTitle} margin: 0; }
 .ghcn-carousel__card-title a { color: inherit; text-decoration: none; }
 .ghcn-carousel__card-title a:hover { opacity: .8; }
 .ghcn-carousel:where([data-variant="overlay"]) .ghcn-carousel__card { border-radius: calc(${token('panel-radius')} + 6px); overflow: hidden; min-height: 320px; justify-content: flex-end; }
@@ -267,7 +268,7 @@ const recommendations = magComponent({
 .ghcn-recs:where([data-variant="muted"]) { background: var(--secondary); border-color: transparent; box-shadow: none; }
 .ghcn-recs__header { display: grid; gap: 6px; margin-bottom: 18px; }
 .ghcn-recs__eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground); }
-.ghcn-recs__title { ${sectionTitle} margin: 0; font-size: 22px; }
+.ghcn-recs__title { ${sectionTitle} margin: 0; }
 .ghcn-recs__desc { margin: 0; color: var(--muted-foreground); font-size: 14.5px; line-height: 1.55; }
 .ghcn-recs__body .recommendations { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .ghcn-recs__body .recommendation { border-bottom: 1px solid var(--border); }
@@ -338,7 +339,7 @@ const issueArchive = magComponent({
 .ghcn-issue-archive__meta { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; font-size: 12px; color: var(--muted-foreground); }
 .ghcn-issue-archive__tag { padding: 2px 9px; border-radius: 9999px; background: var(--secondary); color: var(--foreground); font-weight: 600; }
 .ghcn-issue-archive__access { padding: 2px 8px; border-radius: 9999px; border: 1px solid var(--border); color: var(--muted-foreground); font-weight: 600; }
-.ghcn-issue-archive__access.is-paid { border-color: transparent; background: color-mix(in srgb, var(--primary) 13%, var(--background)); color: var(--primary); }
+.ghcn-issue-archive__access.is-paid { border-color: transparent; background: color-mix(in srgb, var(--primary) 13%, var(--background)); color: var(--ghcn-link, var(--primary)); }
 .ghcn-issue-archive__time { white-space: nowrap; }
 .ghcn-issue-archive:where([data-variant="compact"]) .ghcn-issue-archive__item { padding-block: 12px; }
 .ghcn-issue-archive:where([data-variant="compact"]) .ghcn-issue-archive__excerpt { display: none; }

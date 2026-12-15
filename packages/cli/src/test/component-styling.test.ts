@@ -4,7 +4,7 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import Handlebars from 'handlebars';
-import { getComponent, getRegistryIndex } from '../utils/registry';
+import { componentPartials, getComponent, getRegistryIndex } from '../utils/registry';
 import { scaffoldTheme } from '../utils/theme-scaffold';
 import { buildGhostcnConfig, initializeThemeProject } from '../utils/theme-project';
 import { installComponent } from '../utils/component-installer';
@@ -22,7 +22,7 @@ async function renderer(name: string) {
   const hbs = Handlebars.create();
   hbs.registerPartial('component', manifest.files.find(file => file.type === 'partial')!.content);
   for (const entry of await componentPlan(process.cwd(), buildGhostcnConfig({ style: 'css', baseColor: 'zinc', accentColor: 'ghost', radius: '0.5rem' }), name)) {
-    hbs.registerPartial(`components/${entry.manifest.name}`, entry.manifest.files.find(file => file.type === 'partial')!.content);
+    hbs.registerPartial(componentPartials(entry.manifest));
   }
   hbs.registerHelper('foreach', (items, options) => {
     const visible = (items || []).filter((item: any) => options.hash.visibility !== 'public' || item.visibility !== 'internal');
@@ -136,7 +136,7 @@ describe('call-site component styling', () => {
       await installComponent({ themeRoot, config, componentName: 'pricing-table', overwrite: true });
       assert.equal(fs.readFileSync(path.join(themeRoot, 'index.hbs'), 'utf8'), template);
       assert.equal(fs.readFileSync(cssPath, 'utf8'), customCss);
-      assert.ok(fs.readFileSync(path.join(themeRoot, 'partials/components/pricing-table.hbs'), 'utf8').includes('ghostcnStyles.cardClass'));
+      assert.ok(fs.readFileSync(path.join(themeRoot, 'partials/components/pricing-table-items.hbs'), 'utf8').includes('ghostcnStyles.cardClass'));
     });
   }
 });

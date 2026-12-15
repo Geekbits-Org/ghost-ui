@@ -40,6 +40,8 @@ for (const colorScheme of scheme === 'Auto' ? ['light', 'dark'] : [scheme.toLowe
           await expect(page.locator('.ghcn-header')).toBeVisible();
           await expect(page.locator('.gh-post-card').first()).toBeVisible();
           await expect(page.locator('.gh-newsletter-form')).toBeVisible();
+          await expect(page.locator('.gh-newsletter-btn').first()).toHaveCSS('background-color', 'rgb(56, 91, 198)');
+          await expect(page.locator('html')).toHaveAttribute('data-ghcn-secondary', 'Follow primary');
           const primitives = page.locator('.primitive-test');
           await expect(page.locator('.gh-newsletter-form [data-ghcn-change-email]')).toBeHidden();
           await expect(primitives.locator('input[name="first-question"]:checked')).toHaveCount(1);
@@ -162,5 +164,33 @@ for (const style of ['css', 'tailwind']) for (const signup of ['none', 'invite']
     await expect(page.locator('.ghcn-header a[data-portal="signup"]')).toHaveCount(0);
     await expect(page.locator('.ghcn-header')).toBeVisible();
     if (signup === 'invite') await expect(page.locator('.ghcn-header__signin')).toBeVisible();
+    await page.goto(fixture.url + '/membership/');
+    await expect(page.locator('main [data-portal^="signup"], main [data-members-form]')).toHaveCount(0);
+    if (signup === 'invite') await expect(page.locator('main [data-portal="signin"]')).toBeVisible();
+    else await expect(page.locator('main')).toContainText('Membership is closed.');
+  });
+}
+
+for (const style of ['css', 'tailwind']) {
+  test(style + ': custom and slug templates display live directory data', async ({ page }) => {
+    await fixture.activate(fixture.themes.find(theme => theme.style === style && theme.scheme === 'Light'));
+    await page.setViewportSize({width: 375, height: 800});
+    for (const slug of ['topics', 'authors', 'membership']) {
+      expect((await page.goto(fixture.url + '/' + slug + '/')).status()).toBe(200);
+      const main = page.locator('main');
+      await expect(main.locator('h1')).toHaveCount(1);
+      expect((await main.innerText()).match(/Directory introduction/g)).toHaveLength(1);
+      if (slug === 'topics') {
+        await expect(main.locator('a[href*="/tag/reading/"]').first()).toBeVisible();
+        await expect(main).not.toContainText('#test-internal');
+      } else if (slug === 'authors') {
+        await expect(main.locator('a[href*="/author/test-author/"]').first()).toBeVisible();
+        await expect(main).toContainText('Ghostcn Test Author');
+      } else {
+        await expect(main.locator('[data-portal="signin"]')).toBeVisible();
+        await expect(main.locator('.ghcn-subscribe-bar, .gh-pricing').first()).toBeVisible();
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(376);
+    }
   });
 }

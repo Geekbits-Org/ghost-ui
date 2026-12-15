@@ -94,7 +94,7 @@ const drawer = polishComponent({
 .ghcn-drawer:where([data-side="left"]) .ghcn-drawer__panel { border-left: 0; border-right: 1px solid var(--border); box-shadow: 16px 0 40px rgba(0, 0, 0, .18); }
 .ghcn-drawer__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 22px; border-bottom: 1px solid var(--border); }
 .ghcn-drawer__heading { display: grid; gap: 4px; }
-.ghcn-drawer__title { ${cardTitle} margin: 0; font-size: 17px; }
+.ghcn-drawer__title { ${cardTitle} margin: 0; }
 .ghcn-drawer__desc { margin: 0; font-size: 13.5px; color: var(--muted-foreground); }
 .ghcn-drawer__close { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid var(--border); border-radius: 9999px; background: transparent; color: var(--muted-foreground); cursor: pointer; transition: background-color 150ms ease, color 150ms ease; }
 .ghcn-drawer__close:hover { background: var(--secondary); color: var(--foreground); }
@@ -132,7 +132,7 @@ const cookieBanner = polishComponent({
   name: 'cookie-banner',
   type: 'components:layout',
   description: 'Quiet GDPR-friendly cookie consent banner with localStorage persistence and a ghcn:consent custom event.',
-  markup: `<aside class="ghcn-cookie" data-ghcn-cookie data-variant="${choice('variant', ['default', 'bar'])}" data-always-visible="{{#if alwaysVisible}}true{{else}}false{{/if}}" role="region" aria-label="Cookie preferences">
+  markup: `<aside class="ghcn-cookie" data-ghcn-cookie data-variant="${choice('variant', ['default', 'bar'])}" data-always-visible="{{#if alwaysVisible}}true{{else}}false{{/if}}" role="region" aria-label="{{t "Cookie preferences"}}">
   <div class="ghcn-cookie__copy">
     <p class="ghcn-cookie__text">
       {{#if text}}{{text}}{{else}}We use privacy-friendly cookies to keep membership sign-in working and measure readership.{{/if}}
@@ -141,8 +141,8 @@ const cookieBanner = polishComponent({
     <p class="ghcn-cookie__status" data-cookie-status role="status" aria-live="polite"></p>
   </div>
   <div class="ghcn-cookie__actions">
-    <button type="button" class="ghcn-cookie__btn ghcn-cookie__btn--outline" data-cookie-choice="declined">{{#if declineLabel}}{{declineLabel}}{{else}}Essential only{{/if}}</button>
-    <button type="button" class="ghcn-cookie__btn ghcn-cookie__btn--primary" data-cookie-choice="accepted">{{#if acceptLabel}}{{acceptLabel}}{{else}}Accept all{{/if}}</button>
+    <button type="button" class="ghcn-cookie__btn ghcn-cookie__btn--outline" data-cookie-choice="declined">{{#if declineLabel}}{{declineLabel}}{{else}}{{t "Essential only"}}{{/if}}</button>
+    <button type="button" class="ghcn-cookie__btn ghcn-cookie__btn--primary" data-cookie-choice="accepted">{{#if acceptLabel}}{{acceptLabel}}{{else}}{{t "Accept all"}}{{/if}}</button>
   </div>
 </aside>`,
   css: `.ghcn-cookie { ${surface} position: fixed; left: 20px; bottom: 20px; z-index: 50; width: min(calc(100vw - 32px), 440px); padding: 18px 20px; display: grid; gap: 14px; font-family: inherit; box-shadow: 0 14px 36px rgba(0, 0, 0, .14), 0 2px 6px rgba(0, 0, 0, .06); }
@@ -154,7 +154,7 @@ const cookieBanner = polishComponent({
 .ghcn-cookie__copy { display: grid; gap: 4px; flex: 1 1 280px; }
 .ghcn-cookie__text { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--muted-foreground); }
 .ghcn-cookie__link { color: var(--foreground); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
-.ghcn-cookie__status { margin: 0; font-size: 12px; font-weight: 600; color: var(--primary); }
+.ghcn-cookie__status { margin: 0; font-size: 12px; font-weight: 600; color: var(--ghcn-link, var(--primary)); }
 .ghcn-cookie__status:empty { display: none; }
 .ghcn-cookie__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex-shrink: 0; }
 .ghcn-cookie__btn { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 14px; border: 1px solid transparent; border-radius: ${token('control-radius')}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: opacity 150ms ease, background-color 150ms ease; }
@@ -251,7 +251,7 @@ const copyField = polishComponent({
 .ghcn-copy-field__btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border: 1px solid var(--border); border-radius: ${token('control-radius')}; background: var(--background); color: var(--foreground); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
 .ghcn-copy-field__btn:hover { background: var(--secondary); }
 .ghcn-copy-field__icon-check { display: none; }
-.ghcn-copy-field__btn[data-copied="true"] { border-color: var(--primary); color: var(--primary); }
+.ghcn-copy-field__btn[data-copied="true"] { border-color: var(--primary); color: var(--ghcn-link, var(--primary)); }
 .ghcn-copy-field__btn[data-copied="true"] .ghcn-copy-field__icon-copy { display: none; }
 .ghcn-copy-field__btn[data-copied="true"] .ghcn-copy-field__icon-check { display: inline-block; }
 .ghcn-copy-field:where([data-size="sm"]) .ghcn-copy-field__input, .ghcn-copy-field:where([data-size="sm"]) .ghcn-copy-field__btn { min-height: 28px; font-size: 12px; }

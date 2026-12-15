@@ -274,15 +274,15 @@ const readingProgress = extraComponent({
   css: `.ghcn-reading-progress { box-sizing: border-box; position: sticky; top: 0; z-index: 40; width: 100%; height: 3px; background: color-mix(in srgb, var(--border) 60%, transparent); overflow: hidden; }
 .ghcn-reading-progress:where([data-size="sm"]) { height: 2px; }
 .ghcn-reading-progress:where([data-size="lg"]) { height: 5px; }
-.ghcn-reading-progress__bar { display: block; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; appearance: none; background: transparent; color: var(--primary); accent-color: var(--primary); }
+.ghcn-reading-progress__bar { display: block; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; appearance: none; background: transparent; color: var(--ghcn-mark, var(--primary)); accent-color: var(--ghcn-mark, var(--primary)); }
 .ghcn-reading-progress__bar::-webkit-progress-bar { background: transparent; }
-.ghcn-reading-progress__bar::-webkit-progress-value { background: var(--primary); transition: width 80ms linear; }
-.ghcn-reading-progress__bar::-moz-progress-bar { background: var(--primary); }
+.ghcn-reading-progress__bar::-webkit-progress-value { background: var(--ghcn-mark, var(--primary)); transition: width 80ms linear; }
+.ghcn-reading-progress__bar::-moz-progress-bar { background: var(--ghcn-mark, var(--primary)); }
 .ghcn-reading-progress:where([data-variant="subtle"]) .ghcn-reading-progress__bar { color: var(--muted-foreground); accent-color: var(--muted-foreground); }
 .ghcn-reading-progress:where([data-variant="subtle"]) .ghcn-reading-progress__bar::-webkit-progress-value { background: var(--muted-foreground); }
 .ghcn-reading-progress:where([data-variant="subtle"]) .ghcn-reading-progress__bar::-moz-progress-bar { background: var(--muted-foreground); }
-.ghcn-reading-progress:where([data-variant="gradient"]) .ghcn-reading-progress__bar::-webkit-progress-value { background: linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 55%, var(--foreground))); }
-.ghcn-reading-progress:where([data-variant="gradient"]) .ghcn-reading-progress__bar::-moz-progress-bar { background: linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 55%, var(--foreground))); }
+.ghcn-reading-progress:where([data-variant="gradient"]) .ghcn-reading-progress__bar::-webkit-progress-value { background: linear-gradient(90deg, var(--ghcn-mark, var(--primary)), color-mix(in srgb, var(--ghcn-mark, var(--primary)) 55%, var(--foreground))); }
+.ghcn-reading-progress:where([data-variant="gradient"]) .ghcn-reading-progress__bar::-moz-progress-bar { background: linear-gradient(90deg, var(--ghcn-mark, var(--primary)), color-mix(in srgb, var(--ghcn-mark, var(--primary)) 55%, var(--foreground))); }
 @media (prefers-reduced-motion: reduce) { .ghcn-reading-progress__bar::-webkit-progress-value { transition: none; } }
 `,
   slots: { class: ['ghcn-reading-progress'], barClass: ['ghcn-reading-progress__bar'] },
@@ -461,7 +461,7 @@ const breadcrumbs = extraComponent({
     </li>
   </ol>
 </nav>`,
-  css: `.ghcn-breadcrumbs { ${section} margin-block: 16px; }
+  css: `.ghcn-breadcrumbs { ${section} }
 .ghcn-breadcrumbs *, .ghcn-breadcrumbs *::before, .ghcn-breadcrumbs *::after { box-sizing: border-box; }
 .ghcn-breadcrumbs__list { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: ${token('text-meta')}; color: var(--muted-foreground); }
 .ghcn-breadcrumbs:where([data-variant="pill"]) .ghcn-breadcrumbs__list { display: inline-flex; padding: 5px 12px; border: 1px solid var(--border); border-radius: 9999px; background: var(--card); }
@@ -507,7 +507,7 @@ const visibilityBadge = extraComponent({
 .ghcn-visibility-badge:where([data-size="lg"]) { font-size: 14px; padding: 4px 11px; gap: 6px; }
 .ghcn-visibility-badge:where([data-variant="outline"]) { background: transparent; color: var(--foreground); border-color: var(--border); }
 .ghcn-visibility-badge:where([data-variant="outline"][data-visibility="paid"]),
-.ghcn-visibility-badge:where([data-variant="outline"][data-visibility="tiers"]) { border-color: var(--primary); color: var(--primary); }
+.ghcn-visibility-badge:where([data-variant="outline"][data-visibility="tiers"]) { border-color: var(--primary); color: var(--ghcn-link, var(--primary)); }
 .ghcn-visibility-badge:where([data-variant="subtle"]) { background: transparent; border-color: transparent; padding-inline: 2px; color: var(--muted-foreground); }
 .ghcn-visibility-badge:where([data-variant="subtle"][data-visibility="paid"]),
 .ghcn-visibility-badge:where([data-variant="subtle"][data-visibility="tiers"]) { color: var(--foreground); }

@@ -1,6 +1,25 @@
 (() => {
   function init() {
+    // Device-only preferences never imply that a member account changed.
+    document.querySelectorAll('input[data-ghcn-storage]').forEach(field => {
+      if (field.dataset.ghcnStorageReady) return;
+      field.dataset.ghcnStorageReady = 'true';
+      const key = 'ghcn-switch:' + field.dataset.ghcnStorage;
+      const sync = value => {
+        if (value === '1' || value === '0') field.checked = value === '1';
+      };
+      try { sync(localStorage.getItem(key)); } catch {}
+      field.addEventListener('change', () => {
+        try { localStorage.setItem(key, field.checked ? '1' : '0'); } catch {}
+        document.querySelectorAll('input[data-ghcn-storage]').forEach(peer => {
+          if (peer.dataset.ghcnStorage === field.dataset.ghcnStorage) peer.checked = field.checked;
+        });
+      });
+      window.addEventListener('storage', event => { if (event.key === key) sync(event.newValue); });
+    });
     document.querySelectorAll('input[data-ghcn-save]').forEach(field => {
+      if (field.dataset.ghcnSaveReady) return;
+      field.dataset.ghcnSaveReady = 'true';
       const root = field.closest('.ghcn-ui-switch');
       const savingText = root?.dataset.labelSaving || 'Saving…';
       const savedText = root?.dataset.labelSaved || 'Saved';

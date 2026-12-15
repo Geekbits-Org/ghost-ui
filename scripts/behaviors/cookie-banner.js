@@ -13,6 +13,27 @@
     }));
     window.ghcnCookiePreferences = {
       get choice() { return choice; },
+      // Run a publisher-provided integration only with consent. Its returned
+      // cleanup function runs on revocation or when the caller unregisters.
+      register(start) {
+        let active = false;
+        let cleanup;
+        const stop = () => {
+          if (!active) return;
+          active = false;
+          if (typeof cleanup === 'function') cleanup();
+          cleanup = undefined;
+        };
+        const sync = () => {
+          if (choice !== 'accepted') return stop();
+          if (active) return;
+          cleanup = start();
+          active = true;
+        };
+        sync();
+        window.addEventListener('ghcn:consent', sync);
+        return () => { window.removeEventListener('ghcn:consent', sync); stop(); };
+      },
       open() {
         opener = document.activeElement;
         const banner = banners[0];
@@ -43,7 +64,17 @@
         announce();
       }));
     });
-    if (banners.some(b => b.dataset.alwaysVisible !== 'true')) announce();
+    if (banners.some(b => b.dataset.alwaysVisible !== 'true')) {
+      window.addEventListener('storage', event => {
+        if (event.key !== key && event.key !== null) return;
+        choice = read();
+        for (const item of banners) {
+          if (item.dataset.alwaysVisible !== 'true') item.hidden = ['accepted','declined'].includes(choice);
+        }
+        announce();
+      });
+      announce();
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();

@@ -312,7 +312,7 @@ const tierComparison = growthComponent({
 .ghcn-tier-compare__plan-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .ghcn-tier-compare__name { font-size: 16px; font-weight: 700; letter-spacing: -.02em; color: var(--foreground); }
 .ghcn-tier-compare__badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 9999px; background: var(--secondary); color: var(--muted-foreground); font-size: 11px; font-weight: 600; }
-.ghcn-tier-compare__row.is-paid .ghcn-tier-compare__badge { background: color-mix(in srgb, var(--primary) 12%, var(--background)); color: var(--primary); }
+.ghcn-tier-compare__row.is-paid .ghcn-tier-compare__badge { background: color-mix(in srgb, var(--primary) 12%, var(--background)); color: var(--ghcn-link, var(--primary)); }
 .ghcn-tier-compare__plan-desc { margin: 5px 0 0; color: var(--muted-foreground); font-size: 13px; line-height: 1.5; }
 .ghcn-tier-compare__price { white-space: nowrap; }
 .ghcn-tier-compare__amount { font-size: 18px; font-weight: 700; letter-spacing: -.025em; color: var(--foreground); }
@@ -320,7 +320,7 @@ const tierComparison = growthComponent({
 .ghcn-tier-compare__benefits { min-width: 220px; }
 .ghcn-tier-compare__list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--foreground); }
 .ghcn-tier-compare__list li { display: flex; align-items: flex-start; gap: 7px; line-height: 1.4; }
-.ghcn-tier-compare__check { flex: 0 0 auto; margin-top: 2px; color: var(--primary); }
+.ghcn-tier-compare__check { flex: 0 0 auto; margin-top: 2px; color: var(--ghcn-link, var(--primary)); }
 .ghcn-tier-compare__action { white-space: nowrap; text-align: right; }
 .ghcn-tier-compare__cta { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 15px; border: 1px solid transparent; border-radius: ${token('control-radius')}; background: var(--primary); color: var(--primary-foreground); font: inherit; font-size: 13px; font-weight: 600; text-decoration: none; transition: opacity 150ms ease, background-color 150ms ease; }
 .ghcn-tier-compare__cta:hover { opacity: .9; }

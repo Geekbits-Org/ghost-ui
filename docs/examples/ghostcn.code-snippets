@@ -315,7 +315,7 @@
     "prefix": "ghcn-reader-controls",
     "scope": "handlebars",
     "body": "{{> \"components/reader-controls\" variant=\"${1|default,outline,compact|}\"}}$0",
-    "description": "Compact reading comfort toolbar letting readers adjust article font size and serif/sans typeface with localStorage persistence."
+    "description": "Compact reading comfort toolbar letting readers adjust article font size and serif, sans, mono or publication typeface with localStorage persistence."
   },
   "Ghostcn reading-meta": {
     "prefix": "ghcn-reading-meta",

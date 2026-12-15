@@ -285,14 +285,14 @@ export const ACCENT_COLORS: Record<
   },
   ghost: {
     light: {
-      primary: 'var(--ghost-accent-color, #18181b)',
+      primary: 'var(--ghost-accent-color, #385bc6)',
       primaryForeground: '#ffffff',
-      ring: 'var(--ghost-accent-color, #18181b)'
+      ring: 'var(--ghost-accent-color, #385bc6)'
     },
     dark: {
-      primary: 'var(--ghost-accent-color, #4f46e5)',
+      primary: 'var(--ghost-accent-color, #385bc6)',
       primaryForeground: '#ffffff',
-      ring: 'var(--ghost-accent-color, #a5b4fc)'
+      ring: 'var(--ghost-accent-color, #385bc6)'
     }
   },
   zinc: {
@@ -329,6 +329,7 @@ export function generateThemeCss(config: ThemeConfig): string {
   const base = BASE_PALETTES[config.baseColor] || BASE_PALETTES.zinc;
   const accent = ACCENT_COLORS[config.accentColor] || ACCENT_COLORS.ghost;
   const radius = config.radius || '0.5rem';
+  const followsGhost = config.accentColor === 'ghost' || !ACCENT_COLORS[config.accentColor];
   const darkTokens = `
   color-scheme: dark;
   --background: ${base.dark.background};
@@ -400,6 +401,57 @@ ${Object.entries(designDefaults).map(([name, value]) => `  --ghcn-${name}: ${val
   }
 }
 
+/* A control uses the raw fill. A link needs contrast against the page.
+   XYZ's Y channel is relative luminance. Scale toward black on light
+   backgrounds and mix toward D65 white on dark ones only when necessary. */
+:root, .dark, .dark-mode, [data-theme="dark"], .auto-color {
+  --ghcn-membership-accent: var(--primary);
+  --ghcn-membership-foreground: var(--primary-foreground);
+  --ghcn-highlight: var(--ghcn-secondary-accent, var(--primary));
+  --ghcn-link: var(--foreground);
+  --ghcn-mark: var(--ghcn-highlight);
+  --ghcn-tint: color-mix(in srgb, var(--ghcn-highlight) 8%, var(--background));
+  ${followsGhost ? '--accent: var(--ghcn-tint); --accent-foreground: var(--foreground); --ring: var(--ghcn-link);' : ''}
+}
+:root[data-ghcn-secondary="Vermilion"] { --ghcn-secondary-accent: #e4512d; }
+:root[data-ghcn-secondary="Forest"] { --ghcn-secondary-accent: #16755a; }
+:root[data-ghcn-secondary="Indigo"] { --ghcn-secondary-accent: #5a48dd; }
+:root[data-ghcn-secondary="Monochrome"] { --ghcn-secondary-accent: var(--foreground); }
+@supports (color: light-dark(black, white)) {
+  :root, .dark, .dark-mode, [data-theme="dark"], .auto-color {
+    --ghcn-link: light-dark(color-mix(in srgb, var(--ghcn-highlight) 35%, black), color-mix(in srgb, var(--ghcn-highlight) 37%, white));
+    --ghcn-mark: var(--ghcn-link);
+  }
+}
+@supports (color: light-dark(color(from red xyz-d65 x y z), white)) {
+  :root, .dark, .dark-mode, [data-theme="dark"], .auto-color {
+    --ghcn-shade: min(1, .114 / max(.0001, y));
+    --ghcn-lift: min(1, .57 / max(.0001, 1 - y));
+    --ghcn-link-light: color(from var(--ghcn-highlight) xyz-d65 calc(x * var(--ghcn-shade)) calc(min(y, .114)) calc(z * var(--ghcn-shade)));
+    --ghcn-link-dark: color(from var(--ghcn-highlight) xyz-d65 calc(.95047 + (x - .95047) * var(--ghcn-lift)) calc(max(y, .43)) calc(1.08883 + (z - 1.08883) * var(--ghcn-lift)));
+    --ghcn-link: light-dark(var(--ghcn-link-light), var(--ghcn-link-dark));
+    --ghcn-mark: var(--ghcn-link);
+    /* At Y=0.17913 black and white have equal contrast. */
+    --ghcn-ink-level: clamp(0, (.17913 - y) * 1000000, 1);
+    ${followsGhost ? '--primary-foreground: color(from var(--primary) xyz-d65 calc(.95047 * var(--ghcn-ink-level)) calc(var(--ghcn-ink-level)) calc(1.08883 * var(--ghcn-ink-level)));' : ''}
+    --ghcn-membership-foreground: color(from var(--ghcn-membership-accent) xyz-d65 calc(.95047 * var(--ghcn-ink-level)) calc(var(--ghcn-ink-level)) calc(1.08883 * var(--ghcn-ink-level)));
+  }
+}
+@supports (color: contrast-color(red)) {
+  :root, .dark, .dark-mode, [data-theme="dark"], .auto-color {
+    ${followsGhost ? '--primary-foreground: contrast-color(var(--primary));' : ''}
+    --ghcn-membership-foreground: contrast-color(var(--ghcn-membership-accent));
+  }
+}
+
+/* Theme signup controls follow the selected primary unless explicitly overridden. */
+:where(.gh-newsletter-btn, .ghcn-subscribe-bar__button, .ghcn-sticky-sub__btn,
+       .ghcn-button[data-portal^="signup"], .ghcn-button[data-portal="account/plans"],
+       .ghcn-account-card__btn--primary):not(.ghcn-button--outline) {
+  --primary: var(--ghcn-membership-accent);
+  --primary-foreground: var(--ghcn-membership-foreground);
+}
+
 /* Semantic fallbacks; Tailwind utilities can override these defaults. */
 .bg-background { background-color: var(--background); }
 .text-foreground { color: var(--foreground); }
@@ -422,7 +474,7 @@ ${Object.entries(designDefaults).map(([name, value]) => `  --ghcn-${name}: ${val
 /* Shared primitives used by ghostcn components. */
 .ghcn-container {
   box-sizing: border-box;
-  width: min(100% - 32px, 1152px);
+  width: min(100% - 32px, var(--ghcn-container-width, 1152px));
   margin-inline: auto;
 }
 .ghcn-button,
@@ -434,13 +486,13 @@ ${Object.entries(designDefaults).map(([name, value]) => `  --ghcn-${name}: ${val
   gap: var(--ghcn-control-gap);
   min-height: var(--ghcn-control-height);
   border: 1px solid transparent;
-  border-radius: var(--ghcn-control-radius);
+  border-radius: var(--ghcn-radius-button, var(--ghcn-control-radius));
   padding: var(--ghcn-control-padding);
   color: var(--primary-foreground);
   background: var(--primary);
   font: inherit;
   font-size: var(--ghcn-text-small);
-  font-weight: 600;
+  font-weight: var(--ghcn-weight-semibold, 600);
   line-height: 1.25;
   text-decoration: none;
   font-variant-numeric: tabular-nums;
@@ -486,7 +538,7 @@ ${Object.entries(designDefaults).map(([name, value]) => `  --ghcn-${name}: ${val
   min-height: var(--ghcn-control-height);
   width: 100%;
   border: 1px solid var(--input);
-  border-radius: var(--ghcn-control-radius);
+  border-radius: var(--ghcn-radius-field, var(--ghcn-control-radius));
   padding: var(--ghcn-control-padding);
   color: var(--foreground);
   background: var(--background);
@@ -502,8 +554,8 @@ ${Object.entries(designDefaults).map(([name, value]) => `  --ghcn-${name}: ${val
   padding: 3px 9px;
   color: var(--secondary-foreground);
   background: var(--secondary);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--ghcn-text-label, 12px);
+  font-weight: var(--ghcn-weight-semibold, 600);
   line-height: 1.25;
   text-decoration: none;
 }

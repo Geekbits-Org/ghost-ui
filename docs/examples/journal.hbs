@@ -9,9 +9,7 @@
         <section class="ghcn-starter-posts" aria-label="Latest story">
             {{#foreach posts limit="1"}}{{> "components/post-card" class="journal-lead"}}{{/foreach}}
         </section>
-        <div class="ghcn-starter-posts">
-            {{#foreach posts}}{{#unless @first}}{{> "components/post-card"}}{{/unless}}{{/foreach}}
-        </div>
+        {{#if posts.[1]}}{{> "components/post-grid" startAt=2}}{{/if}}
     {{else}}
         {{> "components/post-grid"}}
     {{/is}}

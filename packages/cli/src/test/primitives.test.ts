@@ -4,7 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import os from 'os';
 import Handlebars from 'handlebars';
-import { getComponent, ComponentManifest } from '../utils/registry';
+import { componentPartials, getComponent, ComponentManifest } from '../utils/registry';
 import { componentPlan } from '../utils/component-plan';
 import { componentFiles } from '../utils/component-files';
 import { installComponent } from '../utils/component-installer';
@@ -20,7 +20,7 @@ async function renderer() {
   hbs.registerHelper('match', function (this: unknown, value, expected, options) { return value === expected ? options.fn(this) : options.inverse(this); });
   for (const name of ['button', 'card', 'badge', 'input', 'alert']) {
     const manifest = (await getComponent(name))!;
-    hbs.registerPartial(`components/${name}`, manifest.files.find(file => file.type === 'partial')!.content);
+    hbs.registerPartial(componentPartials(manifest));
   }
   return hbs;
 }
@@ -94,7 +94,10 @@ test('nested component references respect custom aliases, including partial-bloc
   const themeRoot = root();
   const custom = { ...config, aliases: { ...config.aliases, partials: 'partials/ui' } };
   await installComponent({ themeRoot, config: custom, componentName: 'tag-grid' });
-  const source = fs.readFileSync(path.join(themeRoot, 'partials/ui/tag-grid.hbs'), 'utf8');
+  const parent = fs.readFileSync(path.join(themeRoot, 'partials/ui/tag-grid.hbs'), 'utf8');
+  assert.ok(parent.includes('{{> "ui/tag-grid-items"'));
+  assert.ok(!parent.includes('components/tag-grid-items'));
+  const source = fs.readFileSync(path.join(themeRoot, 'partials/ui/tag-grid-items.hbs'), 'utf8');
   assert.ok(source.includes('{{#> "ui/card"') && source.includes('{{/ui/card}}') && source.includes('{{> "ui/button"'));
   assert.ok(!source.includes('components/card'));
   const tagGrid = (await getComponent('tag-grid'))!;

@@ -1,7 +1,7 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import Handlebars from 'handlebars';
-import { getComponent } from '../utils/registry';
+import { componentPartials, getComponent } from '../utils/registry';
 
 const tiers = [
   { id: 'free-tier', type: 'free', name: 'Reader', benefits: ['Weekly dispatch'], visibility: 'public', active: true },
@@ -22,6 +22,7 @@ async function render(name: string, site: Record<string, unknown>, member?: Reco
   hbs.registerHelper('search', () => new hbs.SafeString('<button aria-label="Search">Search</button>'));
   hbs.registerHelper('t', (key: string) => String(key ?? ''));
   const manifest = await getComponent(name);
+  hbs.registerPartial(componentPartials(manifest!));
   const source = manifest!.files.find(file => file.type === 'partial')!.content;
   return hbs.compile(source)(context, { data: { site: { title: 'Test publication', url: '/', allow_self_signup: site.members_enabled && !site.members_invite_only, ...site }, member } });
 }

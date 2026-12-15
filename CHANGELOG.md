@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.9.0 — 2026-12-15
+
+- **Publication directory templates (`--directories`):**
+  - Added `ghostcn create <name> --directories` to scaffold `page-{topics,authors,membership}.hbs`, `custom-{topics,authors,membership}.hbs`, and a shared `partials/publication-page.hbs` supporting public topics, contributors, and every Ghost membership state (closed, invite-only, free, paid, signed-in).
+- **Ghost-native fonts, accent contrast, and unified token rhythm:**
+  - Defaulted new themes to Ghost Admin typography (`Ghost fonts`, keeping `Modern sans`, `Editorial serif`, and `Classic mono` presets) and Ghost's publication accent (`accentColor: "ghost"`, fallback `#385bc6`).
+  - Added the `secondary_accent` custom setting (`Follow primary`, `Vermilion`, `Forest`, `Indigo`, `Monochrome`) for editorial links, category pills, and reading progress without recoloring primary buttons.
+  - Added automatic CSS luminance contrast adaptation (`--ghcn-link`, `--ghcn-mark`, and `--primary-foreground` / `--ghcn-membership-foreground`) using `light-dark()`, relative `xyz-d65` color math, and `contrast-color()` progressive enhancement while preserving hand-tuned preset palettes and supporting explicit `--ghcn-membership-accent` overrides.
+  - Expanded design tokens (`--ghcn-space-*`, `--ghcn-weight-*`, `--ghcn-leading-*`, `--ghcn-tracking-*`, `--ghcn-font-*`, `--ghcn-radius-button/field`, `--ghcn-container-width`, `--ghcn-article-width`), removed hardcoded `font-size` overrides shadowing `--ghcn-title-*`, and preserved exact fractional pixel fallbacks in component stylesheets.
+- **Publication composition & `useProvided=true` collection layouts:**
+  - Added `useProvided=true` support with single-source companion `*-items.hbs` partials across 10 `#get`-based components (`author-list`, `tag-grid`, `tag-bar`, `featured-posts`, `post-carousel`, `category-section`, `related-posts`, `series-nav`, `pricing-table`, `tier-comparison`) so caller-supplied collections (including empty arrays) render without a second Ghost query.
+  - Added `lead=true`, `imageSizes`, and footer block overrides to `post-card`; `startAt` and `postLimit` to `post-grid`; `hideMeta`, `naturalImage`, `imageSizes`, `fetchpriority="high"`, and byline blocks to `post-header`; and `mobile` block context to `site-header`.
+- **Behavior, i18n, and bundling improvements:**
+  - Extracted standalone `reader-controls.js` (publication-font default, `mono` option, cross-tab `storage` sync, full `localStorage` reset) and `table-of-contents.js` (`minHeadings`, `minWords`, `collapsible`).
+  - Added `window.ghcnCookiePreferences.register(start)` with revocation cleanup and cross-tab sync to `cookie-banner`; `feedId`, `[data-ghcn-feed-end]` markers, and `ghcn:appended` events to `load-more`; device-only `storageKey` to `switch`; JSON error checks and idempotency guards to `contact-form`; and identical-body JS deduplication to `bundleThemeAssets`.
+  - Expanded Ghost `{{t "..."}}` localization strings across navigation, reading, pagination, and cookie components with updated starter `locales/en.json`.
+
 ## 1.8.0 — 2026-12-13
 
 - Added **15 new Ghost-native components** (bringing the registry from 69 to **84 components**):
